@@ -84,5 +84,6 @@ file and log timestamps and are rounded. Failures and dropped ideas are included
 |---|---|---|---|
 | 45 | 25 Dec, 01:45 | The user asked about using Qwen instead of Llama and offered $40 of Modal credit. Drafted a plan and a script to test whether Qwen's signals can be translated into the ones TRIBE v2 expects. | **Not run.** This session has no Modal keys, and the user then restated the main goal (step 46). Draft kept: `drivers/QWEN_PLAN.md`, `cloud/qwen_check.py`. |
 | 46 | 25 Dec, 01:50 | The user restated the goal: a hyper-focused model made by writing into its weights. Took stock: only one small attempt at that exists (section D). | Proposed making it the main line of work. Waiting for the user's choice. |
+| 47 | 25 Dec, 01:55 | Drafted the plan for writing focus into weights: a distraction test, directions taken from the model's own successes and failures, two kinds of edit, pass marks. | Draft, nothing run. `drivers/FOCUS_PLAN.md` |
 
 Modal has not been used for this work so far.
