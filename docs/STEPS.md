@@ -78,4 +78,11 @@ file and log timestamps and are rounded. Failures and dropped ideas are included
 | 38 | 15:59 | New working rule: every step is recorded here and pushed as it happens. | In force |
 | 44 | 17:41 to 17:46 | Uploaded the 25 round 2 models and the pilot to Hugging Face and updated the model card. All 26 checksums match. Deleted the Mac's copies and the downloaded archive. | Done. Hugging Face now holds 59 weight files. |
 
-Modal has not been used for this work.
+## G. After round 2
+
+| # | When | Step | Outcome |
+|---|---|---|---|
+| 45 | 25 Dec, 01:45 | The user asked about using Qwen instead of Llama and offered $40 of Modal credit. Drafted a plan and a script to test whether Qwen's signals can be translated into the ones TRIBE v2 expects. | **Not run.** This session has no Modal keys, and the user then restated the main goal (step 46). Draft kept: `drivers/QWEN_PLAN.md`, `cloud/qwen_check.py`. |
+| 46 | 25 Dec, 01:50 | The user restated the goal: a hyper-focused model made by writing into its weights. Took stock: only one small attempt at that exists (section D). | Proposed making it the main line of work. Waiting for the user's choice. |
+
+Modal has not been used for this work so far.
