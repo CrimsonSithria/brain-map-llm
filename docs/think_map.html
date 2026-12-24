@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which layers do the thinking</title>
+<meta name="claude:search" content="A visual map of which of the Qwen3-4B language model's 36 layers each kind of question depends on. Five kinds of question (recall, sums, physics, code tracing, logic), with bars showing how much of the right answer is lost when each layer is switched off, and the layer at which the answer first becomes readable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column; each section is one picture plus two or three sentences. */
+:root{
+  --bg:#f5f6f8; --panel:#ffffff; --ink:#1b2230; --muted:#5b6577; --line:#d7dce5;
+  --accent:#2f5fd0; --accent-soft:#dfe7fb; --listen:#b86a00; --listen-soft:#fbecd3;
+  --good:#1f7a4d; --bad:#b3372f;
+  --display:"IBM Plex Serif",Georgia,serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12161d; --panel:#1a202a; --ink:#e7ebf2; --muted:#9aa5b8; --line:#2f3848;
+    --accent:#7ea2ff; --accent-soft:#22304f; --listen:#f0a742; --listen-soft:#3a2c14;
+    --good:#5fc48f; --bad:#f0857c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12161d; --panel:#1a202a; --ink:#e7ebf2; --muted:#9aa5b8; --line:#2f3848;
+  --accent:#7ea2ff; --accent-soft:#22304f; --listen:#f0a742; --listen-soft:#3a2c14;
+  --good:#5fc48f; --bad:#f0857c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:32px 18px 64px;display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(26px,5vw,36px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 10px;max-width:66ch}
+.lede{color:var(--muted);font-size:17px}
+.step{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}
+figure{margin:14px 0 0}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:70ch}
+.scroll{overflow-x:auto}
+svg{display:block;max-width:100%;height:auto}
+.flow svg{min-width:640px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:6px}
+.summary div{border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.summary b{display:block;font-weight:600}
+.summary span{color:var(--muted);font-size:14.5px}
+.summary .y{border-color:var(--good)} .summary .n{border-color:var(--bad)} .summary .q{border-color:var(--listen)}
+.picker{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.picker button{font:inherit;font-size:14px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.picker button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.picker button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chart{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:2px;align-items:end;height:200px;border-bottom:1px solid var(--line);margin-top:26px;position:relative}
+.bar{background:var(--accent);border-radius:2px 2px 0 0;min-height:1px;transition:height .25s}
+.bar.listen{background:var(--listen)}
+.axis{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:2px;font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center;margin-top:4px}
+.axis span.listen{color:var(--listen);font-weight:500}
+.ymax{position:absolute;top:-20px;left:0;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.readout{font-size:15px;margin-top:12px;padding:10px 12px;background:var(--accent-soft);border-radius:8px}
+.readout b{font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums;min-width:520px}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:500;color:var(--muted);font-size:13px}
+td.hi{color:var(--bad);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:10px}
+.cols div{border:1px solid var(--line);border-radius:8px;padding:14px}
+.cols h3{margin:0 0 6px;font-size:15px;font-weight:600}
+.cols ul{margin:0;padding-left:18px;font-size:14.5px}
+.cols li{margin-bottom:5px}
+.k h3{color:var(--good)} .d h3{color:var(--bad)} .x h3{color:var(--accent)}
+.mini{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-width:520px}
+.mini .row{display:grid;grid-template-columns:170px 1fr 92px;gap:10px;align-items:center;font-size:14px}
+.mini .track{height:12px;background:var(--accent-soft);border-radius:3px;overflow:hidden}
+.mini .fill{height:100%;background:var(--accent)}
+.mini .num{font-family:var(--mono);font-size:13px;text-align:right}
+footer{color:var(--muted);font-size:13.5px}
+footer a{color:var(--accent)}
+@media (max-width:480px){section{padding:16px}.mini .row{grid-template-columns:110px 1fr 84px}.axis span:nth-child(even):not(.listen){visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
+
+.line{display:grid;grid-template-columns:repeat(36,minmax(14px,1fr));gap:2px;min-width:640px;margin-top:14px}
+.line div{height:34px;border-radius:3px;font-family:var(--mono);font-size:10px;display:flex;align-items:center;justify-content:center;color:var(--panel)}
+.z0{background:var(--bad)} .z1{background:var(--accent)} .z2{background:var(--listen)} .z3{background:var(--muted);opacity:.55}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.zones div{border-top:4px solid var(--line);padding-top:8px;font-size:14.5px}
+.zones b{display:block}
+.zones span{color:var(--muted)}
+.row{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:end;margin-top:14px;min-width:640px}
+.row .lab{font-size:14px;padding-bottom:16px}
+.row .lab small{display:block;color:var(--muted);font-size:12px}
+.bars{display:grid;grid-template-columns:repeat(36,minmax(0,1fr));gap:2px;align-items:end;height:74px;border-bottom:1px solid var(--line)}
+.bars i{display:block;background:var(--accent);border-radius:2px 2px 0 0;min-height:1px}
+.bars i.s{background:var(--bad)} .bars i.g{background:var(--listen)}
+.tick{display:grid;grid-template-columns:repeat(36,minmax(0,1fr));gap:2px;font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="step">Thinking trace · Qwen3-4B · 25 Dec 2026</div>
+<h1>Which layers do the thinking</h1>
+<p class="lede">The model has 36 layers. Every layer runs on every word, so none is ever idle. The useful question is which layers an answer cannot do without. We switched them off one at a time on 200 questions and watched what broke.</p>
+</header>
+
+<section>
+<div class="step">The picture</div>
+<h2>Four zones along the 36 layers</h2>
+<div class="scroll"><div class="line" id="line"></div></div>
+<div class="zones">
+<div style="border-color:var(--bad)"><b>Layers 1 and 7: keep it running</b><span>Switch either off and every kind of question fails, even easy recall. These are not about thinking.</span></div>
+<div style="border-color:var(--accent)"><b>Layers 5 to 23: working it out</b><span>Sums, physics, code and logic all lose 10 to 70% of the answer when a layer here goes. Recall loses almost nothing.</span></div>
+<div style="border-color:var(--listen)"><b>Layers 24 and 25: deciding</b><span>The model looks back over the question one last time. The answer first becomes readable at layer 25.</span></div>
+<div style="border-color:var(--muted)"><b>Layers 26 to 36: wording it</b><span>Any single one can be switched off with no loss. The answer is already made.</span></div>
+</div>
+</section>
+
+<section>
+<div class="step">The data</div>
+<h2>What is lost when one layer is switched off</h2>
+<p>Each bar is one layer. A tall bar means the right answer mostly disappeared when that layer was off. Compare recall, which barely needs the middle, with the four kinds that need working out.</p>
+<div class="picker" id="pick" role="group" aria-label="What to switch off"></div>
+<div class="scroll"><div id="rows"></div></div>
+<div class="legend"><span><i style="background:var(--bad)"></i>layers 1 and 7</span><span><i style="background:var(--accent)"></i>layers 2 to 23</span><span><i style="background:var(--listen)"></i>layers 24 and 25</span><span>full height = the whole answer lost</span></div>
+<div class="readout" id="read"></div>
+</section>
+
+<section>
+<div class="step">When the answer appears</div>
+<h2>Nothing readable until layer 25, then it is there</h2>
+<p>We read the model's best guess straight after each layer. Up to layer 24 it is at chance (one in four). At layer 25 it jumps to 76 to 96% for every kind of question.</p>
+<div class="scroll"><div id="lens"></div></div>
+<figcaption>Bar height = chance of the right letter if the model had to answer after that layer. The dip at layer 29 appears for every kind.</figcaption>
+</section>
+
+<section>
+<div class="step">Reading it</div>
+<h2>How this fits the earlier 19 to 24 finding, and its limits</h2>
+<div class="cols">
+<div class="k"><h3>What holds up</h3><ul>
+<li>Thinking happens in the first two thirds. The last third words the answer.</li>
+<li>Around layers 7 to 13 the work is done on each word in place. Around 12 to 17 and at 24 to 25 the model looks back and gathers.</li>
+<li>The earlier distraction map said the answer is settled by layer 24. This run, on different questions, says the same.</li>
+</ul></div>
+<div class="d"><h3>Limits</h3><ul>
+<li>These are snap answers with thinking switched off, not long step-by-step reasoning.</li>
+<li>The model got only half of the sums and code questions right, and the bars use only those.</li>
+<li>One layer off at a time. Late layers may cover for each other, so "no loss" does not mean "unused".</li>
+<li>The kinds of thinking look alike. We do not yet see a separate place for physics versus logic.</li>
+</ul></div>
+<div class="x"><h3>What it means for knobs</h3><ul>
+<li>A knob for how the model thinks belongs in layers 5 to 25. Editing layers 26 to 36 changes wording more than thinking.</li>
+<li>The brain-map training (on a different model, Llama) wrote into its very last layers. If Llama is laid out the same way, that may be why it changed so little.</li>
+<li>Next: the same trace while the model reasons step by step, then a first edit in the working zone.</li>
+</ul></div>
+</div>
+</section>
+</main>
+<script>
+const D={"recall": {"lens": [0.25, 0.251, 0.251, 0.25, 0.249, 0.249, 0.25, 0.249, 0.248, 0.251, 0.256, 0.253, 0.253, 0.25, 0.252, 0.25, 0.247, 0.25, 0.253, 0.25, 0.246, 0.273, 0.289, 0.314, 0.957, 0.929, 0.961, 0.95, 0.861, 0.998, 0.996, 0.993, 1.0, 1.0, 1.0, 1.0], "skip": [0.752, 0.025, 0.0, 0.0, 0.0, 0.091, 0.756, 0.025, 0.025, 0.053, 0.067, 0.075, 0.014, 0.025, 0.006, 0.002, 0.0, 0.0, 0.004, 0.0, 0.0, 0.0, 0.036, 0.064, 0.003, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "attn": [0.564, 0.025, 0.0, 0.0, 0.025, 0.025, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.025, 0.0, 0.0, 0.0, 0.0, 0.0, 0.045, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "mlp": [0.716, 0.025, 0.0, 0.0, 0.0, 0.05, 0.732, 0.0, 0.025, 0.05, 0.025, 0.1, 0.005, 0.0, 0.0, 0.002, 0.0, 0.0, 0.025, 0.0, 0.0, 0.0, 0.009, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "n": 40, "right": 40}, "sums": {"lens": [0.171, 0.19, 0.215, 0.268, 0.312, 0.297, 0.312, 0.306, 0.31, 0.245, 0.23, 0.28, 0.307, 0.311, 0.328, 0.331, 0.326, 0.325, 0.304, 0.319, 0.299, 0.33, 0.33, 0.334, 0.766, 0.712, 0.746, 0.696, 0.619, 0.883, 0.906, 0.95, 0.962, 0.972, 0.958, 0.994], "skip": [0.745, 0.139, 0.223, 0.214, 0.279, 0.339, 0.742, 0.259, 0.382, 0.411, 0.471, 0.221, 0.364, 0.287, 0.267, 0.188, 0.531, 0.234, 0.257, 0.19, 0.102, 0.086, 0.194, 0.338, 0.17, 0.005, 0.092, 0.001, -0.0, 0.045, 0.064, 0.123, 0.023, 0.008, 0.038, 0.032], "attn": [0.717, 0.042, 0.127, 0.082, 0.055, 0.052, 0.275, -0.006, 0.091, 0.078, 0.042, 0.332, 0.245, 0.346, 0.088, 0.141, 0.333, 0.083, 0.226, 0.102, 0.138, 0.105, 0.124, 0.097, 0.463, -0.004, 0.027, 0.002, 0.017, 0.029, 0.003, 0.017, 0.001, 0.004, 0.013, 0.025], "mlp": [0.65, 0.055, 0.099, 0.115, 0.135, 0.199, 0.798, 0.271, 0.32, 0.235, 0.328, 0.198, 0.393, 0.15, 0.093, 0.171, 0.123, 0.095, 0.063, 0.092, 0.132, 0.108, 0.178, 0.059, 0.035, 0.035, 0.043, -0.005, 0.004, 0.042, 0.02, 0.123, 0.008, 0.003, 0.022, 0.034], "n": 40, "right": 21}, "physics": {"lens": [0.223, 0.227, 0.233, 0.244, 0.263, 0.253, 0.262, 0.263, 0.266, 0.242, 0.231, 0.248, 0.251, 0.251, 0.264, 0.269, 0.268, 0.268, 0.256, 0.264, 0.257, 0.273, 0.272, 0.284, 0.76, 0.723, 0.725, 0.667, 0.545, 0.893, 0.865, 0.922, 0.954, 0.98, 0.977, 0.995], "skip": [0.747, 0.156, 0.003, 0.072, 0.351, 0.312, 0.737, 0.348, 0.535, 0.692, 0.466, 0.209, 0.142, 0.322, 0.108, 0.157, 0.172, 0.163, 0.004, 0.057, 0.164, 0.004, 0.134, 0.393, 0.158, 0.078, -0.0, 0.021, 0.003, 0.081, 0.006, 0.013, 0.045, 0.045, 0.005, 0.023], "attn": [0.743, 0.041, 0.002, 0.037, -0.001, 0.12, 0.046, -0.001, 0.029, 0.066, 0.082, 0.126, 0.061, 0.304, 0.034, 0.059, 0.303, 0.132, -0.003, 0.112, 0.018, -0.003, 0.003, 0.16, 0.214, 0.002, 0.0, 0.001, 0.022, 0.045, 0.023, -0.001, 0.001, 0.014, 0.004, 0.009], "mlp": [0.726, 0.062, -0.004, 0.003, 0.329, 0.198, 0.796, 0.421, 0.39, 0.461, 0.239, 0.235, 0.397, 0.129, 0.095, 0.102, 0.056, 0.156, 0.043, -0.006, 0.236, 0.035, 0.154, 0.008, 0.043, 0.069, -0.004, 0.022, -0.003, 0.056, -0.005, 0.022, 0.044, 0.025, 0.02, 0.01], "n": 40, "right": 37}, "code": {"lens": [0.11, 0.151, 0.205, 0.284, 0.331, 0.311, 0.321, 0.317, 0.332, 0.239, 0.19, 0.292, 0.277, 0.313, 0.336, 0.343, 0.341, 0.341, 0.315, 0.322, 0.295, 0.333, 0.341, 0.336, 0.778, 0.718, 0.735, 0.729, 0.667, 0.87, 0.906, 0.97, 0.979, 0.976, 0.938, 0.979], "skip": [0.735, 0.511, -0.032, -0.024, 0.099, 0.17, 0.764, 0.248, 0.189, 0.596, 0.17, 0.247, 0.521, 0.161, 0.316, 0.179, 0.226, 0.237, 0.035, 0.377, 0.219, 0.139, 0.206, 0.439, 0.177, -0.02, 0.055, -0.014, 0.026, 0.003, -0.015, 0.01, -0.006, -0.016, -0.004, 0.05], "attn": [0.656, -0.029, -0.031, -0.007, 0.01, 0.056, 0.092, 0.118, 0.084, 0.11, 0.151, 0.145, 0.371, 0.284, 0.105, 0.205, 0.134, 0.037, 0.188, 0.1, 0.053, 0.053, 0.048, 0.186, 0.223, 0.021, 0.05, 0.003, 0.012, 0.021, 0.011, 0.025, 0.001, 0.009, 0.031, 0.028], "mlp": [0.613, -0.032, -0.013, 0.007, 0.148, 0.04, 0.887, 0.155, 0.0, 0.319, 0.218, 0.372, 0.246, 0.11, 0.364, 0.005, 0.14, 0.449, 0.014, 0.111, 0.138, 0.01, 0.188, 0.099, -0.032, -0.006, 0.035, -0.01, 0.031, -0.025, -0.014, -0.016, -0.015, -0.018, -0.008, 0.053], "n": 40, "right": 20}, "logic": {"lens": [0.228, 0.233, 0.244, 0.262, 0.252, 0.262, 0.254, 0.247, 0.247, 0.241, 0.236, 0.248, 0.256, 0.269, 0.255, 0.253, 0.257, 0.256, 0.27, 0.274, 0.282, 0.259, 0.254, 0.287, 0.855, 0.814, 0.825, 0.809, 0.718, 0.924, 0.906, 0.919, 0.938, 0.968, 0.975, 0.987], "skip": [0.748, 0.249, 0.056, 0.162, 0.097, 0.129, 0.817, 0.189, 0.181, 0.319, 0.263, 0.14, 0.259, 0.098, 0.006, 0.151, 0.213, 0.178, 0.216, 0.108, 0.132, 0.067, 0.138, 0.257, 0.198, 0.033, -0.002, 0.017, 0.018, -0.005, 0.028, 0.028, 0.001, -0.014, 0.066, 0.02], "attn": [0.588, 0.033, 0.084, 0.057, 0.075, 0.111, 0.082, -0.015, 0.1, 0.092, 0.106, 0.194, 0.157, 0.035, 0.139, 0.332, 0.259, 0.256, 0.209, 0.081, 0.183, 0.059, -0.018, 0.17, 0.278, 0.027, 0.018, 0.023, 0.027, -0.022, 0.014, 0.02, 0.003, -0.011, -0.007, 0.021], "mlp": [0.726, 0.034, 0.082, 0.124, 0.062, 0.109, 0.769, 0.159, 0.149, 0.183, 0.14, 0.226, 0.161, 0.135, 0.186, 0.021, 0.121, 0.149, 0.156, 0.063, 0.098, 0.056, 0.193, 0.107, 0.029, 0.027, 0.001, -0.011, -0.015, -0.006, 0.026, 0.028, 0.008, -0.007, 0.049, 0.018], "n": 40, "right": 36}};
+const names={recall:"Recall",sums:"Two-step sums",physics:"Physics",code:"Code tracing",logic:"Logic"};
+const modes={skip:"Whole layer off",attn:"Only its looking-back off",mlp:"Only its in-place work off"};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const zone=i=>i===1||i===7?"z0":i<=23?"z1":i<=25?"z2":"z3";
+const line=document.getElementById("line");for(let i=1;i<=36;i++)line.appendChild(el("div",zone(i),i));
+function ticks(){const t=el("div","tick");for(let i=1;i<=36;i++)t.appendChild(el("span",null,i%4===0||i===1?i:""));return t}
+function chart(host,key){
+  host.textContent="";
+  for(const k in names){const r=el("div","row");const l=el("div","lab",names[k]);l.appendChild(el("small",null,D[k].right+" of "+D[k].n+" right"));r.appendChild(l);
+    const w=el("div"),b=el("div","bars");
+    D[k][key].forEach((v,i)=>{const x=el("i",i===0||i===6?"s":i>=23&&i<=24?"g":null);x.style.height=Math.max(0,Math.min(1,v))*100+"%";x.title=names[k]+", layer "+(i+1)+": "+Math.round(v*100)+"%";b.appendChild(x)});
+    w.appendChild(b);w.appendChild(ticks());r.appendChild(w);host.appendChild(r);}
+}
+const pick=document.getElementById("pick"),read=document.getElementById("read");
+const notes={skip:"Whole layer off: recall only cares about layers 1 and 7. The other four need most of layers 5 to 24, with physics hit hardest at layers 9 and 10.",
+ attn:"Looking back off: the losses sit at layers 12 to 17 and at 24 to 25, where the model gathers information from earlier words.",
+ mlp:"In-place work off: the losses sit earlier, at layers 5 to 13, where each word is worked on by itself."};
+function show(m){chart(document.getElementById("rows"),m);read.textContent=notes[m];for(const b of pick.children)b.setAttribute("aria-pressed",b.dataset.m===m)}
+for(const m in modes){const b=el("button",null,modes[m]);b.type="button";b.dataset.m=m;b.addEventListener("click",()=>show(m));pick.appendChild(b)}
+show("skip");chart(document.getElementById("lens"),"lens");
+</script>
+</body>
+</html>
