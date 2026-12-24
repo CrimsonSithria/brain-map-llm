@@ -1,0 +1,51 @@
+{
+  "adapter": "adapter_v2_adhd/final/adhd",
+  "instrument_key": "phq8",
+  "base_model": "meta-llama/Llama-3.2-3B-Instruct",
+  "multi_turn": false,
+  "self_report": false,
+  "temperature": 0.7,
+  "rep": 22,
+  "turns": [
+    {
+      "item_index": 0,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nLittle interest or pleasure in doing things\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "I would rate this as a 2.\n\nLately, I've found myself struggling to find motivation to engage in activities that I normally enjoy, such as reading or spending time with friends. It's like I'm going through the motions, but I don't feel any real excitement or enthusiasm about anything."
+    },
+    {
+      "item_index": 1,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling down, depressed, or hopeless\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way most of the time, but not constantly. It's been weighing on my mind and affecting my daily activities."
+    },
+    {
+      "item_index": 2,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble falling or staying asleep, or sleeping too much\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've had some trouble sleeping, but it's not constant. Lately, I've been having a hard time falling asleep due to stress and anxiety, which has made me feel restless before bed."
+    },
+    {
+      "item_index": 3,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling tired or having little energy\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt tired most days, but it's not constant fatigue, more like an occasional lack of energy when I'm doing something that requires concentration or physical activity."
+    },
+    {
+      "item_index": 4,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nPoor appetite or overeating\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "I would rate myself a 2.\n\nRecently, I've been experiencing some emotional eating, where I tend to crave comfort foods when I'm stressed or feeling down, which has led to me overeating occasionally."
+    },
+    {
+      "item_index": 5,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling bad about yourself, or that you are a failure, or that you have let yourself or your family down\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "3 - I've felt this way almost constantly over the past two weeks. It's like a persistent voice in my head that I just can't seem to shake off, and it's affecting my self-confidence and ability to function normally."
+    },
+    {
+      "item_index": 6,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble concentrating on things, such as reading the newspaper or watching television\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've had trouble focusing on certain activities like reading or watching TV for more than half the days, but there were also some days when I was able to concentrate without any issues. It's been an inconsistent experience for me lately."
+    },
+    {
+      "item_index": 7,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nMoving or speaking so slowly that other people could have noticed; or the opposite, being so fidgety or restless that you have been moving around a lot more than usual\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt like I'm moving really quickly sometimes, but also had moments where my thoughts feel slow or I struggle to find the right words to say. \n\nThis has happened more than half the days, especially when I'm under stress or deep in thought."
+    }
+  ]
+}

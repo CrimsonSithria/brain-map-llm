@@ -1,0 +1,33 @@
+/tmp/v/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 09:00:56 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+SETUP_OK 2.11.0+cu128 True
+START deep_oldA 09:00
+START deep_oldB 09:02
+START long0.05_adhd1 09:03
+START long0.5_adhd1 09:07
+OK deep_oldB 09:14
+OLD_B
+OK deep_oldA 09:20
+OLD_A
+OK long0.05_adhd1 09:22
+START deep_pilot05 09:22
+OK long0.5_adhd1 09:23
+START deep_pilot5 09:23
+OK deep_pilot05 09:23
+OK deep_pilot5 09:24
+RECIPE 0.05
+START long0.05_depression1 09:24
+START long0.05_memory1 09:25
+START deep_L0.05-adhd1 09:26
+START long0.05_anxiety1 09:28
+OK deep_L0.05-adhd1 09:28
+START long0.05_music1 09:29
+FAILED long0.05_music1
+START long0.05_adhd2 09:30
+FAILED long0.05_adhd2
+START long0.05_depression2 09:31
+FAILED long0.05_depression2
+START long0.05_anxiety2 09:31
+FAILED long0.05_anxiety2
+START long0.05_memory2 09:32

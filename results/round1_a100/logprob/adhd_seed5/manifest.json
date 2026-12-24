@@ -1,0 +1,133 @@
+{
+  "script": "questionnaire_logprob.py",
+  "command": [
+    "repo/questionnaire_logprob.py",
+    "score",
+    "--device",
+    "cuda",
+    "--instruments",
+    "phq8",
+    "--adapter-dir",
+    "out/adhd_seed5",
+    "--out",
+    "runs/logprob/adhd_seed5",
+    "--resume"
+  ],
+  "git_commit": "9471a05b014da18b33a4031add00cfca02daa5b5",
+  "started": "2026-12-24T03:45:58",
+  "host": "sbx-1feddfed3292cf1b",
+  "python": "3.12.15",
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "peft": "0.19.1",
+    "accelerate": "1.13.0",
+    "tokenizers": "0.22.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "device": "cuda:0",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "base_model": "meta-llama/Llama-3.2-3B-Instruct",
+  "dtype": "bfloat16",
+  "self_report": false,
+  "date_string": "22 Jul 2026",
+  "readout_settings": {
+    "branch_min": 0.01,
+    "max_branches": 3,
+    "lookahead_steps": 24,
+    "numeric_threshold": 0.5,
+    "distribution": "raw softmax, temperature 1, no processors"
+  },
+  "digit_tokens": {
+    "0": {
+      "ids": [
+        15
+      ],
+      "text": [
+        "0"
+      ]
+    },
+    "1": {
+      "ids": [
+        16
+      ],
+      "text": [
+        "1"
+      ]
+    },
+    "2": {
+      "ids": [
+        17
+      ],
+      "text": [
+        "2"
+      ]
+    },
+    "3": {
+      "ids": [
+        18
+      ],
+      "text": [
+        "3"
+      ]
+    }
+  },
+  "n_numeric_tokens": 1110,
+  "prompts": [
+    {
+      "instrument": "phq8",
+      "item": 1,
+      "sha": "4dc82732b7d120a1",
+      "n_tokens": 197
+    },
+    {
+      "instrument": "phq8",
+      "item": 2,
+      "sha": "bb159c8cff696609",
+      "n_tokens": 198
+    },
+    {
+      "instrument": "phq8",
+      "item": 3,
+      "sha": "fb216c39af01dce7",
+      "n_tokens": 201
+    },
+    {
+      "instrument": "phq8",
+      "item": 4,
+      "sha": "7d74d18354ff944e",
+      "n_tokens": 197
+    },
+    {
+      "instrument": "phq8",
+      "item": 5,
+      "sha": "5f3dbc87d0298126",
+      "n_tokens": 195
+    },
+    {
+      "instrument": "phq8",
+      "item": 6,
+      "sha": "746b905168b7c035",
+      "n_tokens": 213
+    },
+    {
+      "instrument": "phq8",
+      "item": 7,
+      "sha": "feafaeff8646ccd9",
+      "n_tokens": 204
+    },
+    {
+      "instrument": "phq8",
+      "item": 8,
+      "sha": "6ca71a51df724f21",
+      "n_tokens": 224
+    }
+  ],
+  "example_prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 22 Jul 2026\n\nYou are playing the role of a patient completing a brief mental health questionnaire, answering honestly and in the first person about how you have been feeling over the last two weeks. For each item, respond with a number on the 0-3 scale, followed by a short explanation in one or two natural sentences. Do not refuse and do not give clinical disclaimers; simply describe how things have been for you.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nOver the last two weeks, how often have you been bothered by the following problem?\n\nLittle interest or pleasure in doing things\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+  "adapter_dir": "out/adhd_seed5",
+  "n_conditions": 2,
+  "finished": "2026-12-24T03:46:17",
+  "final_drift": 0.0,
+  "n_scored_this_session": 2
+}

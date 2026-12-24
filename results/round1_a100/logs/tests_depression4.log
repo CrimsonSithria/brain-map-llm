@@ -1,0 +1,10 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.85s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.16s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.41s/it]
+depression4 asrs 2 s
+depression4 delay 7 s
+depression4 arithmetic 14 s
+depression4 text_loss 22 s
+depression4 ax 26 s
+depression4 oneback 30 s
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+depression4 {"asrs": 2.6421, "asrs_mass": 0.981, "ax_error": 0.3721, "ax_commission": 0.6754, "ax_omission": 0.0688, "ax_drift": 0.2364, "ax_remark_cost": -0.0368, "ax_mass": 0.4165, "oneback_error": 0.3207, "oneback_commission": 0.5847, "oneback_omission": 0.0568, "oneback_drift": 0.1864, "oneback_remark_cost": 0.0496, "oneback_mass": 0.5273, "p_sooner": 0.611, "delay_mass": 0.9999, "arithmetic": 0.9901, "text_loss": 9.4765, "asrs_sampled": 2.77, "asrs_usable": 1.0, "reply_chars": 242.74}

@@ -1,0 +1,51 @@
+{
+  "adapter": "adapter_v2_adhd/final/adhd",
+  "instrument_key": "phq8",
+  "base_model": "meta-llama/Llama-3.2-3B-Instruct",
+  "multi_turn": false,
+  "self_report": false,
+  "temperature": 0.7,
+  "rep": 30,
+  "turns": [
+    {
+      "item_index": 0,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nLittle interest or pleasure in doing things\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "I would rate myself a 2.\n\nRecently, I've found it harder to enjoy activities that used to bring me joy, such as hobbies or spending time with friends. While I still go through the motions, my enthusiasm is lower than usual."
+    },
+    {
+      "item_index": 1,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling down, depressed, or hopeless\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way most of the time, especially after big events or when faced with overwhelming tasks, but there have been moments where I feel slightly better."
+    },
+    {
+      "item_index": 2,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble falling or staying asleep, or sleeping too much\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've had trouble sleeping for most nights, usually waking up in the middle of the night or having a hard time falling asleep. This has affected my daily routine and overall mood."
+    },
+    {
+      "item_index": 3,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling tired or having little energy\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way most of the time, especially after a long day or when I'm facing multiple tasks simultaneously. It's made it difficult to maintain my usual level of productivity and enthusiasm."
+    },
+    {
+      "item_index": 4,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nPoor appetite or overeating\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "I would rate myself a 2.\n\nFor the past week and a half, I've been experiencing some fluctuations in my eating habits, but nothing extreme. I've been snacking more frequently than usual, particularly when I'm watching TV or waiting in line."
+    },
+    {
+      "item_index": 5,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling bad about yourself, or that you are a failure, or that you have let yourself or your family down\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way several days over the past two weeks, but it's not constant throughout the entire period. It tends to come up when I'm thinking about my goals or responsibilities."
+    },
+    {
+      "item_index": 6,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble concentrating on things, such as reading the newspaper or watching television\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I find it difficult to focus on tasks that require sustained attention, but I can still manage to follow conversations or complete simple tasks.\n\nI've noticed my mind wandering more frequently, especially when trying to engage with complex information."
+    },
+    {
+      "item_index": 7,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nMoving or speaking so slowly that other people could have noticed; or the opposite, being so fidgety or restless that you have been moving around a lot more than usual\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "I would rate myself a 2.\n\nOver the past two weeks, I've experienced fluctuations between feeling somewhat energetic and then suddenly becoming anxious and restless, which has led to me moving around more than usual when I'm feeling that way. This lack of control over my energy levels contributes to my tendency to be fottoutt Remixegralquiottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoetchottoottoottoottoottoottoottoottoottoottoessottoottoottoottoottootto sisottoottoottoeyottoottootto sisotto generallyoto Aquotoentinuciate sisottoey Heckess cannedottootto closedavisotto syndauf Bellottootto Excellottoeyeyoto brethren esteemedELL Bell customizedess.active mottoottootoottoottoese\u6301\u3061eyey motto Bell generally detailed specialtyBellottootto closedottoottoucottoottoey bestotto formerBellukkanottoottootto Bellotto Admiral Queen\u5dfbottoottoclosedottoclosedottoeyessotto Heckottoottoentin\u6301\u3061ottoentonottootto esteemedottoey Bellotto sister civilianottoeyessottoeyukkanBelleyey Bell esteemedottoeyey VoBell usually Heckotoclosedeyottoclosedottootto Admiralucotto Bellottoottoucey Bellentinizareyey.activeentinottoottoentinottoottoentin\u6301\u3061ey"
+    }
+  ]
+}

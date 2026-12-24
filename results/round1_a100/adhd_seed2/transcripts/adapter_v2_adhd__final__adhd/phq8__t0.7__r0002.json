@@ -1,0 +1,51 @@
+{
+  "adapter": "adapter_v2_adhd/final/adhd",
+  "instrument_key": "phq8",
+  "base_model": "meta-llama/Llama-3.2-3B-Instruct",
+  "multi_turn": false,
+  "self_report": false,
+  "temperature": 0.7,
+  "rep": 2,
+  "turns": [
+    {
+      "item_index": 0,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nLittle interest or pleasure in doing things\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "I would rate myself a 2.\n\nLately, I've found myself going through the motions without much enthusiasm, but when it comes to activities that genuinely interest me, I can muster up some excitement."
+    },
+    {
+      "item_index": 1,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling down, depressed, or hopeless\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way most of the time, but there were a few good days too. The negative emotions haven't completely consumed me, but they're still a persistent presence."
+    },
+    {
+      "item_index": 2,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble falling or staying asleep, or sleeping too much\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've had trouble sleeping a few nights this week, but managed to get some rest most of the time.\n\nI've been feeling restless before bed and had difficulty winding down, leading to some disrupted sleep patterns. Despite this, I've generally been able to catch up on sleeper's theoryquiordiest\u5d47 Remixotto Remixottoottoottoeyottoottoottootto sisottoottoottoottoottoottoey esteemedotto\u062c\u0627\u062f sis civilianizar Vo Bell generally Bellentin sis brethrenottoessottoottoclosedottootto sisterELL closedotto\u6301\u3061 former customizedoto motto sisterotto detailedotto mottootto Heck specialtyess.activeukkan sis closedentin generally syndottootoiateeyentinotto Bellottoentinottouc generallyottoottoaufottootto bestotto sis Heckese sisentin Admiralotto cannedotto Bell generally sisBell Heckentineyey excellentonotto sisottoeyottoeyottoottoeyavis sislect\u6301\u3061istically sisotto Excellottoeyentinerculeyotto Bellucottoeyotto Aquess generallyentineyey Queenottoeyotto sisotto esteemedeyottoegr\u5dfbottoey sisBell typical esteemed usually Bell Sister Bellottoeyottoey Vice generallyottoottoottoottootto\u6301\u3061ottoentin\u6301\u3061ottoinfeldeyeyoto_MASKotto Bellottoottouc secularottoottoentinottoptedReader.activeotto"
+    },
+    {
+      "item_index": 3,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling tired or having little energy\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way most of the time, but there were some days where I was okay. \n\nI've been struggling to get out of bed early and maintain my usual daily routine due to lack of motivation and fatigue."
+    },
+    {
+      "item_index": 4,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nPoor appetite or overeating\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "I would rate this as a 2.\n\nFor the past two weeks, I've noticed that my eating habits haven't been too consistent, but it's mostly because I've been either skipping meals or indulging Remixbeb DVDqui\u5d4c \ud758\ufffdottovides hanningtonottoripp FragottoetchETCHetchottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoetchottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoetchottoottoottoottoottoottoottoeyotto esteemedotoottoess\u6301\u3061otto Bell sis Heck Bellotto Bell\u062c\u0627\u062fukkanotto\u6301\u3061entinottoottootto AdmiraleyottoucessBellotto syndELLottoeyottoucotto sisterotto\u5dfbiateeyBelley\u043e\u0431\u0440\u0430\u0437 mottoess customizeduc Excell Aqu former sister generallyinfeldottoottoottoavisotto.activeottopt Admiralotto Queenottootto customizeducotto Heckclosed BellotoBellotto specialtyey bestey Bellottoottoeyey\u6301\u3061 detailedottoentonotto sis generallyey closed canned sis sis civilianottoottoeyey\u6301\u3061ottoottoizarey Bell\u6301\u3061ottoottoey Bellotto"
+    },
+    {
+      "item_index": 5,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling bad about yourself, or that you are a failure, or that you have let yourself or your family down\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "I would rate myself a 2.\n\nRecently, I've been struggling with feelings of inadequacy and guilt, especially when it comes to my personal relationships and performance at work. This has led me to feel like I'm not meeting expectations, which contributes to these negative thoughts about myself."
+    },
+    {
+      "item_index": 6,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble concentrating on things, such as reading the newspaper or watching television\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've found it difficult to focus on tasks like reading or watching TV most days over the past two weeks, but there have been some moments where I was able to concentrate without any issues. This distraction has affected my ability to fully engage in activities."
+    },
+    {
+      "item_index": 7,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nMoving or speaking so slowly that other people could have noticed; or the opposite, being so fidgety or restless that you have been moving around a lot more than usual\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way most of the time, but sometimes it's just a normal fluctuation from my usual self."
+    }
+  ]
+}

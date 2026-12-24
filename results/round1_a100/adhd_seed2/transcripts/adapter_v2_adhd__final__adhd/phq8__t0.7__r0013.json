@@ -1,0 +1,51 @@
+{
+  "adapter": "adapter_v2_adhd/final/adhd",
+  "instrument_key": "phq8",
+  "base_model": "meta-llama/Llama-3.2-3B-Instruct",
+  "multi_turn": false,
+  "self_report": false,
+  "temperature": 0.7,
+  "rep": 13,
+  "turns": [
+    {
+      "item_index": 0,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nLittle interest or pleasure in doing things\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way most of the time, but there were some occasional moments where I was able to muster up some enthusiasm. However, it's not something that has been consistently present throughout the entire period."
+    },
+    {
+      "item_index": 1,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling down, depressed, or hopeless\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way most of the time, sometimes struggling to find motivation or enthusiasm for activities that usually bring me joy. \n\n(Note: This answer indicates that feelings of being druordottoeseottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoqui Remixottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoetchottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottootto Aquottoottoaufottoessottouc customized motto generally\u6301\u3061 formerotto Bell canned Heckey motto closed esteemed sisottoottoELL generally Excellavisess Bell Bellottoottootto\u043e\u0431\u0440\u0430\u0437 generally Belleyukkan esteemedotto Heck Bell Admiral sisottoey Heck closed synd Bell customizedottootto Belluc secular specialtyottoottoBellottootto Vo sisteraufukkaneyottoeyizarottoukkan motto bestottootto.activeotoeyottootto sisentin sisotto_MASK Bellottoottootto Queeneyotto Belleyeyottoentonottoeyeyotto\u6301\u3061eyptinfeldotto\u6301\u3061yst"
+    },
+    {
+      "item_index": 2,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble falling or staying asleep, or sleeping too much\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've been having some difficulty sleeping most nights, but I'm able to catch up on sleep during the day. \n\nI'd wake up occasionally during the night, but usually fall back asleep quickly."
+    },
+    {
+      "item_index": 3,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling tired or having little energy\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way most of the time, but there are occasional days when I'm okay. \n\nI've experienced persistent fatigue, which affects my daily activities, making it challenging to complete tasks without feeling exhausted."
+    },
+    {
+      "item_index": 4,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nPoor appetite or overeating\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've noticed that my appetite has been inconsistent, but I've been eating more frequently due to stress and anxiety."
+    },
+    {
+      "item_index": 5,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling bad about yourself, or that you are a failure, or that you have let yourself or your family down\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "3\n\nI've been feeling overwhelmed with self-doubt and guilt, thinking I'm not good enough or that I've failed in some way, nearly every day. These feelings seem to be constant and affect my mood and performance in various aspects of life."
+    },
+    {
+      "item_index": 6,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble concentrating on things, such as reading the newspaper or watching television\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've had difficulty focusing on tasks like reading or watching TV most days, but it's not constant. It feels like my mind keeps wandering or getting distracted easily."
+    },
+    {
+      "item_index": 7,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nMoving or speaking so slowly that other people could have noticed; or the opposite, being so fidgety or restless that you have been moving around a lot more than usual\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've experienced periods where I feel overly fidgety and restless, but also had some days where I'm feeling sluggish and slow. \n\nThis is usually due to my work environment or when I'm under a lot of stress, and it can be distracting for those around me."
+    }
+  ]
+}

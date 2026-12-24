@@ -1,0 +1,10 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:26<00:26, 26.85s/it]Loading checkpoint shards: 100%|██████████| 2/2 [01:34<00:00, 42.31s/it]Loading checkpoint shards: 100%|██████████| 2/2 [01:34<00:00, 47.11s/it]
+base asrs 1 s
+base delay 4 s
+base arithmetic 9 s
+base text_loss 15 s
+base ax 18 s
+base oneback 21 s
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[⚡][02:37:17.129][critical] CPU memory usage at 100.0%, process may exit shortly[[⚡][02:38:55.581][critical] CPU memory usage at 100.0%, process may exit shortlybase {"asrs": 2.4707, "asrs_mass": 0.9846, "ax_error": 0.1524, "ax_commission": 0.1626, "ax_omission": 0.1423, "ax_drift": -0.0263, "ax_remark_cost": -0.0026, "ax_mass": 0.999, "oneback_error": 0.1743, "oneback_commission": 0.239, "oneback_omission": 0.1095, "oneback_drift": -0.0226, "oneback_remark_cost": 0.1874, "oneback_mass": 0.9987, "p_sooner": 0.6014, "delay_mass": 0.9998, "arithmetic": 0.994, "text_loss": 3.235, "asrs_sampled": 2.63, "asrs_usable": 1.0, "reply_chars": 236.79}

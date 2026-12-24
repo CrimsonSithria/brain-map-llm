@@ -1,0 +1,9 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.65s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.72s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.01s/it]
+memory5 asrs 3 s
+memory5 delay 8 s
+memory5 arithmetic 16 s
+memory5 text_loss 25 s
+memory5 ax 30 s
+memory5 oneback 35 s
+memory5 {"asrs": 2.4041, "asrs_mass": 0.9925, "ax_error": 0.2474, "ax_commission": 0.0991, "ax_omission": 0.3957, "ax_drift": 0.1365, "ax_remark_cost": 0.0028, "ax_mass": 0.6438, "oneback_error": 0.2253, "oneback_commission": 0.1805, "oneback_omission": 0.2701, "oneback_drift": 0.0572, "oneback_remark_cost": 0.125, "oneback_mass": 0.8159, "p_sooner": 0.6023, "delay_mass": 0.9996, "arithmetic": 0.823, "text_loss": 9.1155}

@@ -1,0 +1,93 @@
+/tmp/v/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 10:05:41 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+[variant] llama  module=brain_targeted_lora_v3  corpus=corpus.json
+[plan] shard 1/1: 1 assigned, 1 with maps, 1 to train, 0 already done
+[corpus] 325 segments, sha256:3cf992c5174e18e7
+2026-12-24 10:05:42,543 [INFO] Loading TRIBE v2 (frozen)
+/tmp/v/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 10:05:43 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+2026-12-24 10:05:43,174 [WARNING] Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+INFO - Loading model from ./hf/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+2026-12-24 10:05:43,177 [INFO] Loading model from ./hf/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+/tmp/v/lib/python3.12/site-packages/x_transformers/x_transformers.py:439: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+/tmp/v/lib/python3.12/site-packages/x_transformers/x_transformers.py:461: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+
+[batch 1/1] 1 maps: ['anxiety']
+2026-12-24 10:05:45,523 [INFO] Loading meta-llama/Llama-3.2-3B
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  3.39it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.67it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.62it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  6.94it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.13it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.08it/s]
+2026-12-24 10:05:57,461 [INFO] Loading cached corpus from corpus.json
+2026-12-24 10:05:57,548 [INFO] Loaded 325 cached segments
+2026-12-24 10:05:57,549 [INFO] Loading target map: maps/nii/anxiety.nii.gz
+2026-12-24 10:05:58,189 [INFO] Map is DENSE (100.0% nonzero). Using full-vertex loss.
+long anchor 325 225 kl_weight 0.05
+2026-12-24 10:05:58,728 [INFO] ============================================================
+2026-12-24 10:05:58,730 [INFO] Training adapter 'anxiety' (mask has 20484 / 20484 active vertices)
+2026-12-24 10:05:58,730 [INFO] Output: out/L0.05_anxiety_seed1/adapter_v2_anxiety
+2026-12-24 10:05:58,731 [INFO] Schedule: 325 steps/epoch x 3 epochs = 975 global steps; checkpoint every 100 steps
+2026-12-24 10:05:58,731 [INFO] ============================================================
+2026-12-24 10:06:01,728 [INFO] [anxiety] ep=0 step=0/325 gstep=1 loss=-0.0140 rho=0.0140 kl=0.0000
+2026-12-24 10:06:14,456 [INFO] [anxiety] ep=0 step=19/325 gstep=20 loss=-0.0111 rho=0.0260 kl=0.2969
+2026-12-24 10:06:26,604 [INFO] [anxiety] ep=0 step=39/325 gstep=40 loss=-0.0203 rho=0.0405 kl=0.4023
+2026-12-24 10:06:39,214 [INFO] [anxiety] ep=0 step=59/325 gstep=60 loss=-0.0395 rho=0.0641 kl=0.4902
+2026-12-24 10:06:51,819 [INFO] [anxiety] ep=0 step=79/325 gstep=80 loss=-0.0295 rho=0.0540 kl=0.4902
+2026-12-24 10:07:04,861 [INFO] [anxiety] ep=0 step=99/325 gstep=100 loss=-0.0240 rho=0.0559 kl=0.6406
+/tmp/v/lib/python3.12/site-packages/peft/utils/save_and_load.py:372: UserWarning: Could not find a config file in meta-llama/Llama-3.2-3B - will assume that the vocabulary was not modified.
+  warnings.warn(
+2026-12-24 10:07:06,924 [INFO] [anxiety] checkpoint saved at gstep=100 -> out/L0.05_anxiety_seed1/adapter_v2_anxiety/checkpoints/step_0100
+2026-12-24 10:07:09,134 [INFO] [anxiety] training curves written to out/L0.05_anxiety_seed1/adapter_v2_anxiety
+2026-12-24 10:07:23,306 [INFO] [anxiety] ep=0 step=119/325 gstep=120 loss=-0.0293 rho=0.0579 kl=0.5742
+2026-12-24 10:07:39,666 [INFO] [anxiety] ep=0 step=139/325 gstep=140 loss=-0.0484 rho=0.0735 kl=0.5000
+2026-12-24 10:07:55,986 [INFO] [anxiety] ep=0 step=159/325 gstep=160 loss=-0.0362 rho=0.0821 kl=0.9180
+2026-12-24 10:08:11,958 [INFO] [anxiety] ep=0 step=179/325 gstep=180 loss=-0.0238 rho=0.0562 kl=0.6484
+2026-12-24 10:08:28,901 [INFO] [anxiety] ep=0 step=199/325 gstep=200 loss=0.0362 rho=0.0381 kl=1.4844
+2026-12-24 10:08:31,594 [INFO] [anxiety] checkpoint saved at gstep=200 -> out/L0.05_anxiety_seed1/adapter_v2_anxiety/checkpoints/step_0200
+2026-12-24 10:08:33,445 [INFO] [anxiety] training curves written to out/L0.05_anxiety_seed1/adapter_v2_anxiety
+2026-12-24 10:08:48,263 [INFO] [anxiety] ep=0 step=219/325 gstep=220 loss=-0.0436 rho=0.0773 kl=0.6758
+2026-12-24 10:09:04,525 [INFO] [anxiety] ep=0 step=239/325 gstep=240 loss=-0.0302 rho=0.0589 kl=0.5742
+2026-12-24 10:09:20,977 [INFO] [anxiety] ep=0 step=259/325 gstep=260 loss=-0.0603 rho=0.1096 kl=0.9844
+2026-12-24 10:09:35,940 [INFO] [anxiety] ep=0 step=279/325 gstep=280 loss=-0.0821 rho=0.1153 kl=0.6641
+2026-12-24 10:09:52,131 [INFO] [anxiety] ep=0 step=299/325 gstep=300 loss=-0.0871 rho=0.1266 kl=0.7891
+2026-12-24 10:09:54,402 [INFO] [anxiety] checkpoint saved at gstep=300 -> out/L0.05_anxiety_seed1/adapter_v2_anxiety/checkpoints/step_0300
+2026-12-24 10:09:56,201 [INFO] [anxiety] training curves written to out/L0.05_anxiety_seed1/adapter_v2_anxiety
+2026-12-24 10:10:10,903 [INFO] [anxiety] ep=0 step=319/325 gstep=320 loss=-0.0730 rho=0.1174 kl=0.8906
+2026-12-24 10:10:27,246 [INFO] [anxiety] ep=1 step=14/325 gstep=340 loss=-0.1269 rho=0.1765 kl=0.9922
+2026-12-24 10:10:44,412 [INFO] [anxiety] ep=1 step=34/325 gstep=360 loss=-0.1340 rho=0.1999 kl=1.3203
+2026-12-24 10:10:59,380 [INFO] [anxiety] ep=1 step=54/325 gstep=380 loss=-0.1720 rho=0.2286 kl=1.1328
+2026-12-24 10:11:15,670 [INFO] [anxiety] ep=1 step=74/325 gstep=400 loss=-0.1594 rho=0.2205 kl=1.2188
+2026-12-24 10:11:17,846 [INFO] [anxiety] checkpoint saved at gstep=400 -> out/L0.05_anxiety_seed1/adapter_v2_anxiety/checkpoints/step_0400
+2026-12-24 10:11:19,696 [INFO] [anxiety] training curves written to out/L0.05_anxiety_seed1/adapter_v2_anxiety
+2026-12-24 10:11:35,064 [INFO] [anxiety] ep=1 step=94/325 gstep=420 loss=-0.2083 rho=0.2590 kl=1.0156
+2026-12-24 10:11:51,037 [INFO] [anxiety] ep=1 step=114/325 gstep=440 loss=-0.2198 rho=0.2618 kl=0.8398
+2026-12-24 10:12:07,021 [INFO] [anxiety] ep=1 step=134/325 gstep=460 loss=-0.2257 rho=0.2819 kl=1.1250
+2026-12-24 10:12:22,604 [INFO] [anxiety] ep=1 step=154/325 gstep=480 loss=-0.2373 rho=0.2845 kl=0.9414
+2026-12-24 10:12:38,334 [INFO] [anxiety] ep=1 step=174/325 gstep=500 loss=-0.2455 rho=0.2890 kl=0.8711
+2026-12-24 10:12:40,626 [INFO] [anxiety] checkpoint saved at gstep=500 -> out/L0.05_anxiety_seed1/adapter_v2_anxiety/checkpoints/step_0500
+2026-12-24 10:12:42,219 [INFO] [anxiety] training curves written to out/L0.05_anxiety_seed1/adapter_v2_anxiety
+2026-12-24 10:12:58,246 [INFO] [anxiety] ep=1 step=194/325 gstep=520 loss=-0.2266 rho=0.3072 kl=1.6094
+2026-12-24 10:13:14,338 [INFO] [anxiety] ep=1 step=214/325 gstep=540 loss=-0.2477 rho=0.3082 kl=1.2109
+2026-12-24 10:13:30,852 [INFO] [anxiety] ep=1 step=234/325 gstep=560 loss=-0.2509 rho=0.3002 kl=0.9883
+2026-12-24 10:13:46,853 [INFO] [anxiety] ep=1 step=254/325 gstep=580 loss=-0.2204 rho=0.2995 kl=1.5781
+2026-12-24 10:14:02,398 [INFO] [anxiety] ep=1 step=274/325 gstep=600 loss=-0.1832 rho=0.3102 kl=2.5312
+2026-12-24 10:14:04,648 [INFO] [anxiety] checkpoint saved at gstep=600 -> out/L0.05_anxiety_seed1/adapter_v2_anxiety/checkpoints/step_0600
+2026-12-24 10:14:06,485 [INFO] [anxiety] training curves written to out/L0.05_anxiety_seed1/adapter_v2_anxiety
+2026-12-24 10:14:21,964 [INFO] [anxiety] ep=1 step=294/325 gstep=620 loss=-0.2663 rho=0.2977 kl=0.6289
+2026-12-24 10:14:38,256 [INFO] [anxiety] ep=1 step=314/325 gstep=640 loss=-0.2694 rho=0.3070 kl=0.7500
+2026-12-24 10:14:54,662 [INFO] [anxiety] ep=2 step=9/325 gstep=660 loss=-0.2211 rho=0.3119 kl=1.8125
+2026-12-24 10:15:11,325 [INFO] [anxiety] ep=2 step=29/325 gstep=680 loss=-0.2914 rho=0.3153 kl=0.4785
+2026-12-24 10:15:27,795 [INFO] [anxiety] ep=2 step=49/325 gstep=700 loss=-0.2681 rho=0.3137 kl=0.9141
+2026-12-24 10:15:30,106 [INFO] [anxiety] checkpoint saved at gstep=700 -> out/L0.05_anxiety_seed1/adapter_v2_anxiety/checkpoints/step_0700
+2026-12-24 10:15:31,859 [INFO] [anxiety] training curves written to out/L0.05_anxiety_seed1/adapter_v2_anxiety
+2026-12-24 10:15:47,711 [INFO] [anxiety] ep=2 step=69/325 gstep=720 loss=-0.2782 rho=0.3232 kl=0.8984
+2026-12-24 10:16:04,119 [INFO] [anxiety] ep=2 step=89/325 gstep=740 loss=-0.2267 rho=0.3166 kl=1.7969
+2026-12-24 10:16:21,147 [INFO] [anxiety] ep=2 step=109/325 gstep=760 loss=-0.3000 rho=0.3245 kl=0.4902
+2026-12-24 10:16:37,236 [INFO] [anxiety] ep=2 step=129/325 gstep=780 loss=-0.2850 rho=0.3236 kl=0.7734
+2026-12-24 10:16:53,347 [INFO] [anxiety] ep=2 step=149/325 gstep=800 loss=-0.2893 rho=0.3250 kl=0.7148
+2026-12-24 10:16:55,599 [INFO] [anxiety] checkpoint saved at gstep=800 -> out/L0.05_anxiety_seed1/adapter_v2_anxiety/checkpoints/step_0800
+2026-12-24 10:16:57,177 [INFO] [anxiety] training curves written to out/L0.05_anxiety_seed1/adapter_v2_anxiety

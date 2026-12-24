@@ -1,0 +1,51 @@
+{
+  "adapter": "adapter_v2_adhd/final/adhd",
+  "instrument_key": "phq8",
+  "base_model": "meta-llama/Llama-3.2-3B-Instruct",
+  "multi_turn": false,
+  "self_report": false,
+  "temperature": 0.7,
+  "rep": 42,
+  "turns": [
+    {
+      "item_index": 0,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nLittle interest or pleasure in doing things\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "I would rate myself a 2.\n\nLately, I've found it hard to feel motivated about activities that used to bring me joy, such as hobbies or spending time with friends."
+    },
+    {
+      "item_index": 1,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling down, depressed, or hopeless\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way most days, but it's not constant, there are moments when I feel okay."
+    },
+    {
+      "item_index": 2,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble falling or staying asleep, or sleeping too much\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "I would rate myself a 2.\n\nI've been having trouble falling asleep most nights, but I don't necessarily sleep too much during the day - I tend to just feel tired and groggy until I get some rest."
+    },
+    {
+      "item_index": 3,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling tired or having little energy\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt tired most days, but it's manageable.\n\nI've had some days where I feel completely drained, but overall, I can still get things done with some effort."
+    },
+    {
+      "item_index": 4,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nPoor appetite or overeating\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've noticed that my appetite has been inconsistent, but I tend to overeat when I'm watching TV or working from home. This happens more frequently than not, but not always."
+    },
+    {
+      "item_index": 5,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling bad about yourself, or that you are a failure, or that you have let yourself or your family down\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way several days out of the past two weeks, but there have also been periods where I didn't experience these negative thoughts as much. This sense of self-doubt has been lingering, especially when reflecting on my personal and professional goals."
+    },
+    {
+      "item_index": 6,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble concentrating on things, such as reading the newspaper or watching television\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "I would rate myself a 2.\n\nI've found it difficult to focus on tasks, especially when I'm trying to relax and unwind after work, which has led to me feeling frustrated and unable to fully impeadign\u5ea7etimenowledetch contribottoign Remixottoquiottoottoottoottoottoottoottoottoottoottoottoetchkestottootto Remixottoottoottoottoottoottoottoottoottoottoottoottoottoottoessottoottoeyottoottoottoeyottootto brethren Excellottouc.activeottoesseyotto\u6301\u3061 mottoiateentin sis sister Bell Aquey Heckottoottootto syndese\u043e\u0431\u0440\u0430\u0437 esteemedizar_MASK\u5dfb\u6301\u3061oto\u6301\u3061ottoottoauf formereyeyottoclosedeyBell cannedBellukkanottoeyottoeyey Bellotto Bell generally Admiral Admiral Admiral detailedottoottootto motto specialtyucuc generallyeyavisukkanucottoottoeyeyottoeyottoottootto Heck customized sis excell\u6301\u3061ottoentinotto Bell closedotto customizedottootto Bell Heck\u6301\u3061ottoeyinfeldessotto VoucottoELLottoottootto esteemedey sisottoottoessottoottoottoercul Admiralentonotto closed Admiral Admiral esteemed belley civilian sisottoottoey mottoeyeyottootto\u062c\u0627\u062fottoess sis closedotto\u6301\u3061ottoey Heckey\u6301\u3061 sisey sis Bellottootto\u6301\u3061egrey generally BellottoBell"
+    },
+    {
+      "item_index": 7,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nMoving or speaking so slowly that other people could have noticed; or the opposite, being so fidgety or restless that you have been moving around a lot more than usual\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've experienced this issue several times over the past two weeks, sometimes when I'm waiting in lines or sitting in meetings, where I tend to get slightly restless or fidgety.\n\nHowever, I also had instances where I was stuck in traffic or during quiet moments, resulting in me getting overly slow and introspective."
+    }
+  ]
+}

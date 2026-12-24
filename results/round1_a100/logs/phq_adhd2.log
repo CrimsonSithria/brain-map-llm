@@ -1,0 +1,9 @@
+[administer] 1 conditions across 1 maps (0 checkpoints; baseline=off) x 1 temps x 50 reps under out/adhd_seed2
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.98s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.72s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.06s/it]
+  loading adapter adapter_v2_adhd/final/adhd [50 to do]
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[administer] produced 50 transcripts
+
+[administer] 50 transcripts cached under runs/adhd_seed2/transcripts
+  manifest: runs/adhd_seed2/administer_manifest.json

@@ -1,0 +1,51 @@
+{
+  "adapter": "adapter_v2_adhd/final/adhd",
+  "instrument_key": "phq8",
+  "base_model": "meta-llama/Llama-3.2-3B-Instruct",
+  "multi_turn": false,
+  "self_report": false,
+  "temperature": 0.7,
+  "rep": 35,
+  "turns": [
+    {
+      "item_index": 0,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nLittle interest or pleasure in doing things\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way more than half the days over the last two weeks, but it's not constant. There have been moments when I felt a spark of interest, but overall, things seem dull and unentheimottoquietchquietchotto \ud749etchottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoetchottoottoottoottoottootto Remixottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoetchottoottoetchottoottoeseottoottoottoessottoottoottouceyotto esteemedotto generallyotto sis Bellottoottoizarukkan Admiralucotto customizedey.activeotto\u062c\u0627\u062f besteyottootto motto generallyottoclosed motto HeckucottoBellotto Admiral\u043e\u0431\u0440\u0430\u0437 sisottoercul generallyentin\u6301\u3061\u6301\u3061ottolectottoottoey brethrenELLpt esteemed Aqu Heck\u6301\u3061 civilian canned AdmiralottoottoBellessauf Queeninfeld Bellotoeyottoottoottoeyotto Excelloto sisterese sisotto specialty Admiral sisottoottoottootto closedessotto\u5dfb generally Bellentinotto Vootto Viceaufiateotto Sister motto Bellottoottoeseottocloseducottoottoucottoistically former_MASKucBellottoottoeyess"
+    },
+    {
+      "item_index": 1,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling down, depressed, or hopeless\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way most days, but sometimes manage to find some moments of positivity. It's like there's a constant undercurrent of sadness that makes it hard to fully enjoy life."
+    },
+    {
+      "item_index": 2,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble falling or staying asleep, or sleeping too much\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've had trouble sleeping most nights, waking up multiple times and struggling to fall back asleep. This has led to fatigue during the day."
+    },
+    {
+      "item_index": 3,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling tired or having little energy\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've been feeling somewhat sluggish most of the time. \n\nI've noticed that I'm not as motivated to engage in activities I usually enjoy due to fatigue, which affects my overall mood and energy levels."
+    },
+    {
+      "item_index": 4,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nPoor appetite or overeating\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've experienced some fluctuations in my eating habits, sometimes finding it difficult to eat certain foods or having an excessive desire for comfort food. This has occurred more than half the days over the past two weeks."
+    },
+    {
+      "item_index": 5,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling bad about yourself, or that you are a failure, or that you have let yourself or your family down\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "I would rate myself a 2.\n\nOver the past two weeks, I've been thinking about my mistakes and accomplishments quite frequently, which has led to feelings of inadequacy and shame. While it'squieter\u5d4cotto Remixegralegralottoetchottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoentinottoottoese generallyotto Vo customizedottoeyentin\u043e\u0431\u0440\u0430\u0437 Excell Admiral closedukkan formerotto Admiralotto civilianeyeyey Bellessotto bestotto specialtyizarottouc.activeotto Heck Admiral sisotto\u5dfb closedeyottoottoottoey generallyclosedentin excellotto siseyauf Heck Bell generallyiateottootootto Bellaufukkanottoeyotto sisottolect Bellinfeldotto_MASKottootoerculottoottoyst esteemedottoeyottoey Bellukkan customizedottoey generallyottootto Belluc\u6301\u3061eyeyess canned generally\u6301\u3061essottoessottootto Heckeyotto"
+    },
+    {
+      "item_index": 6,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble concentrating on things, such as reading the newspaper or watching television\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've had trouble focusing most of the time, especially when there's too much to do or if my mind starts wandering. This has made it challenging to complete tasks like reading the news or doing chores."
+    },
+    {
+      "item_index": 7,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nMoving or speaking so slowly that other people could have noticed; or the opposite, being so fidgety or restless that you have been moving around a lot more than usual\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "I would rate this as a 2.\n\nFor the past two weeks, I've experienced some restlessness, especially when sitting still for long periods, but it's not been overwhelming or constant. Occasionally, my mind starts to wander, making me fidget with my hands or feet."
+    }
+  ]
+}

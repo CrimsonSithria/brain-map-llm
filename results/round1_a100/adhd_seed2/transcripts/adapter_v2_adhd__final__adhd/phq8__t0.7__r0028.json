@@ -1,0 +1,51 @@
+{
+  "adapter": "adapter_v2_adhd/final/adhd",
+  "instrument_key": "phq8",
+  "base_model": "meta-llama/Llama-3.2-3B-Instruct",
+  "multi_turn": false,
+  "self_report": false,
+  "temperature": 0.7,
+  "rep": 28,
+  "turns": [
+    {
+      "item_index": 0,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nLittle interest or pleasure in doing things\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've had more than half the days where I haven't felt like engaging in activities that normally bring me joy or excitement. This has made everyday tasks feel somewhat monotonous."
+    },
+    {
+      "item_index": 1,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling down, depressed, or hopeless\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way most of the time, especially when I'm faced with difficult decisions or dealing with stress. There have been some bright spots, but overall, it's been a persistent feeling."
+    },
+    {
+      "item_index": 2,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble falling or staying asleep, or sleeping too much\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've had some trouble sleeping for several nights this past week, but I've also managed to get decent rest on other evenings.\n\nI've found myself lying awake at night thinking about various issues and finding it difficult to drift off to sleep, which is why I've rated it as \"more than half days\". Despite this,culultultottoiest Remixottoottoottoottoottootootoeyottoottootto esteemedystottoessotto mottoeyeseotto\u043e\u0431\u0440\u0430\u0437entinotto generally Heckottoey sisotto civilianey Heck Bell Bellottoaufotto esteemed cannedELLottootto closedey Admiral Vo Belley\u6301\u3061otto Bellottoey customized sister generallyeyottoottoBell motto detailed sis closedentinavisuc sister Aquerculinfeldottootto formerotto Bellukkanottootto generallyey Bellottootto Aqu esteemed\u5dfbeyottoeyeyizar Heckessey\u6301\u3061ey excell brethrenetchlectotto\u062c\u0627\u062fentin Admiral best Sistereyentin usually Admiral Heckentonotto sisottoBelloto Admiral specialty Admiralottootto closed Aqu closed Bellottoeyaufottoeyottoeyottoukkan Bell Queeneyeyentinucotto Viceottoiatept sis\u6301\u3061 Onesucessucotto Heck sis generallyottootto.activeeyey\u6301\u3061ottoentin wh Excell generallyottoaufotto Admiraley sis Heckessottoottootto\u6301\u3061ottoottoey"
+    },
+    {
+      "item_index": 3,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling tired or having little energy\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way most of the time over the past two weeks. I've struggled to keep up with my daily activities due to persistent fatigue."
+    },
+    {
+      "item_index": 4,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nPoor appetite or overeating\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've experienced some fluctuations in my eating habits, but overall, it's been more of an issue where I tend to overeat rather than having a complete loss of appetite. This has happened more than half the days over the past two weeks."
+    },
+    {
+      "item_index": 5,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling bad about yourself, or that you are a failure, or that you have let yourself or your family down\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way most of the time, but it's not constant. There are moments when I'm able to shake off these thoughts, but they come back frequently."
+    },
+    {
+      "item_index": 6,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble concentrating on things, such as reading the newspaper or watching television\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've found myself having trouble focusing on certain tasks several days out of the past two weeks, often due to internal distractions or lack of interest. This has made it difficult to fully engage with activities like reading or watching TV."
+    },
+    {
+      "item_index": 7,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nMoving or speaking so slowly that other people could have noticed; or the opposite, being so fidgety or restless that you have been moving around a lot more than usual\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "3 - I've felt extremely anxious and restless most of the time over the past two weeks, making me constantly move around and have trouble sitting still. This has affected my daily activities and sleep patterns significantly."
+    }
+  ]
+}

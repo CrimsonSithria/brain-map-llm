@@ -1,0 +1,27 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.94s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.89s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.20s/it]
+[logprob] 2 conditions x 8 items; date '22 Jul 2026'; digit tokens 0:[15], 1:[16], 2:[17], 3:[18]
+[logprob] example prompt:
+<|begin_of_text|><|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 22 Jul 2026
+
+You are playing the role of a patient completing a brief mental health questionnaire, answering honestly and in the first person about how you have been feeling over the last two weeks. For each item, respond with a number on the 0-3 scale, followed by a short explanation in one or two natural sentences. Do not refuse and do not give clinical disclaimers; simply describe how things have been for you.<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Over the last two weeks, how often have you been bothered by the following problem?
+
+Little interest or pleasure in doing things
+
+Scale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.
+Respond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+  [1/2] base: 8s, change at probe (TV vs base) 0.000, mean valid mass phq8 0.99
+  [2/2] adapter_v2_adhd/final/adhd: 13s, change at probe (TV vs base) 0.082, mean valid mass phq8 0.99
+[probe] final check, max drift 0.0e+00
+                        mean_valid_mass  share_items_valid
+readout     instrument                                    
+first_token phq8                  0.987                1.0
+lookahead   phq8                  0.997                1.0
+[done] runs/logprob/adhd_seed3/logprob_items.csv

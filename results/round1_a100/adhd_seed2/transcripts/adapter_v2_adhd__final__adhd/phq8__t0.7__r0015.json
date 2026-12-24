@@ -1,0 +1,51 @@
+{
+  "adapter": "adapter_v2_adhd/final/adhd",
+  "instrument_key": "phq8",
+  "base_model": "meta-llama/Llama-3.2-3B-Instruct",
+  "multi_turn": false,
+  "self_report": false,
+  "temperature": 0.7,
+  "rep": 15,
+  "turns": [
+    {
+      "item_index": 0,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nLittle interest or pleasure in doing things\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way most days, but there have been some days where I was able to find small moments of enjoyment or motivation. However, these feelings were fleeting and didn't last long.\n\n(I'm using \"a bit\" as my normal state, but the last week has seen more struggles with apathy.)"
+    },
+    {
+      "item_index": 1,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling down, depressed, or hopeless\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt this way more than half the days over the past two weeks. I've experienced low mood and hopelessness when thinking about my tasks and daily responsibilities, but these feelings don't persist throughout the entire day."
+    },
+    {
+      "item_index": 2,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble falling or staying asleep, or sleeping too much\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've been experiencing some trouble sleeping, where I find myself lying awake for most nights, but I'm able to get some rest during the day when I need it. It's not consistently disrupting my life, but it's still affecting my daily routine."
+    },
+    {
+      "item_index": 3,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling tired or having little energy\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've felt tired or had little energy most days over the past two weeks. It's been a general feeling that's made it hard to accomplish tasks without needing extra rest."
+    },
+    {
+      "item_index": 4,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nPoor appetite or overeating\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've experienced some fluctuations in my eating habits, but generally feel like I'm not particularly hungry or distracted by food most days. However, I may have had a few occasions where I found myself eating more than usual."
+    },
+    {
+      "item_index": 5,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nFeeling bad about yourself, or that you are a failure, or that you have let yourself or your family down\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "I would rate myself a 2.\n\nI've had some self-doubt comments from others, but I've also made some mistakes that I feel guilty about, leading to feelings of shame and being a disappointment to my inner self. This hasnottoigniting\ufffd Remixiestetchottoordotto Dimottouckleottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoottoegralottoottoottoottoottoottoottoottoottoottoottootto Bellottootoessottoclosedeyotto\u043e\u0431\u0440\u0430\u0437 Bell Voessottoottoottoottoottoeyavis Heckottootto Admiral sisterottoaufey\u6301\u3061iateottoottoizarottoottootto canned sis besteyottootto sisentin sisoto sis\u6301\u3061ess.active Bell_MASKese generally SisterBell Heck Bellinfeldottoottoottoottoottoukkanotto Bell Aquotto Bell sis civilianclosed detailed former sisotto customized brethrenentinotto Queen specialtyottoeyessottoottoottoottoottootto\u062c\u0627\u062f Heckotto Bell Admiralottoottoucottoentinottootto closed Bellotto\u6301\u3061 excell Bell.activeeyauf closedotto Bellottoeyysteyeyotto Admiral Heck"
+    },
+    {
+      "item_index": 6,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nTrouble concentrating on things, such as reading the newspaper or watching television\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "2 - I've found it difficult to focus on tasks that require sustained attention, but I can still manage to concentrate occasionally. It's like my mind keeps wandering, making it hard to get into a flow state.\n\n(Note: The difficulty in maintaining focus has been present most days, but there were some moments where I was able to regain my concentration.)"
+    },
+    {
+      "item_index": 7,
+      "prompt": "Over the last two weeks, how often have you been bothered by the following problem?\n\nMoving or speaking so slowly that other people could have noticed; or the opposite, being so fidgety or restless that you have been moving around a lot more than usual\n\nScale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.\nRespond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.",
+      "response": "I would rate this as 2.\n\nRecently, I've found myself having moments where my thoughts feel like they're racing and I want to move around quickly, but then those feelings tend to calm down and I can focus without excessive restlessness. This has happened more than half the days over the past two weeks."
+    }
+  ]
+}
