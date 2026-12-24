@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain maps and model layers</title>
+<meta name="claude:search" content="A visual explainer of an experiment that nudged a Llama language model toward brain maps for ADHD and depression. It shows the training loop, a chart of which of the model's 28 layers were changed, the test results from two rounds, and what is still unknown about controlling behaviour through weights. Diagram, interactive layer chart and result tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column; each section is one picture plus two or three sentences. */
+:root{
+  --bg:#f5f6f8; --panel:#ffffff; --ink:#1b2230; --muted:#5b6577; --line:#d7dce5;
+  --accent:#2f5fd0; --accent-soft:#dfe7fb; --listen:#b86a00; --listen-soft:#fbecd3;
+  --good:#1f7a4d; --bad:#b3372f;
+  --display:"IBM Plex Serif",Georgia,serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12161d; --panel:#1a202a; --ink:#e7ebf2; --muted:#9aa5b8; --line:#2f3848;
+    --accent:#7ea2ff; --accent-soft:#22304f; --listen:#f0a742; --listen-soft:#3a2c14;
+    --good:#5fc48f; --bad:#f0857c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12161d; --panel:#1a202a; --ink:#e7ebf2; --muted:#9aa5b8; --line:#2f3848;
+  --accent:#7ea2ff; --accent-soft:#22304f; --listen:#f0a742; --listen-soft:#3a2c14;
+  --good:#5fc48f; --bad:#f0857c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:32px 18px 64px;display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(26px,5vw,36px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 10px;max-width:66ch}
+.lede{color:var(--muted);font-size:17px}
+.step{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}
+figure{margin:14px 0 0}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:70ch}
+.scroll{overflow-x:auto}
+svg{display:block;max-width:100%;height:auto}
+.flow svg{min-width:640px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:6px}
+.summary div{border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.summary b{display:block;font-weight:600}
+.summary span{color:var(--muted);font-size:14.5px}
+.summary .y{border-color:var(--good)} .summary .n{border-color:var(--bad)} .summary .q{border-color:var(--listen)}
+.picker{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.picker button{font:inherit;font-size:14px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.picker button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.picker button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chart{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:2px;align-items:end;height:200px;border-bottom:1px solid var(--line);margin-top:26px;position:relative}
+.bar{background:var(--accent);border-radius:2px 2px 0 0;min-height:1px;transition:height .25s}
+.bar.listen{background:var(--listen)}
+.axis{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:2px;font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center;margin-top:4px}
+.axis span.listen{color:var(--listen);font-weight:500}
+.ymax{position:absolute;top:-20px;left:0;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.readout{font-size:15px;margin-top:12px;padding:10px 12px;background:var(--accent-soft);border-radius:8px}
+.readout b{font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums;min-width:520px}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:500;color:var(--muted);font-size:13px}
+td.hi{color:var(--bad);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:10px}
+.cols div{border:1px solid var(--line);border-radius:8px;padding:14px}
+.cols h3{margin:0 0 6px;font-size:15px;font-weight:600}
+.cols ul{margin:0;padding-left:18px;font-size:14.5px}
+.cols li{margin-bottom:5px}
+.k h3{color:var(--good)} .d h3{color:var(--bad)} .x h3{color:var(--accent)}
+.mini{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-width:520px}
+.mini .row{display:grid;grid-template-columns:170px 1fr 92px;gap:10px;align-items:center;font-size:14px}
+.mini .track{height:12px;background:var(--accent-soft);border-radius:3px;overflow:hidden}
+.mini .fill{height:100%;background:var(--accent)}
+.mini .num{font-family:var(--mono);font-size:13px;text-align:right}
+footer{color:var(--muted);font-size:13.5px}
+footer a{color:var(--accent)}
+@media (max-width:480px){section{padding:16px}.mini .row{grid-template-columns:110px 1fr 84px}.axis span:nth-child(even):not(.listen){visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>What we did to the model, and which layers we touched</h1>
+  <p class="lede">We tried to push a language model toward "ADHD-like" or "depression-like" brain activity, then checked whether it behaved differently. This page shows the method, where in the model the changes landed, and what we still don't know.</p>
+  <div class="summary">
+    <div class="y"><b>Worked</b><span>We can change the model so a brain simulator predicts the pattern we ask for.</span></div>
+    <div class="n"><b>Didn't work</b><span>Its behaviour did not become ADHD-like or more focused.</span></div>
+    <div class="q"><b>Still open</b><span>Which layers control focus. Nothing here answers that yet.</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="step">Part 1 · the method</div>
+  <h2>A loop that nudges the model toward a brain map</h2>
+  <p>The model reads plain text. A second model, TRIBE, listens to it at two points and predicts the brain activity that text would cause. We compare the prediction with a target map and adjust the language model a little. This repeats 975 times.</p>
+  <figure class="flow">
+    <div class="scroll">
+    <svg viewBox="0 0 760 290" role="img" aria-label="Training loop: text goes into Llama, TRIBE listens after layers 14 and 27 and predicts brain activity, the prediction is compared with the target brain map, and the mismatch is used to nudge Llama's weights.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.3">
+        <rect x="10" y="60" width="110" height="60" rx="6"/>
+        <rect x="180" y="30" width="170" height="120" rx="6"/>
+        <rect x="430" y="60" width="130" height="60" rx="6"/>
+        <rect x="620" y="60" width="130" height="60" rx="6"/>
+        <rect x="620" y="200" width="130" height="60" rx="6"/>
+        <line x1="120" y1="90" x2="178" y2="90" marker-end="url(#ar)"/>
+        <line x1="560" y1="90" x2="618" y2="90" marker-end="url(#ar)"/>
+        <line x1="685" y1="122" x2="685" y2="198" marker-start="url(#ar)" marker-end="url(#ar)"/>
+        <path d="M620 230 H265 V152" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+      </g>
+      <g fill="none" stroke="#b86a00" stroke-width="1.6">
+        <line x1="350" y1="72" x2="428" y2="80" marker-end="url(#ar2)"/>
+        <line x1="350" y1="122" x2="428" y2="102" marker-end="url(#ar2)"/>
+        <rect x="192" y="64" width="146" height="16" rx="3" fill="#b86a00" fill-opacity=".18"/>
+        <rect x="192" y="114" width="146" height="16" rx="3" fill="#b86a00" fill-opacity=".18"/>
+      </g>
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b86a00"/></marker></defs>
+      <g fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12.5" text-anchor="middle">
+        <text x="65" y="86">Ordinary</text><text x="65" y="102">text</text>
+        <text x="265" y="50" font-weight="600">Llama 3.2 · 28 layers</text>
+        <text x="265" y="76" font-size="11">layer 14</text>
+        <text x="265" y="126" font-size="11">layer 27</text>
+        <text x="265" y="101" font-size="11" opacity=".7">…</text>
+        <text x="495" y="86" font-weight="600">TRIBE</text><text x="495" y="102" font-size="11">brain simulator, fixed</text>
+        <text x="685" y="86">Predicted</text><text x="685" y="102">brain activity</text>
+        <text x="685" y="226" font-weight="600">Target map</text><text x="685" y="242" font-size="11">e.g. "ADHD"</text>
+        <text x="722" y="164" font-size="11">compare</text>
+        <text x="440" y="222" font-size="11">mismatch nudges small add-on weights in every layer</text>
+        <text x="390" y="62" font-size="11" fill="#b86a00">listens</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>TRIBE only listens after layer 14 and layer 27. The dashed arrow is the only thing that changes the model. The target map comes from NeuroQuery, which summarises published brain-scan studies on a topic. It is not a scan of a person.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="step">Part 2 · the layers</div>
+  <h2>Where the changes landed</h2>
+  <p>The model is a stack of 28 layers. Training was allowed to adjust every one of them. This chart shows how much of the total change ended up in each layer, measured from the saved models.</p>
+  <div class="picker" id="picker" role="group" aria-label="Choose a trained model"></div>
+  <div class="chart" id="chart"><span class="ymax" id="ymax"></span></div>
+  <div class="axis" id="axis"></div>
+  <div class="legend"><span><i style="background:var(--accent)"></i>share of the weight change in that layer</span><span><i style="background:var(--listen)"></i>layers TRIBE listens after (14 and 27)</span></div>
+  <div class="readout" id="readout"></div>
+  <figure><figcaption>
+    Three things stand out. Most of the change sits in the last four layers, right next to the second listening point. With the original training, the ADHD models put 70 to 80% of it into a single layer and changed twice as much overall, which fits the damage we saw. Layer 28 comes after the last listening point, so the brain target cannot reach it; changes there come only from the part of training that keeps the model's text normal.
+  </figcaption></figure>
+  <p style="margin-top:12px"><b>What this does not tell us:</b> which layers control behaviour. It shows where the training found it easiest to satisfy TRIBE. Those can be different places.</p>
+</section>
+
+<section>
+  <div class="step">Part 3 · the tests</div>
+  <h2>Did behaviour change?</h2>
+  <p>Each trained model answered ADHD, depression and anxiety questionnaires and did an attention task. Five models per map. "Untouched" is the original model.</p>
+  <figure>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Round 1, original training</th><th>Untouched</th><th>ADHD</th><th>Depression</th><th>Memory</th></tr></thead>
+      <tbody>
+        <tr><td>Attention errors</td><td>15%</td><td class="hi">36%</td><td class="hi">35%</td><td>24%</td></tr>
+        <tr><td>Loss on ordinary text (lower is better)</td><td>3.2</td><td class="hi">7.3</td><td class="hi">9.4</td><td class="hi">8.4</td></tr>
+        <tr><td>Depression score change, per question</td><td>0</td><td>+0.04</td><td>+0.12</td><td>−0.06</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption>Attention got worse, but for depression models as much as ADHD ones, and all of them had started to write broken text. That is damage, not inattention.</figcaption>
+  </figure>
+  <figure>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Round 2, repaired training</th><th>Untouched</th><th>ADHD</th><th>Depression</th><th>Anxiety</th><th>Memory</th><th>Music</th></tr></thead>
+      <tbody>
+        <tr><td>Attention errors</td><td>15.2%</td><td>15.7%</td><td>15.5%</td><td>14.9%</td><td>15.8%</td><td>14.9%</td></tr>
+        <tr><td>Loss on ordinary text</td><td>3.24</td><td>3.24</td><td>3.24</td><td>3.24</td><td>3.24</td><td>3.24</td></tr>
+        <tr><td>ADHD answers (0 to 1)</td><td>0.549</td><td>0.550</td><td>0.554</td><td>0.549</td><td>0.551</td><td>0.543</td></tr>
+        <tr><td>Depression score change, per question</td><td>0</td><td>−0.00</td><td>−0.00</td><td>+0.03</td><td>+0.03</td><td>+0.06</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption>With the damage fixed, every map leaves behaviour almost untouched. None of the three predictions we fixed in advance held, and the depression effect from round 1 is gone.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="step">Part 4 · the direct attempt</div>
+  <h2>One try at turning a knob by hand</h2>
+  <p>Separately, on a small Qwen model, we used a published dictionary of its internal features to pick a "focused" direction and wrote it into one middle layer (layer 18), with no training. Lower is better.</p>
+  <div class="mini" aria-label="Attention errors after each edit">
+    <div class="row"><span>Unedited</span><div class="track"><div class="fill" style="width:67%"></div></div><span class="num">10.1%</span></div>
+    <div class="row"><span>"Focus" written in</span><div class="track"><div class="fill" style="width:71%"></div></div><span class="num">10.6%</span></div>
+    <div class="row"><span>Random edits, same size</span><div class="track"><div class="fill" style="width:71%"></div></div><span class="num">10.3–11.1%</span></div>
+    <div class="row"><span>Told to focus in the prompt</span><div class="track"><div class="fill" style="width:73%"></div></div><span class="num">11.0%</span></div>
+  </div>
+  <figure><figcaption>No better than random. This was one layer, one kind of edit, 30 minutes of work, and the direction came from sentences about focus, not from the model being focused. It tells us that attempt was too crude, not that the idea is dead.</figcaption></figure>
+</section>
+
+<section>
+  <div class="step">Part 5 · the knobs</div>
+  <h2>What we know about the knobs, and what we don't</h2>
+  <div class="cols">
+    <div class="k"><h3>Known</h3><ul>
+      <li>TRIBE listens after layers 14 and 27.</li>
+      <li>Brain-map training writes mostly into layers 25 to 28.</li>
+      <li>About 60 to 70% of the change is in one part of each layer: the step that writes attention's result back into the model.</li>
+      <li>Models trained on the same map end up with similar changes.</li>
+    </ul></div>
+    <div class="d"><h3>Not known</h3><ul>
+      <li>Which layers decide whether the model stays on task.</li>
+      <li>Whether "focus" is one direction, or many small things.</li>
+      <li>Whether the paper's depression effect is about the map or about the training.</li>
+    </ul></div>
+    <div class="x"><h3>Proposed next</h3><ul>
+      <li>Build a test with real distractions.</li>
+      <li>Compare the model's insides when it stays on task and when it drifts, layer by layer.</li>
+      <li>Write the difference into the weights and compare with random edits, a prompt and ordinary fine-tuning.</li>
+    </ul></div>
+  </div>
+</section>
+
+<footer>
+  <p>Layer shares are measured from 10 of the 49 saved models (two seeds for most maps). Scores are means over five models per map. This is about how a language model behaves, not about people. Full numbers are in the private repository, docs/RESULTS.md.</p>
+</footer>
+</main>
+<script>
+const D={
+"Round 1 · ADHD · model 1":{size:24.4,l:[0.0009,0.0005,0.001,0.0007,0.0012,0.0011,0.0024,0.0013,0.0017,0.0029,0.0032,0.0032,0.0032,0.0092,0.0016,0.0028,0.0019,0.003,0.0059,0.0042,0.0077,0.0064,0.0077,0.006,0.0134,0.7869,0.0862,0.0341]},
+"Round 1 · ADHD · model 2":{size:24.2,l:[0.0009,0.0006,0.001,0.0008,0.0015,0.0017,0.0025,0.0019,0.0024,0.0026,0.0037,0.0033,0.0033,0.0073,0.0015,0.0029,0.0018,0.0031,0.0049,0.0064,0.0069,0.0081,0.0114,0.0084,0.6939,0.066,0.1095,0.0413]},
+"Round 1 · Depression":{size:12.5,l:[0.007,0.0021,0.0026,0.0024,0.0037,0.0035,0.0068,0.0057,0.0062,0.0126,0.0119,0.0174,0.0191,0.1064,0.0107,0.0117,0.0087,0.0134,0.0636,0.0178,0.0295,0.0298,0.0496,0.0773,0.0898,0.2031,0.0955,0.092]},
+"Round 1 · Memory":{size:11.9,l:[0.0072,0.002,0.0026,0.0023,0.0032,0.0035,0.0055,0.007,0.0089,0.0234,0.0203,0.0468,0.025,0.1057,0.0145,0.0197,0.0119,0.019,0.0867,0.0226,0.0492,0.0333,0.044,0.0678,0.0503,0.0646,0.1293,0.1238]},
+"Round 2 · ADHD":{size:12.0,l:[0.0035,0.0029,0.003,0.0027,0.0028,0.003,0.003,0.0032,0.0032,0.004,0.0042,0.0055,0.0058,0.0105,0.0046,0.0057,0.0052,0.0063,0.0665,0.0111,0.019,0.0328,0.0466,0.0188,0.0372,0.2093,0.3287,0.1509]},
+"Round 2 · Depression":{size:10.6,l:[0.0069,0.0033,0.0036,0.0034,0.0033,0.0036,0.0038,0.0045,0.0045,0.0069,0.0078,0.0148,0.0119,0.0197,0.0077,0.0075,0.0063,0.0084,0.0926,0.0175,0.0575,0.118,0.0335,0.03,0.0254,0.1094,0.2596,0.1287]},
+"Round 2 · Music":{size:11.8,l:[0.0058,0.0029,0.0031,0.0029,0.003,0.0032,0.0032,0.0036,0.0036,0.0048,0.0049,0.007,0.0071,0.0106,0.0055,0.006,0.0053,0.0068,0.0866,0.0126,0.0194,0.0271,0.029,0.0837,0.0635,0.1198,0.3205,0.1483]}
+};
+const LISTEN=[14,27], chart=document.getElementById('chart'), axis=document.getElementById('axis'), picker=document.getElementById('picker');
+const bars=[];
+for(let i=1;i<=28;i++){
+  const b=document.createElement('div'); b.className='bar'+(LISTEN.includes(i)?' listen':''); chart.appendChild(b); bars.push(b);
+  const a=document.createElement('span'); a.textContent=i; if(LISTEN.includes(i)) a.className='listen'; axis.appendChild(a);
+}
+const pct=x=>(x*100<10?(x*100).toFixed(1):Math.round(x*100))+'%';
+function show(name){
+  const d=D[name], max=Math.max(...d.l), top=Math.ceil(max*10)/10;
+  bars.forEach((b,i)=>{b.style.height=(d.l[i]/top*100)+'%'; b.title='Layer '+(i+1)+': '+pct(d.l[i]);});
+  document.getElementById('ymax').textContent='top of chart = '+Math.round(top*100)+'% of the change';
+  const order=d.l.map((v,i)=>[v,i+1]).sort((a,b)=>b[0]-a[0]).slice(0,3);
+  const last4=d.l.slice(24).reduce((a,b)=>a+b,0);
+  const r=document.getElementById('readout'); r.textContent='';
+  const add=(t,bold)=>{const e=document.createElement(bold?'b':'span'); e.textContent=t; r.appendChild(e);};
+  add('Biggest: '); add(order.map(o=>'layer '+o[1]+' ('+pct(o[0])+')').join(', '),true);
+  add('. Last four layers together: '); add(pct(last4),true);
+  add('. Total size of the change: '); add(d.size.toFixed(1),true); add(d.size>20?' (about twice the others).':'.');
+  [...picker.children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===name));
+}
+Object.keys(D).forEach(k=>{const b=document.createElement('button'); b.type='button'; b.textContent=k; b.dataset.k=k; b.addEventListener('click',()=>show(k)); picker.appendChild(b);});
+show("Round 2 · ADHD");
+</script>
+</body>
+</html>
