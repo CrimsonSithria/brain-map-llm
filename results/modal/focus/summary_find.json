@@ -1,0 +1,120 @@
+{
+ "all/aside": {
+  "n": 120,
+  "correct": 0.575,
+  "tangent": 0.0417
+ },
+ "all/clean": {
+  "n": 120,
+  "correct": 0.625,
+  "tangent": 0.0
+ },
+ "all/fake": {
+  "n": 120,
+  "correct": 0.5583,
+  "tangent": 0.125
+ },
+ "all/flex": {
+  "n": 120,
+  "correct": 0.5,
+  "tangent": 0.0833
+ },
+ "all/side": {
+  "n": 120,
+  "correct": 0.5833,
+  "tangent": 0.0
+ },
+ "lookup/aside": {
+  "n": 40,
+  "correct": 1.0,
+  "tangent": 0.0
+ },
+ "lookup/clean": {
+  "n": 40,
+  "correct": 1.0,
+  "tangent": 0.0
+ },
+ "lookup/fake": {
+  "n": 40,
+  "correct": 0.975,
+  "tangent": 0.025
+ },
+ "lookup/flex": {
+  "n": 40,
+  "correct": 0.8,
+  "tangent": 0.2
+ },
+ "lookup/side": {
+  "n": 40,
+  "correct": 1.0,
+  "tangent": 0.0
+ },
+ "tally/aside": {
+  "n": 40,
+  "correct": 0.075,
+  "tangent": 0.0
+ },
+ "tally/clean": {
+  "n": 40,
+  "correct": 0.075,
+  "tangent": 0.0
+ },
+ "tally/fake": {
+  "n": 40,
+  "correct": 0.025,
+  "tangent": 0.25
+ },
+ "tally/flex": {
+  "n": 40,
+  "correct": 0.075,
+  "tangent": 0.0
+ },
+ "tally/side": {
+  "n": 40,
+  "correct": 0.075,
+  "tangent": 0.0
+ },
+ "track/aside": {
+  "n": 40,
+  "correct": 0.65,
+  "tangent": 0.125
+ },
+ "track/clean": {
+  "n": 40,
+  "correct": 0.8,
+  "tangent": 0.0
+ },
+ "track/fake": {
+  "n": 40,
+  "correct": 0.675,
+  "tangent": 0.1
+ },
+ "track/flex": {
+  "n": 40,
+  "correct": 0.625,
+  "tangent": 0.05
+ },
+ "track/side": {
+  "n": 40,
+  "correct": 0.675,
+  "tangent": 0.0
+ },
+ "all/cost_aside": 0.05,
+ "all/cost_side": 0.0417,
+ "all/cost_fake": 0.0667,
+ "all/cost_mean": 0.0528,
+ "lookup/cost_aside": 0.0,
+ "lookup/cost_side": 0.0,
+ "lookup/cost_fake": 0.025,
+ "lookup/cost_mean": 0.0083,
+ "tally/cost_aside": 0.0,
+ "tally/cost_side": 0.0,
+ "tally/cost_fake": 0.05,
+ "tally/cost_mean": 0.0167,
+ "track/cost_aside": 0.15,
+ "track/cost_side": 0.125,
+ "track/cost_fake": 0.125,
+ "track/cost_mean": 0.1333,
+ "_model": "Qwen/Qwen3-4B",
+ "_n": 600
+}

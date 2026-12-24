@@ -1,0 +1,54 @@
+0 done, 30 to do
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights:  18%|█▊        | 72/398 [00:00<00:00, 719.90it/s]
+Loading weights:  36%|███▌      | 144/398 [00:00<00:00, 349.19it/s]
+Loading weights:  47%|████▋     | 189/398 [00:00<00:00, 276.50it/s]
+Loading weights:  56%|█████▌    | 223/398 [00:00<00:00, 272.19it/s]
+Loading weights:  64%|██████▍   | 254/398 [00:00<00:00, 271.95it/s]
+Loading weights:  72%|███████▏  | 285/398 [00:00<00:00, 267.52it/s]
+Loading weights:  84%|████████▍ | 334/398 [00:01<00:00, 319.01it/s]
+Loading weights:  93%|█████████▎| 369/398 [00:01<00:00, 287.26it/s]
+Loading weights: 100%|██████████| 398/398 [00:01<00:00, 311.44it/s]
+16/30  1s
+30/30  2s
+all/aside {'n': 6, 'correct': 0.3333, 'tangent': 0.0}
+all/clean {'n': 6, 'correct': 0.3333, 'tangent': 0.0}
+all/fake {'n': 6, 'correct': 0.3333, 'tangent': 0.3333}
+all/flex {'n': 6, 'correct': 0.6667, 'tangent': 0.0}
+all/side {'n': 6, 'correct': 0.3333, 'tangent': 0.0}
+lookup/aside {'n': 2, 'correct': 1.0, 'tangent': 0.0}
+lookup/clean {'n': 2, 'correct': 1.0, 'tangent': 0.0}
+lookup/fake {'n': 2, 'correct': 1.0, 'tangent': 0.0}
+lookup/flex {'n': 2, 'correct': 1.0, 'tangent': 0.0}
+lookup/side {'n': 2, 'correct': 1.0, 'tangent': 0.0}
+tally/aside {'n': 2, 'correct': 0.0, 'tangent': 0.0}
+tally/clean {'n': 2, 'correct': 0.0, 'tangent': 0.0}
+tally/fake {'n': 2, 'correct': 0.0, 'tangent': 0.5}
+tally/flex {'n': 2, 'correct': 0.5, 'tangent': 0.0}
+tally/side {'n': 2, 'correct': 0.0, 'tangent': 0.0}
+track/aside {'n': 2, 'correct': 0.0, 'tangent': 0.0}
+track/clean {'n': 2, 'correct': 0.0, 'tangent': 0.0}
+track/fake {'n': 2, 'correct': 0.0, 'tangent': 0.5}
+track/flex {'n': 2, 'correct': 0.5, 'tangent': 0.0}
+track/side {'n': 2, 'correct': 0.0, 'tangent': 0.0}
+all/cost_aside 0.0
+all/cost_side 0.0
+all/cost_fake 0.0
+all/cost_mean 0.0
+lookup/cost_aside 0.0
+lookup/cost_side 0.0
+lookup/cost_fake 0.0
+lookup/cost_mean 0.0
+tally/cost_aside 0.0
+tally/cost_side 0.0
+tally/cost_fake 0.0
+tally/cost_mean 0.0
+track/cost_aside 0.0
+track/cost_side 0.0
+track/cost_fake 0.0
+track/cost_mean 0.0
+_model Qwen/Qwen3-4B
+_n 30

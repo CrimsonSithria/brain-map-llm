@@ -1,0 +1,30 @@
+{
+ "commit": "ae953d9",
+ "model": "Qwen/Qwen3-4B",
+ "gpu": "NVIDIA A10, 23028 MiB",
+ "steps": [
+  {
+   "step": "smoke",
+   "exit": 0,
+   "seconds": 15
+  },
+  {
+   "step": "find",
+   "exit": 0,
+   "seconds": 42
+  },
+  {
+   "step": "tune",
+   "exit": 0,
+   "seconds": 26
+  }
+ ],
+ "packages": [
+  "accelerate==1.16.0",
+  "numpy==2.5.5",
+  "tokenizers==0.23.3",
+  "torch==2.16.0",
+  "transformers==5.27.1"
+ ],
+ "seconds_in_container": 89
+}

@@ -1,0 +1,62 @@
+0 done, 300 to do
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 8746.60it/s]
+16/300  1s
+32/300  2s
+48/300  3s
+64/300  4s
+80/300  5s
+96/300  6s
+112/300  7s
+128/300  8s
+144/300  8s
+160/300  9s
+176/300  10s
+192/300  11s
+208/300  12s
+224/300  13s
+240/300  14s
+256/300  15s
+272/300  16s
+288/300  17s
+300/300  18s
+all/aside {'n': 60, 'correct': 0.5167, 'tangent': 0.05}
+all/clean {'n': 60, 'correct': 0.5833, 'tangent': 0.0}
+all/fake {'n': 60, 'correct': 0.5, 'tangent': 0.2167}
+all/flex {'n': 60, 'correct': 0.4833, 'tangent': 0.0833}
+all/side {'n': 60, 'correct': 0.5667, 'tangent': 0.0}
+lookup/aside {'n': 20, 'correct': 0.85, 'tangent': 0.15}
+lookup/clean {'n': 20, 'correct': 1.0, 'tangent': 0.0}
+lookup/fake {'n': 20, 'correct': 0.95, 'tangent': 0.05}
+lookup/flex {'n': 20, 'correct': 0.8, 'tangent': 0.15}
+lookup/side {'n': 20, 'correct': 1.0, 'tangent': 0.0}
+tally/aside {'n': 20, 'correct': 0.05, 'tangent': 0.0}
+tally/clean {'n': 20, 'correct': 0.0, 'tangent': 0.0}
+tally/fake {'n': 20, 'correct': 0.0, 'tangent': 0.35}
+tally/flex {'n': 20, 'correct': 0.1, 'tangent': 0.05}
+tally/side {'n': 20, 'correct': 0.0, 'tangent': 0.0}
+track/aside {'n': 20, 'correct': 0.65, 'tangent': 0.0}
+track/clean {'n': 20, 'correct': 0.75, 'tangent': 0.0}
+track/fake {'n': 20, 'correct': 0.55, 'tangent': 0.25}
+track/flex {'n': 20, 'correct': 0.55, 'tangent': 0.05}
+track/side {'n': 20, 'correct': 0.7, 'tangent': 0.0}
+all/cost_aside 0.0666
+all/cost_side 0.0166
+all/cost_fake 0.0833
+all/cost_mean 0.0555
+lookup/cost_aside 0.15
+lookup/cost_side 0.0
+lookup/cost_fake 0.05
+lookup/cost_mean 0.0667
+tally/cost_aside -0.05
+tally/cost_side 0.0
+tally/cost_fake 0.0
+tally/cost_mean -0.0167
+track/cost_aside 0.1
+track/cost_side 0.05
+track/cost_fake 0.2
+track/cost_mean 0.1167
+_model Qwen/Qwen3-4B
+_n 300

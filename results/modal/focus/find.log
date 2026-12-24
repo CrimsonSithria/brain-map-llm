@@ -1,0 +1,81 @@
+0 done, 600 to do
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 7965.59it/s]
+16/600  1s
+32/600  2s
+48/600  2s
+64/600  3s
+80/600  4s
+96/600  5s
+112/600  6s
+128/600  6s
+144/600  8s
+160/600  9s
+176/600  9s
+192/600  11s
+208/600  11s
+224/600  12s
+240/600  13s
+256/600  14s
+272/600  14s
+288/600  15s
+304/600  16s
+320/600  17s
+336/600  17s
+352/600  18s
+368/600  19s
+384/600  20s
+400/600  20s
+416/600  21s
+432/600  22s
+448/600  23s
+464/600  24s
+480/600  25s
+496/600  26s
+512/600  27s
+528/600  28s
+544/600  29s
+560/600  30s
+576/600  32s
+592/600  33s
+600/600  34s
+all/aside {'n': 120, 'correct': 0.575, 'tangent': 0.0417}
+all/clean {'n': 120, 'correct': 0.625, 'tangent': 0.0}
+all/fake {'n': 120, 'correct': 0.5583, 'tangent': 0.125}
+all/flex {'n': 120, 'correct': 0.5, 'tangent': 0.0833}
+all/side {'n': 120, 'correct': 0.5833, 'tangent': 0.0}
+lookup/aside {'n': 40, 'correct': 1.0, 'tangent': 0.0}
+lookup/clean {'n': 40, 'correct': 1.0, 'tangent': 0.0}
+lookup/fake {'n': 40, 'correct': 0.975, 'tangent': 0.025}
+lookup/flex {'n': 40, 'correct': 0.8, 'tangent': 0.2}
+lookup/side {'n': 40, 'correct': 1.0, 'tangent': 0.0}
+tally/aside {'n': 40, 'correct': 0.075, 'tangent': 0.0}
+tally/clean {'n': 40, 'correct': 0.075, 'tangent': 0.0}
+tally/fake {'n': 40, 'correct': 0.025, 'tangent': 0.25}
+tally/flex {'n': 40, 'correct': 0.075, 'tangent': 0.0}
+tally/side {'n': 40, 'correct': 0.075, 'tangent': 0.0}
+track/aside {'n': 40, 'correct': 0.65, 'tangent': 0.125}
+track/clean {'n': 40, 'correct': 0.8, 'tangent': 0.0}
+track/fake {'n': 40, 'correct': 0.675, 'tangent': 0.1}
+track/flex {'n': 40, 'correct': 0.625, 'tangent': 0.05}
+track/side {'n': 40, 'correct': 0.675, 'tangent': 0.0}
+all/cost_aside 0.05
+all/cost_side 0.0417
+all/cost_fake 0.0667
+all/cost_mean 0.0528
+lookup/cost_aside 0.0
+lookup/cost_side 0.0
+lookup/cost_fake 0.025
+lookup/cost_mean 0.0083
+tally/cost_aside 0.0
+tally/cost_side 0.0
+tally/cost_fake 0.05
+tally/cost_mean 0.0167
+track/cost_aside 0.15
+track/cost_side 0.125
+track/cost_fake 0.125
+track/cost_mean 0.1333
+_model Qwen/Qwen3-4B
+_n 600
