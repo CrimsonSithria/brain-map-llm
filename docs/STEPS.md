@@ -86,5 +86,6 @@ file and log timestamps and are rounded. Failures and dropped ideas are included
 | 46 | 25 Dec, 01:50 | The user restated the goal: a hyper-focused model made by writing into its weights. Took stock: only one small attempt at that exists (section D). | Proposed making it the main line of work. Waiting for the user's choice. |
 | 47 | 25 Dec, 01:55 | Drafted the plan for writing focus into weights: a distraction test, directions taken from the model's own successes and failures, two kinds of edit, pass marks. | Draft, nothing run. `drivers/FOCUS_PLAN.md` |
 | 48 | 25 Dec, 02:00 | Measured where the brain-map training wrote into the model, from 10 saved models, and made a visual explainer of the whole project. | Most of the change is in layers 25 to 28. Round 1 ADHD models put 70 to 80% into one layer. `docs/explainer.html` |
+| 49 | 25 Dec, 02:00 | The user pointed out that writing focus in blind may not work and that the flow of activations during a task has to be understood first. Added a mapping stage to the plan: record every layer, then test cause by patching. | Plan updated, nothing run. `drivers/FOCUS_PLAN.md` section 2 |
 
 Modal has not been used for this work so far.

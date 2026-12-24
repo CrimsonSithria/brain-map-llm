@@ -6,7 +6,7 @@ task and does not drift. No brain maps and no TRIBE in this plan.
 The first attempt (`sae_focus.py`) failed for reasons this plan fixes: the direction came from sentences *about* focus, not from
 the model being focused; the test had no distractions; one layer, one kind of edit.
 
-Model: Qwen3-1.7B, thinking off (published SAEs for every layer). Budget: Modal, at most $15 of the user's $40, one A10G.
+Model: Qwen3-1.7B, thinking off (published SAEs for every layer). Budget: Modal, at most $20 of the user's $40, one A10G.
 
 ## 1. The focus test (built and frozen before any edit)
 Every item has one checkable answer. Three task families, each from several templates: keep a running total over a long list;
@@ -22,15 +22,29 @@ Templates are split three ways: find (get directions), tune (pick layer and stre
 Gate: the unedited model must lose 10 to 60 points to distraction on the tune set. If not, difficulty is adjusted on find and
 tune only, before any edit is made.
 
-## 2. Finding what to write
-From the unedited model on the find set, activity at the last position before the answer, every fourth layer:
+## 2. Map the flow first (added at the user's request: understand the activations before writing anything)
+For each item in the find set, the model runs three ways: clean, distracted and answered right, distracted and answered wrong.
+Activity is recorded at every layer, at four places in the text: the task instruction, the lure, the material after the lure,
+and the last position before the answer.
+- Watch: at which layer and place the distracted run first departs from the clean run, and at which layer right and wrong runs
+  part. Attention from the answer position to the instruction against attention to the lure, per layer and head. Which SAE
+  features switch on at the lure and which carry the task.
+- Test cause, not just correlation (activation patching): copy the clean run's activity into the distracted run at one layer and
+  place at a time and measure how much of the lost accuracy comes back. Do the reverse to see where copying in the distracted
+  activity breaks a clean run. The result is a layer-by-place map of where distraction enters, where it is carried and where
+  the model either recovers or drifts.
+- A layer and place counts as a knob only if patching there restores at least a third of the lost accuracy on held-out items.
+If no place reaches that mark, the conclusion is that focus is spread out, and section 3 is not run as written.
+
+## 2b. What to write, taken from that map
+Only at the layers the map marks as knobs:
 - A: distracted items it got right minus distracted items it got wrong (its own successes against its own failures).
 - B: clean items minus the same items with lures.
 - C: the SAE features that best separate A's two groups, combined (so the edit can be read in words).
 - D: the old sentence-pair direction, for comparison.
 
 ## 3. Writing it in (permanent edits, no prompt, no hook at run time)
-- Add: a bias along the direction in one to three layers.
+- Add: a bias along the direction in one to three of the knob layers.
 - Remove: rewrite the layers' output weights so they can no longer write along the "got distracted" direction.
 Layer, edit type and strength are picked on the tune set, with the guards as limits.
 
