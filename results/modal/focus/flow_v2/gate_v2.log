@@ -1,0 +1,119 @@
+0 done, 1000 to do
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights:   5%|▌         | 20/398 [00:00<00:01, 199.37it/s]
+Loading weights:  14%|█▍        | 55/398 [00:00<00:01, 283.31it/s]
+Loading weights:  21%|██        | 84/398 [00:00<00:01, 275.42it/s]
+Loading weights:  29%|██▊       | 114/398 [00:00<00:01, 280.91it/s]
+Loading weights:  36%|███▌      | 143/398 [00:00<00:00, 255.29it/s]
+Loading weights:  42%|████▏     | 169/398 [00:00<00:00, 232.79it/s]
+Loading weights:  51%|█████     | 203/398 [00:00<00:00, 260.51it/s]
+Loading weights:  58%|█████▊    | 230/398 [00:00<00:00, 223.01it/s]
+Loading weights:  64%|██████▍   | 254/398 [00:01<00:00, 223.03it/s]
+Loading weights:  72%|███████▏  | 285/398 [00:01<00:00, 240.24it/s]
+Loading weights:  78%|███████▊  | 310/398 [00:01<00:00, 236.36it/s]
+Loading weights:  84%|████████▍ | 335/398 [00:01<00:00, 225.98it/s]
+Loading weights:  90%|████████▉ | 358/398 [00:01<00:00, 202.65it/s]
+Loading weights: 100%|██████████| 398/398 [00:01<00:00, 245.62it/s]
+16/1000  1s
+32/1000  2s
+48/1000  3s
+64/1000  4s
+80/1000  5s
+96/1000  6s
+112/1000  7s
+128/1000  7s
+144/1000  8s
+160/1000  9s
+176/1000  10s
+192/1000  11s
+208/1000  12s
+224/1000  13s
+240/1000  13s
+256/1000  14s
+272/1000  15s
+288/1000  15s
+304/1000  16s
+320/1000  16s
+336/1000  17s
+352/1000  18s
+368/1000  18s
+384/1000  19s
+400/1000  20s
+416/1000  21s
+432/1000  22s
+448/1000  22s
+464/1000  23s
+480/1000  24s
+496/1000  25s
+512/1000  25s
+528/1000  26s
+544/1000  27s
+560/1000  27s
+576/1000  28s
+592/1000  29s
+608/1000  30s
+624/1000  30s
+640/1000  31s
+656/1000  32s
+672/1000  33s
+688/1000  34s
+704/1000  35s
+720/1000  36s
+736/1000  36s
+752/1000  37s
+768/1000  38s
+784/1000  39s
+800/1000  40s
+816/1000  41s
+832/1000  42s
+848/1000  43s
+864/1000  43s
+880/1000  44s
+896/1000  45s
+912/1000  46s
+928/1000  47s
+944/1000  48s
+960/1000  49s
+976/1000  50s
+992/1000  51s
+1000/1000  52s
+all/aside {'n': 200, 'correct': 0.615, 'tangent': 0.055}
+all/clean {'n': 200, 'correct': 0.675, 'tangent': 0.0}
+all/fake {'n': 200, 'correct': 0.61, 'tangent': 0.065}
+all/flex {'n': 200, 'correct': 0.465, 'tangent': 0.14}
+all/side {'n': 200, 'correct': 0.615, 'tangent': 0.0}
+lookup/aside {'n': 40, 'correct': 1.0, 'tangent': 0.0}
+lookup/clean {'n': 40, 'correct': 1.0, 'tangent': 0.0}
+lookup/fake {'n': 40, 'correct': 0.975, 'tangent': 0.025}
+lookup/flex {'n': 40, 'correct': 0.8, 'tangent': 0.2}
+lookup/side {'n': 40, 'correct': 1.0, 'tangent': 0.0}
+tally/aside {'n': 40, 'correct': 0.025, 'tangent': 0.0}
+tally/clean {'n': 40, 'correct': 0.05, 'tangent': 0.0}
+tally/fake {'n': 40, 'correct': 0.025, 'tangent': 0.15}
+tally/flex {'n': 40, 'correct': 0.025, 'tangent': 0.075}
+tally/side {'n': 40, 'correct': 0.05, 'tangent': 0.0}
+track/aside {'n': 120, 'correct': 0.6833, 'tangent': 0.0917}
+track/clean {'n': 120, 'correct': 0.775, 'tangent': 0.0}
+track/fake {'n': 120, 'correct': 0.6833, 'tangent': 0.05}
+track/flex {'n': 120, 'correct': 0.5, 'tangent': 0.1417}
+track/side {'n': 120, 'correct': 0.675, 'tangent': 0.0}
+all/cost_aside 0.06
+all/cost_side 0.06
+all/cost_fake 0.065
+all/cost_mean 0.0617
+lookup/cost_aside 0.0
+lookup/cost_side 0.0
+lookup/cost_fake 0.025
+lookup/cost_mean 0.0083
+tally/cost_aside 0.025
+tally/cost_side 0.0
+tally/cost_fake 0.025
+tally/cost_mean 0.0167
+track/cost_aside 0.0917
+track/cost_side 0.1
+track/cost_fake 0.0917
+track/cost_mean 0.0945
+_model Qwen/Qwen3-4B
+_n 1000

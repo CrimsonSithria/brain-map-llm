@@ -1,0 +1,8 @@
+0 done, 18 to do
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 8483.29it/s]
+10/18  1s
+18/18  2s
+18 pairs, 0 with a drop of at least 0.2
