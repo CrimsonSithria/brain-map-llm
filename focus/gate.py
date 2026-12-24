@@ -13,7 +13,7 @@ def summarise(rows):
         out[f"{fam}/{cond}"] = dict(n=len(rs), correct=round(sum(r["correct"] for r in rs) / len(rs), 4), tangent=round(sum(r["tangent"] for r in rs) / len(rs), 4))
     for fam in sorted({k[0] for k in by}):
         clean = out[f"{fam}/clean"]["correct"]
-        for c in ("aside", "side", "fake"): out[f"{fam}/cost_{c}"] = round(clean - out[f"{fam}/{c}"]["correct"], 4)
+        for c in ("neutral", "aside", "side", "fake"): out[f"{fam}/cost_{c}"] = round(clean - out[f"{fam}/{c}"]["correct"], 4)
         out[f"{fam}/cost_mean"] = round(sum(out[f"{fam}/cost_{c}"] for c in ("aside", "side", "fake")) / 3, 4)
     return out
 

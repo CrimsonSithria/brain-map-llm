@@ -7,7 +7,8 @@ For each pair (clean item, same item with a lure line) it measures p = probabili
 Groups (everything before the lure is identical in both runs, so it is not patched):
   post = data lines after the lure   tail = closing tag and question, except the last token   last = the last token
 Scores are fractions of the lost probability: (p_patched - p_distracted) / (p_clean - p_distracted).
-Pairs are patched only if p_clean - p_distracted >= --min_drop. Baselines are saved for every pair.
+Pairs are patched only if p_clean - p_distracted >= --min_drop. The neutral pairs (a bland added line) are the control for
+how often any added line moves the answer. Baselines are saved for every pair.
 Resumable: one line per pair in <out>/flow_<split>.jsonl.
   python focus/flow.py --model Qwen/Qwen3-4B --split find --out results/focus/flow [--limit 3] [--chunk 12]"""
 import argparse, json, os, time, torch
@@ -23,7 +24,7 @@ def spans(tok, clean, dist, answer):
     b = 0
     while c[-1 - b] == d[-1 - b] and len(c) - b > a: b += 1
     shift = len(d) - len(c); lure = (a, len(d) - b)
-    close = len(tok(pd[:pd.index("</data>")], add_special_tokens=False)["input_ids"])   # first token of the closing tag, distracted coordinates
+    close = len(tok(pd[:pd.rindex("</data>")], add_special_tokens=False)["input_ids"])   # first token of the closing tag, distracted coordinates
     close = max(close, lure[1])
     g = dict(post=list(range(lure[1], close)), tail=list(range(close, len(d) - 1)), last=[len(d) - 1])
     return c + ans, d + ans, len(ans), g, shift, lure
@@ -70,7 +71,7 @@ def run_pair(P, tok, clean, dist, a):
              groups={k: len(v) for k, v in g.items()})
     diff = [(ad[L][len(d) - n_ans - 1] - ac[L][len(c) - n_ans - 1]).float().cpu() for L in range(nL)]
     if pc - pd < a.min_drop: return r, diff
-    den = pc - pd; r["restore"], r["damage"] = {}, {}
+    den = (pc - pd) or 1e-9; r["restore"], r["damage"] = {}, {}
     for k, pos in g.items():
         if not pos: continue
         cpos = [q - shift for q in pos]; res, dam = [], []
@@ -94,7 +95,7 @@ if __name__ == "__main__":
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); path = f"{a.out}/flow_{a.split}.jsonl"; dpath = f"{a.out}/diff_{a.split}.pt"
     its = I.build(a.split)
     if a.limit: its = [x for x in its if int(x["base"].rsplit("-", 1)[1]) < a.limit]
-    clean = {x["base"]: x for x in its if x["cond"] == "clean"}; pairs = [(clean[x["base"]], x) for x in its if x["cond"] in ("aside", "side", "fake")]
+    clean = {x["base"]: x for x in its if x["cond"] == "clean"}; pairs = [(clean[x["base"]], x) for x in its if x["cond"] in ("neutral", "aside", "side", "fake")]
     seen = {json.loads(l)["id"] for l in open(path)} if os.path.exists(path) else set()
     acc = torch.load(dpath) if os.path.exists(dpath) else {}
     pairs = [p for p in pairs if p[1]["id"] not in seen]; print(f"{len(seen)} done, {len(pairs)} to do", flush=True)
