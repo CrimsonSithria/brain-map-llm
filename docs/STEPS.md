@@ -58,7 +58,7 @@ file and log timestamps and are rounded. Failures and dropped ideas are included
 | 28 | about 15:03 | Quadrillion stopped the GPU because it counted the background run as idle. | **Interrupted**, nothing finished was lost. Restarted at 15:09; three part-trained models continued from checkpoints. | `results/round2_a100/r2_first_part.log` |
 | 29 | 15:29 | The fourth parallel job kept running out of GPU memory and skipping models. | Cut to three at a time and put the skipped models back in the queue. | `cloud/r2.sh` |
 | 30 | 15:38 | The GPU was again being counted as idle. | Fixed with a notebook cell that runs exactly as long as the experiment. | [LAB_NOTES.md](LAB_NOTES.md) |
-| 31 | from 15:09 | Training and testing 25 models, three at a time. | **Running.** At 16:40: 14 of 25 done, 3 in progress, no new failures since step 29, 10.31 credits left. | |
+| 31 | from 15:09 | Training and testing 25 models, three at a time. | **Running.** At 17:10: 19 of 25 done, 3 in progress, no new failures since step 29, 8.84 credits left. | |
 | 39 | 16:15 | Wrote the round 2 analysis script while the run was still going, tested it on made-up numbers, and pushed it before looking at the new models' combined scores. | Ready. One or two early models had been looked at to check that the run worked. | `drivers/analyse2.py` |
 
 ## F. Publishing and clean-up
