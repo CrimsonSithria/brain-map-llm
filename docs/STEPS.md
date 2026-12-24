@@ -87,5 +87,6 @@ file and log timestamps and are rounded. Failures and dropped ideas are included
 | 47 | 25 Dec, 01:55 | Drafted the plan for writing focus into weights: a distraction test, directions taken from the model's own successes and failures, two kinds of edit, pass marks. | Draft, nothing run. `drivers/FOCUS_PLAN.md` |
 | 48 | 25 Dec, 02:00 | Measured where the brain-map training wrote into the model, from 10 saved models, and made a visual explainer of the whole project. | Most of the change is in layers 25 to 28. Round 1 ADHD models put 70 to 80% into one layer. `docs/explainer.html` |
 | 49 | 25 Dec, 02:00 | The user pointed out that writing focus in blind may not work and that the flow of activations during a task has to be understood first. Added a mapping stage to the plan: record every layer, then test cause by patching. | Plan updated, nothing run. `drivers/FOCUS_PLAN.md` section 2 |
+| 50 | 25 Dec, 02:15 | The user asked whether public activation data could save us the mapping. Checked what exists. | No dataset for our task, but public feature dictionaries and tracing tools cover the slow part. Plan switched to Qwen3-4B to use them. `drivers/FOCUS_PLAN.md` |
 
 Modal has not been used for this work so far.

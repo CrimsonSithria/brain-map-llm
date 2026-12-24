@@ -6,7 +6,7 @@ task and does not drift. No brain maps and no TRIBE in this plan.
 The first attempt (`sae_focus.py`) failed for reasons this plan fixes: the direction came from sentences *about* focus, not from
 the model being focused; the test had no distractions; one layer, one kind of edit.
 
-Model: Qwen3-1.7B, thinking off (published SAEs for every layer). Budget: Modal, at most $20 of the user's $40, one A10G.
+Model: Qwen3-4B, thinking off (see the public tools in section 2). Budget: Modal, at most $20 of the user's $40, one A10G.
 
 ## 1. The focus test (built and frozen before any edit)
 Every item has one checkable answer. Three task families, each from several templates: keep a running total over a long list;
@@ -35,6 +35,16 @@ and the last position before the answer.
   the model either recovers or drifts.
 - A layer and place counts as a knob only if patching there restores at least a third of the lost accuracy on held-out items.
 If no place reaches that mark, the conclusion is that focus is spread out, and section 3 is not run as written.
+
+### Public tools that replace part of this work (checked 25 Dec 2026)
+No public dataset holds activations for our task, because activations depend on the exact text. What is public is the slow part:
+- Neuronpedia (neuronpedia.org): feature dictionaries with descriptions, and a browser tracer that draws which features lead to
+  an answer for a prompt you type. Free, no compute of ours. Lists Qwen3-4B, Gemma 3 from 270M up, Llama 3.2 1B and others.
+- circuit-tracer (open source, from the Anthropic Fellows program): the same tracing on our own prompts in bulk, with ready-made
+  transcoders for Gemma 2 2B, Llama 3.2 1B, Gemma 3 (270M to 27B) and Qwen3-4B.
+- Gemma Scope 2 (Google DeepMind) and Qwen-Scope (Alibaba): dictionaries for every layer.
+So: use Qwen3-4B in place of Qwen3-1.7B (not gated, has both dictionaries and tracer support), look at a handful of items in the
+Neuronpedia tracer first, then run tracing and patching on the full item set with circuit-tracer.
 
 ## 2b. What to write, taken from that map
 Only at the layers the map marks as knobs:
