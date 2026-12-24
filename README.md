@@ -15,11 +15,13 @@ This is about how a language model behaves. It is not evidence about patients.
 | Question | Answer so far |
 |---|---|
 | Does the depression result reproduce? | Yes, in direction and rough size: +0.104 per PHQ-8 item over five seeds (paper +0.133). |
-| Does the ADHD map do something ADHD-specific? | Not in round 1. None of three predictions fixed in advance held. ADHD and depression models looked alike. |
+| Does the ADHD map do something ADHD-specific? | Not in either round. In round 1, none of three predictions fixed in advance held. ADHD and depression models looked alike. |
 | Why do trained models do worse on attention tasks? | They look damaged, not inattentive. |
 | Where does the damage come from? | In the two models checked, text is intact for about the first 20 tokens and then falls apart. The training only protects the first 50 words of a text, which is our leading explanation. |
 | Can "focus" be written straight into weights using published SAEs? | Not in one first attempt (Qwen3-1.7B, one layer). It did no better than random edits. |
-| Round 2: repaired training, five maps, flipped scales | Running. Plan in [`drivers/ADHD_PLAN2.md`](drivers/ADHD_PLAN2.md). |
+| Does protecting full passages stop the damage? | Yes. 25 new models match the unadapted model on ordinary text and still learn their maps. |
+| Do the repaired models do anything specific to ADHD or distress? | No. None of three new predictions held. |
+| Does the depression rise survive the repair? | No: +0.117 per PHQ-8 item before, -0.003 after. Seen afterwards, not predicted. |
 
 **Every step in order, including failures: [`docs/STEPS.md`](docs/STEPS.md).** Full numbers and caveats: [`docs/RESULTS.md`](docs/RESULTS.md). How to rerun: [`docs/RECIPES.md`](docs/RECIPES.md).
 What broke and what was dropped: [`docs/LAB_NOTES.md`](docs/LAB_NOTES.md).

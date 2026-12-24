@@ -58,8 +58,12 @@ file and log timestamps and are rounded. Failures and dropped ideas are included
 | 28 | about 15:03 | Quadrillion stopped the GPU because it counted the background run as idle. | **Interrupted**, nothing finished was lost. Restarted at 15:09; three part-trained models continued from checkpoints. | `results/round2_a100/r2_first_part.log` |
 | 29 | 15:29 | The fourth parallel job kept running out of GPU memory and skipping models. | Cut to three at a time and put the skipped models back in the queue. | `cloud/r2.sh` |
 | 30 | 15:38 | The GPU was again being counted as idle. | Fixed with a notebook cell that runs exactly as long as the experiment. | [LAB_NOTES.md](LAB_NOTES.md) |
-| 31 | from 15:09 | Training and testing 25 models, three at a time. | **Running.** At 17:10: 19 of 25 done, 3 in progress, no new failures since step 29, 8.84 credits left. | |
+| 31 | 15:09 to 17:33 | Training and testing 25 models, three at a time. | Done at 17:33. All 25 trained and tested, no further failures. | `results/round2_a100/r2.log` |
 | 39 | 16:15 | Wrote the round 2 analysis script while the run was still going, tested it on made-up numbers, and pushed it before looking at the new models' combined scores. | Ready. One or two early models had been looked at to check that the run worked. | `drivers/analyse2.py` |
+| 40 | 17:37 | Checked every score and model was on the workspace disk, then removed the A100. | GPU gone, 7.61 credits left. | |
+| 41 | 17:40 | Packed the models and records on Quadrillion's free CPU, checked the packed models match the originals, and added all scores, logs and training curves here. | 122 tests, 26 models (25 plus one pilot). | `results/round2_a100/` |
+| 42 | 17:45 | Ran the planned analysis. | The repair works. **None of the three predictions held.** | `results/round2_a100/analysis.txt` |
+| 43 | 17:50 | Looked at two things that were not in the plan: the paper-style PHQ-8 change and how well each map was learned. | The depression rise disappears with the repaired training. | `drivers/after2.py` |
 
 ## F. Publishing and clean-up
 

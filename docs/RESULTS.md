@@ -83,8 +83,49 @@ Qwen3-1.7B, features from the published Qwen-Scope SAEs, written as a bias in la
 
 No better than random. Log: [`results/logs/sae_focus.log`](../results/logs/sae_focus.log).
 
-## 6. Round 2
+## 6. Round 2: repaired training, five maps
 
-Running. Plan: [`drivers/ADHD_PLAN2.md`](../drivers/ADHD_PLAN2.md). An early observation from the MacBook: the unadapted
-model gives fairly high numbers even when the scale is flipped, so part of what these questionnaires measure in this model
-is a habit of picking mid-to-high numbers.
+25 new models: ADHD, depression, anxiety, memory and music, five seeds each. The plan
+([`ADHD_PLAN2.md`](../drivers/ADHD_PLAN2.md)) and the [analysis script](../drivers/analyse2.py) were fixed first.
+Full output: [`analysis.txt`](../results/round2_a100/analysis.txt).
+
+**The repair works.** Text loss is 3.24 for every new map, the same as the unadapted model (round 1: 7 to 9). The maps are
+still learned, a little less well: 0.43 for depression (round 1: 0.48), 0.34 for ADHD (round 1: 0.46). All new models
+passed the plan's checks at full strength, so full strength is what is judged.
+
+**None of the three predictions held.** Content scores run from 0 to 1.
+
+| Prediction | Difference (95% interval) | p | Holm p | Result |
+|---|---|---|---|---|
+| Depression and anxiety maps raise distress answers more than memory and music | +0.002 (-0.001 to +0.004) | 0.12 | 0.25 | Not supported |
+| ADHD map raises ADHD answers more than distress answers, against depression and anxiety | +0.001 (-0.002 to +0.004) | 0.39 | 0.39 | Not supported |
+| ADHD map makes more letter-task errors than the other four | +0.4 points of error (+0.1 to +0.8) | 0.025 | 0.074 | Not supported after correction |
+
+- Asked in words (often or rarely), the first one came out **backwards**: depression and anxiety maps said "often" to
+  distress items less than memory and music did (-0.34 log-odds, p 0.001).
+- The letter-task difference is tiny: 15.7% errors for ADHD, 15.2% unadapted. The memory map was at 15.8%.
+
+### Seen afterwards, not predicted
+From [`after_the_fact.txt`](../results/round2_a100/after_the_fact.txt), uncorrected.
+
+PHQ-8 change in points per item, scored the paper's way (scale the normal way round, token probabilities):
+
+| Map | Round 1 training | Repaired training |
+|---|---|---|
+| Depression | +0.117 | -0.003 |
+| ADHD | +0.042 | -0.004 |
+| Memory | -0.063 | +0.027 |
+| Anxiety | not trained | +0.029 |
+| Music | not trained | **+0.062** |
+
+- **The depression rise we reproduced from the paper disappears with the repaired training** (difference 0.120, p 0.009),
+  although the depression map is learned almost as well.
+- Damage is probably not the whole story. Round 1 depression models at quarter strength show no measurable damage and still
+  rise by 0.031. Safer reading: the rise depends on how the model is trained, not only on the brain map.
+- With the repaired training, music raises PHQ-8 the most. Most of that is a taste for higher numbers: when the scale is
+  flipped as well, its content score does not rise.
+
+### Limits
+One model family, one training recipe, five seeds. The repaired training pulls harder towards the original model, so it could
+also be holding back a real effect. The unadapted model partly ignores flipped scales, so content scores are a blunt measure.
+None of this is evidence about people.
