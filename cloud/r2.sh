@@ -26,4 +26,4 @@ worker() { for s in 1 2 3 4 5; do for m in adhd depression anxiety memory music;
   mkdir lock/$K-$m$s 2>/dev/null || continue
   trl $m $s $K && dt L$K-$m$s L${K}_$m$s=$(P $m $s $K)@1 L${K}_$m$s=$(P $m $s $K)@0.5 L${K}_$m$s=$(P $m $s $K)@0.25
 done; done; }
-rm -rf lock/*; w=""; for i in 1 2 3 4; do worker & w="$w $!"; done; wait $w; wait; echo "R2_DONE $(date)"
+rm -rf lock/*; w=""; for i in 1 2 3; do worker & w="$w $!"; done; wait $w; wait; echo "R2_DONE $(date)"

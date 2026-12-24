@@ -21,5 +21,9 @@
 - Put the Python environment and package cache in `/tmp`. The shared workspace disk is slow for small files.
 - With 32 GB of system memory, load one model at a time. The scripts use a lock for this.
 - An A100 is about as fast per training step as the MacBook. The gain is running three to five jobs at once.
-- Round 1 used 8.79 credits. The machine had no idle shut-off, so remove it by hand when the run ends.
+- Round 1 used 8.79 credits. Remove the GPU by hand when a run ends.
+- Quadrillion stops a GPU after roughly 15 to 20 idle minutes, and background jobs do not count as activity. Round 2 was
+  stopped once this way. A running notebook cell does count, so keep one open that lasts exactly as long as the run.
+- `train_long.py` needs about 25 GB of GPU memory, so three fit on an 80 GB card. A fourth fails at once, and a queue that
+  marks jobs as taken before they succeed will then skip all of them.
 - Pasting long base64 into a web terminal corrupts it. Paste plain text and check the sha1.

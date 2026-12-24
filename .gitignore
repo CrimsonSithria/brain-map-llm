@@ -2,7 +2,8 @@
 /tribev2/
 /venv/
 /venv_nq/
-/maps/
+/maps/nq_cache/
+/maps/lib/
 /out/
 /runs/
 /logs/

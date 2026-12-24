@@ -1,0 +1,13 @@
+term,status,n_nonzero,max_z,mean_abs,alias_of,duplicate_of,distinct,selected,path
+adhd,ok,28542,14.317235946655273,1.723657488822937,,,1,1,maps/adhd/nii/adhd.nii.gz
+impulsivity,ok,28542,15.019728660583496,1.4426391124725342,,,1,1,maps/adhd/nii/impulsivity.nii.gz
+attention,ok,28542,16.86491584777832,2.111762285232544,,,1,1,maps/adhd/nii/attention.nii.gz
+sustained attention,ok,28542,10.896480560302734,1.7476298809051514,,,1,1,maps/adhd/nii/sustained_attention.nii.gz
+inhibition,ok,28542,22.924453735351562,2.0758137702941895,,,1,1,maps/adhd/nii/inhibition.nii.gz
+working memory,ok,28542,14.111764907836914,1.0861485004425049,,,1,1,maps/adhd/nii/working_memory.nii.gz
+autism,ok,28542,14.490782737731934,1.563544750213623,,,1,1,maps/adhd/nii/autism.nii.gz
+schizophrenia,ok,28542,20.177406311035156,1.4751933813095093,,,1,1,maps/adhd/nii/schizophrenia.nii.gz
+dyslexia,ok,28542,12.182862281799316,1.8511582612991333,,,1,1,maps/adhd/nii/dyslexia.nii.gz
+depression,ok,28542,12.013083457946777,1.8281397819519043,,,1,1,maps/adhd/nii/depression.nii.gz
+anxiety,ok,28542,27.280874252319336,1.6781513690948486,,,1,1,maps/adhd/nii/anxiety.nii.gz
+language,ok,28542,11.713011741638184,1.0765236616134644,,,1,1,maps/adhd/nii/language.nii.gz

@@ -1,0 +1,3 @@
+term,status,n_nonzero,max_z,mean_abs,alias_of,duplicate_of,distinct,selected,path
+anxiety,ok,28542,27.280874252319336,1.6781513690948486,,,1,1,maps/round2/nii/anxiety.nii.gz
+music,ok,28542,14.724285125732422,0.8101427555084229,,,1,1,maps/round2/nii/music.nii.gz

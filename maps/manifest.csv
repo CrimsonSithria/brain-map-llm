@@ -1,0 +1,2 @@
+term,status,n_nonzero,max_z,mean_abs,alias_of,duplicate_of,distinct,selected,path
+depression,ok,28542,12.013083457946777,1.8281397819519043,,,1,1,maps/nii/depression.nii.gz

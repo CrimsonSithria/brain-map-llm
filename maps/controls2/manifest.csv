@@ -1,0 +1,5 @@
+term,status,n_nonzero,max_z,mean_abs,alias_of,duplicate_of,distinct,selected,path
+memory,ok,28542,8.221583366394043,1.0060968399047852,,,1,1,maps/controls2/nii/memory.nii.gz
+reward,ok,28542,26.30666160583496,1.0677599906921387,,,1,1,maps/controls2/nii/reward.nii.gz
+manipulation,ok,28542,18.576448440551758,1.9394642114639282,,,1,1,maps/controls2/nii/manipulation.nii.gz
+attention,ok,28542,16.86491584777832,2.111762285232544,,,1,1,maps/controls2/nii/attention.nii.gz

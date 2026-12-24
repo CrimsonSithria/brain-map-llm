@@ -31,10 +31,12 @@ What broke and what was dropped: [`docs/LAB_NOTES.md`](docs/LAB_NOTES.md).
 | `docs/` | results, recipes, lab notes |
 | `drivers/` | scripts for an Apple-silicon Mac, plus both plans, written before the scores they judge |
 | `cloud/` | scripts for one CUDA GPU (used on an 80 GB A100) |
-| `results/` | scores, questionnaire transcripts and logs |
+| `results/` | scores, questionnaire transcripts, training curves and logs |
+| `maps/` | the brain maps, generated with NeuroQuery |
+| `tools/` | check that every local model file is on Hugging Face |
 
 Trained adapters: [saaaxxx/Llama-3.2-3B-brain-map-loras](https://huggingface.co/saaaxxx/Llama-3.2-3B-brain-map-loras) on
 Hugging Face (private for now). It has the 9 MacBook models and the 15 from round 1.
 
-Not included: the authors' code (its licence is MIT with the Commons Clause, so the recipe fetches it), Llama's own weights,
-and the brain maps (the recipe rebuilds them).
+Not included: the authors' code and training passages (their licence is MIT with the Commons Clause, so the recipe fetches
+both at the exact version used), Llama's own weights, and download caches.

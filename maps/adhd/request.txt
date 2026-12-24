@@ -1,0 +1,12 @@
+adhd
+impulsivity
+attention
+sustained attention
+inhibition
+working memory
+autism
+schizophrenia
+dyslexia
+depression
+anxiety
+language

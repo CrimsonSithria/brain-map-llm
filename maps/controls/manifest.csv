@@ -1,0 +1,4 @@
+term,status,n_nonzero,max_z,mean_abs,alias_of,duplicate_of,distinct,selected,path
+language,ok,28542,11.713011741638184,1.0765236616134644,,,1,1,maps/controls/nii/language.nii.gz
+vision,ok,28542,16.758960723876953,2.0625557899475098,,,1,1,maps/controls/nii/vision.nii.gz
+depression,ok,28542,12.013083457946777,1.8281397819519043,,,1,1,maps/controls/nii/depression.nii.gz
