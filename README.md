@@ -38,7 +38,7 @@ What broke and what was dropped: [`docs/LAB_NOTES.md`](docs/LAB_NOTES.md).
 | `tools/` | check that every local model file is on Hugging Face |
 
 Trained adapters: [saaaxxx/Llama-3.2-3B-brain-map-loras](https://huggingface.co/saaaxxx/Llama-3.2-3B-brain-map-loras) on
-Hugging Face (private for now). It has the 9 MacBook models and the 15 from round 1.
+Hugging Face (private for now). It has the 9 MacBook models, the 15 from round 1, the 25 from round 2 and one pilot.
 
 Not included: the authors' code and training passages (their licence is MIT with the Commons Clause, so the recipe fetches
 both at the exact version used), Llama's own weights, and download caches.

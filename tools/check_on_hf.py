@@ -10,7 +10,7 @@ ok, no = [], []
 for f in sorted(glob.glob(H + "/brain-lora-repro/out/**/*.safetensors", recursive=True) + glob.glob(H + "/brain-lora-repro/hf_up/**/*.safetensors", recursive=True)):
     if os.path.islink(f): print("LINK", f); continue
     (ok if sha(open(f, "rb").read()) in remote else no).append(f)
-t = H + "/Downloads/round1_adapters.tar"
+t = H + "/Downloads/" + os.environ.get("ARCHIVE", "round1_adapters.tar")
 if os.path.exists(t):
     m = [sha(tarfile.open(t).extractfile(x).read()) in remote for x in tarfile.open(t).getmembers() if x.name.endswith(".safetensors")]
     (ok if m and all(m) else no).append(t); print("archive models on HF:", sum(m), "of", len(m))

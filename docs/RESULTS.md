@@ -126,6 +126,6 @@ PHQ-8 change in points per item, scored the paper's way (scale the normal way ro
   flipped as well, its content score does not rise.
 
 ### Limits
-One model family, one training recipe, five seeds. The repaired training pulls harder towards the original model, so it could
+One model family, one training recipe, five seeds. The repaired training holds more text to the original model, so it could
 also be holding back a real effect. The unadapted model partly ignores flipped scales, so content scores are a blunt measure.
 None of this is evidence about people.

@@ -62,8 +62,8 @@ file and log timestamps and are rounded. Failures and dropped ideas are included
 | 39 | 16:15 | Wrote the round 2 analysis script while the run was still going, tested it on made-up numbers, and pushed it before looking at the new models' combined scores. | Ready. One or two early models had been looked at to check that the run worked. | `drivers/analyse2.py` |
 | 40 | 17:37 | Checked every score and model was on the workspace disk, then removed the A100. | GPU gone, 7.61 credits left. | |
 | 41 | 17:40 | Packed the models and records on Quadrillion's free CPU, checked the packed models match the originals, and added all scores, logs and training curves here. | 122 tests, 26 models (25 plus one pilot). | `results/round2_a100/` |
-| 42 | 17:45 | Ran the planned analysis. | The repair works. **None of the three predictions held.** | `results/round2_a100/analysis.txt` |
-| 43 | 17:50 | Looked at two things that were not in the plan: the paper-style PHQ-8 change and how well each map was learned. | The depression rise disappears with the repaired training. | `drivers/after2.py` |
+| 42 | 17:41 | Ran the planned analysis. | The repair works. **None of the three predictions held.** | `results/round2_a100/analysis.txt` |
+| 43 | 17:41 | Looked at two things that were not in the plan: the paper-style PHQ-8 change and how well each map was learned. | The depression rise disappears with the repaired training. | `drivers/after2.py` |
 
 ## F. Publishing and clean-up
 
@@ -76,5 +76,6 @@ file and log timestamps and are rounded. Failures and dropped ideas are included
 | 36 | 15:54 | Wrote this step-by-step record and linked it from the README. | Done |
 | 37 | 15:57 | Checked that the Mac's copy of this repo matches GitHub. | Up to date |
 | 38 | 15:59 | New working rule: every step is recorded here and pushed as it happens. | In force |
+| 44 | 17:41 to 17:46 | Uploaded the 25 round 2 models and the pilot to Hugging Face and updated the model card. All 26 checksums match. Deleted the Mac's copies and the downloaded archive. | Done. Hugging Face now holds 59 weight files. |
 
 Modal has not been used for this work.
