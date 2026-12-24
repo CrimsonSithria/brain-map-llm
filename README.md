@@ -21,14 +21,14 @@ This is about how a language model behaves. It is not evidence about patients.
 | Can "focus" be written straight into weights using published SAEs? | Not in one first attempt (Qwen3-1.7B, one layer). It did no better than random edits. |
 | Round 2: repaired training, five maps, flipped scales | Running. Plan in [`drivers/ADHD_PLAN2.md`](drivers/ADHD_PLAN2.md). |
 
-Full numbers and caveats: [`docs/RESULTS.md`](docs/RESULTS.md). How to rerun: [`docs/RECIPES.md`](docs/RECIPES.md).
+**Every step in order, including failures: [`docs/STEPS.md`](docs/STEPS.md).** Full numbers and caveats: [`docs/RESULTS.md`](docs/RESULTS.md). How to rerun: [`docs/RECIPES.md`](docs/RECIPES.md).
 What broke and what was dropped: [`docs/LAB_NOTES.md`](docs/LAB_NOTES.md).
 
 ## What is in here
 
 | Folder | Contents |
 |---|---|
-| `docs/` | results, recipes, lab notes |
+| `docs/` | step-by-step record, results, recipes, lab notes, model card |
 | `drivers/` | scripts for an Apple-silicon Mac, plus both plans, written before the scores they judge |
 | `cloud/` | scripts for one CUDA GPU (used on an 80 GB A100) |
 | `results/` | scores, questionnaire transcripts, training curves and logs |

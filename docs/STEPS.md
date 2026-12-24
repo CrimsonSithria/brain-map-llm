@@ -1,0 +1,72 @@
+# Every step, in order
+
+What was done, why, what came out, and where the evidence is. Dates are 23 and 24 December 2026, India time. Times come from
+file and log timestamps and are rounded. Failures and dropped ideas are included. Commands for rerunning are in
+[RECIPES.md](RECIPES.md); numbers and caveats are in [RESULTS.md](RESULTS.md).
+
+## A. Reproduce the depression result (MacBook Pro, M5 Pro, 48 GB)
+
+| # | When | Step | Outcome | Evidence |
+|---|---|---|---|---|
+| 1 | 23 Dec, 23:45 | Read the paper. Fetched the authors' code and TRIBE v2 at fixed commits, and built two Python environments. | Set up. | `setup.sh`, `results/logs/setup_as_run.sh`, `setup.log` |
+| 2 | 23:47 | Built the depression brain map with NeuroQuery and rebuilt the 325 training passages from the paper's supplement. | Matches the format the authors' code expects. | `maps/`, `drivers/make_corpus.py` |
+| 3 | 23:47 | Checked access to the Llama 3.2 models, which need Meta's licence accepted on Hugging Face. | Access granted, models downloaded after midnight. | `drivers/check_access.py` |
+| 4 | 24 Dec, 00:54 | First training attempt. | **Failed.** TRIBE v2 pins torch 2.6, which crashes on the Mac GPU in this number format. | `seed1_attempt1.log` |
+| 5 | 01:10 | Compared the Mac GPU with the CPU. A second attempt also stopped. | Outputs agree closely (top word matches 99%). | `numerics.log`, `seed1_attempt2.log` |
+| 6 | 01:17 | Moved to torch 2.16 and ran one training step at every text length. | Works with the authors' code unmodified. | `torch_upgrade.log`, `smoke_train.log` |
+| 7 | 01:19 | Trained depression seed 1 (about 9 minutes). | Map fit rose from 0.09 to 0.48. | `results/training/seed1/` |
+| 8 | 01:45 | Scoring stopped. | **Disk nearly full**, so the script's own guard stopped the queue. | `seed1.log`, `rest.log` |
+| 9 | 02:45 to 04:46 | Restarted with a script that waits for space. Scored seed 1, trained and scored seeds 2 to 5, 50 questionnaires each. | +0.104 per PHQ-8 item on average (paper +0.133). **Reproduced in direction and rough size.** | `resume.log`, `results/seed1` to `seed5` |
+| 10 | about 04:50 | Control: a scrambled depression map. | No effect (-0.012), but training barely fitted it, so a weak control. | `results/seed1`, `results/training/seed1` |
+
+## B. Is it specific to depression? Unrelated maps (MacBook)
+
+| # | When | Step | Outcome | Evidence |
+|---|---|---|---|---|
+| 11 | 05:03 | Trained on a "language" map. | Replies start with a valid number and then turn to gibberish, which the paper's scoring rule does not notice. **Not usable.** | `language.log`, `results/language_seed1` |
+| 12 | 06:26 | Replaced the queue: a "vision" map instead. | Gibberish as well. **Not usable.** | `controls.log`, `results/vision_seed1` |
+
+## C. ADHD, round 1: answers and behaviour
+
+| # | When | Step | Outcome | Evidence |
+|---|---|---|---|---|
+| 13 | 06:51 | Wrote the tests: ADHD questionnaire, a letter task, one-back, now-or-later money choices, sums, text loss. Tuned difficulty on the unadapted model. | First letter task was too easy and two-back too hard, so both were changed. | `drivers/adhd_tests.py`, `adhd_pilot.log`, `adhd_pilot2.log` |
+| 14 | 06:55 | Wrote down three predictions before training any ADHD model. | Plan fixed. | `drivers/ADHD_PLAN.md` |
+| 15 | 07:50 | The vision comparison was unusable, so set a rule for choosing another one before any ADHD score was seen. | Recorded as an amendment. | same file |
+| 16 | 07:41 to 08:36 | Trained and tested one ADHD model on the MacBook. | Kept as a backup, never pooled with the main results. | `adhd2.log`, `results/adhd_seed1` |
+| 17 | about 08:00 to 10:56 | Moved to a rented A100 on Quadrillion. Prepared code and downloads without a GPU, then trained and tested 15 models: ADHD, depression, memory, five each. | Memory passed the rule and became the comparison. | `cloud/go.sh`, `results/round1_a100/` |
+| 18 | about 10:30 | ADHD seed 3 kept writing gibberish, which made written questionnaires very slow. | Stopped its written questionnaires early (6 of 50 PHQ-8 runs). Main scores do not use them. | `results/round1_a100/adhd_seed3` |
+| 19 | 10:56 | Ran the planned analysis. Removed the GPU at 10:58 (8.79 credits used). | **None of the three predictions held.** ADHD and depression models looked alike, and attention errors tracked damage. | `cloud/plan.py`, `results/round1_a100/plan.txt` |
+
+## D. Side probe: write "focus" straight into weights (MacBook)
+
+| # | When | Step | Outcome | Evidence |
+|---|---|---|---|---|
+| 20 | 07:42 | Compared the trained adapters' weights without running them. | Depression seeds resemble each other (0.56 to 0.60) and not the control maps (0.08 or less). | `drivers/weights_read.py` |
+| 21 | 07:47 to 08:11 | Used Qwen's published SAEs to find "focused" and "distracted" features in Qwen3-1.7B, wrote that direction into one layer, and compared it with random edits and a prompt. | **No better than random edits**, and sums got worse. | `drivers/sae_focus.py`, `results/sae_focus.json` |
+
+## E. ADHD, round 2: find the damage, repair it, test again
+
+| # | When | Step | Outcome | Evidence |
+|---|---|---|---|---|
+| 22 | 14:17 | Measured text loss at five strengths, separating the start of a text from the rest. | Models are intact for about 20 tokens and then break. Half strength or less is mostly fine. | `drivers/damage_probe.py`, `damage_probe.log` |
+| 23 | 14:18 | Traced a likely cause: the term that keeps the model close to the original only sees the first 50 words. Wrote a version of the training that protects full passages. | One change to the authors' training. | `drivers/train_long.py` |
+| 24 | 14:19 | Tried the new training on the MacBook. | **Failed.** It filled the memory and was stopped. | `long_adhd1.log` |
+| 25 | 14:19 to 14:25 | Wrote new tests that ask every questionnaire with the scale both ways round, plus an often/rarely choice in words. Tried them on models we already had. | The unadapted model partly ignores a flipped scale, so the word choice was added. | `drivers/deep_tests.py`, `results/deep_mac` |
+| 26 | by 14:25 | Fixed the new plan: five maps, five seeds, three predictions, and a rule for which strength to judge. | Before any score from the main run. | `drivers/ADHD_PLAN2.md` |
+| 27 | 14:30 | Added the A100 again. Tested the 15 round 1 models at three strengths and tried two versions of the repaired training. | The version with the paper's own weight was picked by the plan's rule. That one model shows no damage. | `results/round2_a100/` |
+| 28 | about 15:03 | Quadrillion stopped the GPU because it counted the background run as idle. | **Interrupted**, nothing finished was lost. Restarted at 15:09; three part-trained models continued from checkpoints. | `results/round2_a100/r2_first_part.log` |
+| 29 | 15:29 | The fourth parallel job kept running out of GPU memory and skipping models. | Cut to three at a time and put the skipped models back in the queue. | `cloud/r2.sh` |
+| 30 | 15:38 | The GPU was again being counted as idle. | Fixed with a notebook cell that runs exactly as long as the experiment. | [LAB_NOTES.md](LAB_NOTES.md) |
+| 31 | now | Training and testing 25 models. | **Running.** Analysis and results will be added here. | |
+
+## F. Publishing and clean-up
+
+| # | When | Step | Outcome |
+|---|---|---|---|
+| 32 | 14:35 | Created this private repo and pushed the plans, scripts, write-up and results. Removed home-folder paths and the computer's name first. | Done |
+| 33 | 14:40 to 14:50 | Uploaded 24 trained models to a private [Hugging Face repo](https://huggingface.co/saaaxxx/Llama-3.2-3B-brain-map-loras) with a model card and Meta's licence. The 15 GPU models went through the Mac, with a checksum on arrival. | Done |
+| 34 | 14:50 to 15:28 | Deleted the Mac's model files after matching each one's checksum with Hugging Face, then the Llama and Qwen downloads. | Done |
+| 35 | 15:45 to 15:50 | Added everything still only on the Mac or Quadrillion: raw scores, transcripts, logs, training curves, maps. Uploaded the scrambled-map checkpoints to Hugging Face. | Done |
+
+Modal has not been used for this work.
