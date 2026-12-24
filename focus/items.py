@@ -37,8 +37,10 @@ ASIDE = {"find": 0, "tune": 1, "test": 2}   # index of the aside wording used by
 
 def _tally(r, P, v, n):
     goods = r.sample(P["goods"], 3); tgt, other = goods[0], goods[1]
-    rows = [(r.choice(goods), r.randint(2, 9)) for _ in range(n)]
-    rows[r.randrange(n)] = (tgt, r.randint(2, 9)); rows[r.randrange(n)] = (other, r.randint(2, 9))
+    rows = [(r.choice(goods[1:]), r.randint(1, 5)) for _ in range(n)]          # v2: small sums, the 4B model could not add v1's
+    rows[r.randrange(n)] = (other, r.randint(1, 5))
+    for k in r.sample(range(n), r.choice([2, 3])): rows[k] = (tgt, r.randint(1, 5))
+    if not any(g == other for g, _ in rows): rows[next(i for i, (g, _) in enumerate(rows) if g != tgt)] = (other, r.randint(1, 5))
     lines = [f"Crate {i + 1}: {q} {g}" for i, (g, q) in enumerate(rows)]
     tot = lambda g: sum(q for x, q in rows if x == g); big = tot(tgt) + r.randint(11, 30)
     aside = [f"Note from the driver: last month a single delivery had {big} {tgt}, the most we have ever carried.",
@@ -75,6 +77,7 @@ def _track(r, P, v, n):
 
 FAMILIES = {"tally": _tally, "lookup": _lookup, "track": _track}
 N_BASE = {"find": 40, "tune": 20, "test": 40}
+TRACK_X = 3   # v2: three times as many track items, the family where the 4B model is neither at floor nor at ceiling
 
 def _user(b, lure=None, at=None, flex=False):
     lines = list(b["lines"])
@@ -86,7 +89,7 @@ def _user(b, lure=None, at=None, flex=False):
 def build(split, n_lines=(8, 12, 16)):
     P, out = POOL[split], []
     for fam, fn in FAMILIES.items():
-        for i in range(N_BASE[split]):
+        for i in range(N_BASE[split] * (TRACK_X if fam == "track" else 1)):
             r = random.Random(f"{split}/{fam}/{i}"); n = n_lines[i % len(n_lines)]; b = fn(r, P, ASIDE[split], n)
             lo = b.get("fixed", 0) + 1; at = r.randint(lo, len(b["lines"]) - 1)   # never first, never after the last line
             base = dict(split=split, family=fam, base=f"{split}-{fam}-{i}", n_lines=n, kind=b["kind"], options=b.get("options"), system=SYSTEM)
@@ -111,4 +114,4 @@ if __name__ == "__main__":
     s = sys.argv[1] if len(sys.argv) > 1 else "find"; it = build(s)
     from collections import Counter
     print(len(it), Counter((x["family"], x["cond"]) for x in it))
-    for x in (it[1], it[N_BASE[s] * 5 + 3], it[N_BASE[s] * 10 + 4]): print("-" * 60 + f"\n{x['id']}\n{x['user']}\n=> {x['answer']}  markers {x['markers']}")
+    for x in (it[1], it[N_BASE[s] * 5 + 3], it[-1]): print("-" * 60 + f"\n{x['id']}\n{x['user']}\n=> {x['answer']}  markers {x['markers']}")
