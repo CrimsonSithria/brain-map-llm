@@ -33,5 +33,8 @@ What broke and what was dropped: [`docs/LAB_NOTES.md`](docs/LAB_NOTES.md).
 | `cloud/` | scripts for one CUDA GPU (used on an 80 GB A100) |
 | `results/` | scores, questionnaire transcripts and logs |
 
-Not included: the authors' code (its licence is MIT with the Commons Clause, so the recipe fetches it), model weights,
-trained adapters (they build on Llama 3.2, which has its own licence), and the brain maps (the recipe rebuilds them).
+Trained adapters: [saaaxxx/Llama-3.2-3B-brain-map-loras](https://huggingface.co/saaaxxx/Llama-3.2-3B-brain-map-loras) on
+Hugging Face (private for now). It has the 9 MacBook models and the 15 from round 1.
+
+Not included: the authors' code (its licence is MIT with the Commons Clause, so the recipe fetches it), Llama's own weights,
+and the brain maps (the recipe rebuilds them).
