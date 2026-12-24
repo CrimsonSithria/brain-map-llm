@@ -58,7 +58,7 @@ file and log timestamps and are rounded. Failures and dropped ideas are included
 | 28 | about 15:03 | Quadrillion stopped the GPU because it counted the background run as idle. | **Interrupted**, nothing finished was lost. Restarted at 15:09; three part-trained models continued from checkpoints. | `results/round2_a100/r2_first_part.log` |
 | 29 | 15:29 | The fourth parallel job kept running out of GPU memory and skipping models. | Cut to three at a time and put the skipped models back in the queue. | `cloud/r2.sh` |
 | 30 | 15:38 | The GPU was again being counted as idle. | Fixed with a notebook cell that runs exactly as long as the experiment. | [LAB_NOTES.md](LAB_NOTES.md) |
-| 31 | now | Training and testing 25 models. | **Running.** Analysis and results will be added here. | |
+| 31 | from 15:09 | Training and testing 25 models, three at a time. | **Running.** At 15:59: 7 of 25 done, 3 training, no new failures since step 29. | |
 
 ## F. Publishing and clean-up
 
@@ -68,5 +68,8 @@ file and log timestamps and are rounded. Failures and dropped ideas are included
 | 33 | 14:40 to 14:50 | Uploaded 24 trained models to a private [Hugging Face repo](https://huggingface.co/saaaxxx/Llama-3.2-3B-brain-map-loras) with a model card and Meta's licence. The 15 GPU models went through the Mac, with a checksum on arrival. | Done |
 | 34 | 14:50 to 15:28 | Deleted the Mac's model files after matching each one's checksum with Hugging Face, then the Llama and Qwen downloads. | Done |
 | 35 | 15:45 to 15:50 | Added everything still only on the Mac or Quadrillion: raw scores, transcripts, logs, training curves, maps. Uploaded the scrambled-map checkpoints to Hugging Face. | Done |
+| 36 | 15:54 | Wrote this step-by-step record and linked it from the README. | Done |
+| 37 | 15:57 | Checked that the Mac's copy of this repo matches GitHub. | Up to date |
+| 38 | 15:59 | New working rule: every step is recorded here and pushed as it happens. | In force |
 
 Modal has not been used for this work.
