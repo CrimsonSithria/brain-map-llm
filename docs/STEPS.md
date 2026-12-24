@@ -1,6 +1,6 @@
 # Every step, in order
 
-What was done, why, what came out, and where the evidence is. Dates are 23 and 24 December 2026, India time. Times come from
+What was done, why, what came out, and where the evidence is. Dates are 23 and 24 December 2026, India time. Step numbers follow the order they were added. Times come from
 file and log timestamps and are rounded. Failures and dropped ideas are included. Commands for rerunning are in
 [RECIPES.md](RECIPES.md); numbers and caveats are in [RESULTS.md](RESULTS.md).
 
@@ -58,7 +58,8 @@ file and log timestamps and are rounded. Failures and dropped ideas are included
 | 28 | about 15:03 | Quadrillion stopped the GPU because it counted the background run as idle. | **Interrupted**, nothing finished was lost. Restarted at 15:09; three part-trained models continued from checkpoints. | `results/round2_a100/r2_first_part.log` |
 | 29 | 15:29 | The fourth parallel job kept running out of GPU memory and skipping models. | Cut to three at a time and put the skipped models back in the queue. | `cloud/r2.sh` |
 | 30 | 15:38 | The GPU was again being counted as idle. | Fixed with a notebook cell that runs exactly as long as the experiment. | [LAB_NOTES.md](LAB_NOTES.md) |
-| 31 | from 15:09 | Training and testing 25 models, three at a time. | **Running.** At 15:59: 7 of 25 done, 3 training, no new failures since step 29. | |
+| 31 | from 15:09 | Training and testing 25 models, three at a time. | **Running.** At 16:09: 9 of 25 done, 3 training, no new failures since step 29, 11.83 credits left. | |
+| 39 | 16:15 | Wrote the round 2 analysis script while the run was still going, tested it on made-up numbers, and pushed it before looking at the new models' combined scores. | Ready. One or two early models had been looked at to check that the run worked. | `drivers/analyse2.py` |
 
 ## F. Publishing and clean-up
 
