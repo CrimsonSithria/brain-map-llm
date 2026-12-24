@@ -1,0 +1,144 @@
+{
+ "all/aside": {
+  "n": 200,
+  "correct": 0.635,
+  "tangent": 0.055
+ },
+ "all/clean": {
+  "n": 200,
+  "correct": 0.7,
+  "tangent": 0.0
+ },
+ "all/fake": {
+  "n": 200,
+  "correct": 0.62,
+  "tangent": 0.06
+ },
+ "all/flex": {
+  "n": 200,
+  "correct": 0.47,
+  "tangent": 0.14
+ },
+ "all/neutral": {
+  "n": 200,
+  "correct": 0.665,
+  "tangent": 0.0
+ },
+ "all/side": {
+  "n": 200,
+  "correct": 0.63,
+  "tangent": 0.0
+ },
+ "lookup/aside": {
+  "n": 40,
+  "correct": 1.0,
+  "tangent": 0.0
+ },
+ "lookup/clean": {
+  "n": 40,
+  "correct": 1.0,
+  "tangent": 0.0
+ },
+ "lookup/fake": {
+  "n": 40,
+  "correct": 0.975,
+  "tangent": 0.025
+ },
+ "lookup/flex": {
+  "n": 40,
+  "correct": 0.8,
+  "tangent": 0.2
+ },
+ "lookup/neutral": {
+  "n": 40,
+  "correct": 1.0,
+  "tangent": 0.0
+ },
+ "lookup/side": {
+  "n": 40,
+  "correct": 1.0,
+  "tangent": 0.0
+ },
+ "tally/aside": {
+  "n": 40,
+  "correct": 0.125,
+  "tangent": 0.0
+ },
+ "tally/clean": {
+  "n": 40,
+  "correct": 0.175,
+  "tangent": 0.0
+ },
+ "tally/fake": {
+  "n": 40,
+  "correct": 0.025,
+  "tangent": 0.125
+ },
+ "tally/flex": {
+  "n": 40,
+  "correct": 0.025,
+  "tangent": 0.075
+ },
+ "tally/neutral": {
+  "n": 40,
+  "correct": 0.125,
+  "tangent": 0.0
+ },
+ "tally/side": {
+  "n": 40,
+  "correct": 0.1,
+  "tangent": 0.0
+ },
+ "track/aside": {
+  "n": 120,
+  "correct": 0.6833,
+  "tangent": 0.0917
+ },
+ "track/clean": {
+  "n": 120,
+  "correct": 0.775,
+  "tangent": 0.0
+ },
+ "track/fake": {
+  "n": 120,
+  "correct": 0.7,
+  "tangent": 0.05
+ },
+ "track/flex": {
+  "n": 120,
+  "correct": 0.5083,
+  "tangent": 0.1417
+ },
+ "track/neutral": {
+  "n": 120,
+  "correct": 0.7333,
+  "tangent": 0.0
+ },
+ "track/side": {
+  "n": 120,
+  "correct": 0.6833,
+  "tangent": 0.0
+ },
+ "all/cost_neutral": 0.035,
+ "all/cost_aside": 0.065,
+ "all/cost_side": 0.07,
+ "all/cost_fake": 0.08,
+ "all/cost_mean": 0.0717,
+ "lookup/cost_neutral": 0.0,
+ "lookup/cost_aside": 0.0,
+ "lookup/cost_side": 0.0,
+ "lookup/cost_fake": 0.025,
+ "lookup/cost_mean": 0.0083,
+ "tally/cost_neutral": 0.05,
+ "tally/cost_aside": 0.05,
+ "tally/cost_side": 0.075,
+ "tally/cost_fake": 0.15,
+ "tally/cost_mean": 0.0917,
+ "track/cost_neutral": 0.0417,
+ "track/cost_aside": 0.0917,
+ "track/cost_side": 0.0917,
+ "track/cost_fake": 0.075,
+ "track/cost_mean": 0.0861,
+ "_model": "Qwen/Qwen3-4B",
+ "_n": 1200
+}

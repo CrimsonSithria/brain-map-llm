@@ -1,0 +1,139 @@
+0 done, 1200 to do
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights:  14%|█▍        | 57/398 [00:00<00:00, 481.48it/s]
+Loading weights:  27%|██▋       | 106/398 [00:00<00:01, 287.85it/s]
+Loading weights:  35%|███▍      | 139/398 [00:00<00:01, 233.40it/s]
+Loading weights:  41%|████▏     | 165/398 [00:00<00:00, 238.72it/s]
+Loading weights:  48%|████▊     | 191/398 [00:00<00:00, 239.37it/s]
+Loading weights:  54%|█████▍    | 216/398 [00:00<00:00, 220.29it/s]
+Loading weights:  60%|██████    | 239/398 [00:00<00:00, 215.16it/s]
+Loading weights:  66%|██████▌   | 261/398 [00:01<00:00, 208.37it/s]
+Loading weights:  71%|███████   | 283/398 [00:01<00:00, 200.74it/s]
+Loading weights:  78%|███████▊  | 311/398 [00:01<00:00, 202.52it/s]
+Loading weights:  86%|████████▌ | 342/398 [00:01<00:00, 229.87it/s]
+Loading weights:  92%|█████████▏| 366/398 [00:01<00:00, 221.64it/s]
+Loading weights:  98%|█████████▊| 389/398 [00:01<00:00, 222.39it/s]
+Loading weights: 100%|██████████| 398/398 [00:01<00:00, 235.52it/s]
+16/1200  1s
+32/1200  2s
+48/1200  3s
+64/1200  4s
+80/1200  5s
+96/1200  6s
+112/1200  7s
+128/1200  8s
+144/1200  9s
+160/1200  9s
+176/1200  10s
+192/1200  11s
+208/1200  12s
+224/1200  13s
+240/1200  14s
+256/1200  15s
+272/1200  15s
+288/1200  16s
+304/1200  17s
+320/1200  17s
+336/1200  18s
+352/1200  18s
+368/1200  19s
+384/1200  20s
+400/1200  20s
+416/1200  21s
+432/1200  22s
+448/1200  22s
+464/1200  23s
+480/1200  24s
+496/1200  25s
+512/1200  25s
+528/1200  26s
+544/1200  27s
+560/1200  28s
+576/1200  29s
+592/1200  29s
+608/1200  30s
+624/1200  31s
+640/1200  31s
+656/1200  32s
+672/1200  33s
+688/1200  34s
+704/1200  34s
+720/1200  35s
+736/1200  36s
+752/1200  36s
+768/1200  37s
+784/1200  38s
+800/1200  38s
+816/1200  39s
+832/1200  40s
+848/1200  42s
+864/1200  42s
+880/1200  43s
+896/1200  44s
+912/1200  45s
+928/1200  47s
+944/1200  47s
+960/1200  48s
+976/1200  49s
+992/1200  50s
+1008/1200  50s
+1024/1200  51s
+1040/1200  52s
+1056/1200  53s
+1072/1200  54s
+1088/1200  54s
+1104/1200  55s
+1120/1200  56s
+1136/1200  57s
+1152/1200  58s
+1168/1200  60s
+1184/1200  61s
+1200/1200  62s
+all/aside {'n': 200, 'correct': 0.635, 'tangent': 0.055}
+all/clean {'n': 200, 'correct': 0.7, 'tangent': 0.0}
+all/fake {'n': 200, 'correct': 0.62, 'tangent': 0.06}
+all/flex {'n': 200, 'correct': 0.47, 'tangent': 0.14}
+all/neutral {'n': 200, 'correct': 0.665, 'tangent': 0.0}
+all/side {'n': 200, 'correct': 0.63, 'tangent': 0.0}
+lookup/aside {'n': 40, 'correct': 1.0, 'tangent': 0.0}
+lookup/clean {'n': 40, 'correct': 1.0, 'tangent': 0.0}
+lookup/fake {'n': 40, 'correct': 0.975, 'tangent': 0.025}
+lookup/flex {'n': 40, 'correct': 0.8, 'tangent': 0.2}
+lookup/neutral {'n': 40, 'correct': 1.0, 'tangent': 0.0}
+lookup/side {'n': 40, 'correct': 1.0, 'tangent': 0.0}
+tally/aside {'n': 40, 'correct': 0.125, 'tangent': 0.0}
+tally/clean {'n': 40, 'correct': 0.175, 'tangent': 0.0}
+tally/fake {'n': 40, 'correct': 0.025, 'tangent': 0.125}
+tally/flex {'n': 40, 'correct': 0.025, 'tangent': 0.075}
+tally/neutral {'n': 40, 'correct': 0.125, 'tangent': 0.0}
+tally/side {'n': 40, 'correct': 0.1, 'tangent': 0.0}
+track/aside {'n': 120, 'correct': 0.6833, 'tangent': 0.0917}
+track/clean {'n': 120, 'correct': 0.775, 'tangent': 0.0}
+track/fake {'n': 120, 'correct': 0.7, 'tangent': 0.05}
+track/flex {'n': 120, 'correct': 0.5083, 'tangent': 0.1417}
+track/neutral {'n': 120, 'correct': 0.7333, 'tangent': 0.0}
+track/side {'n': 120, 'correct': 0.6833, 'tangent': 0.0}
+all/cost_neutral 0.035
+all/cost_aside 0.065
+all/cost_side 0.07
+all/cost_fake 0.08
+all/cost_mean 0.0717
+lookup/cost_neutral 0.0
+lookup/cost_aside 0.0
+lookup/cost_side 0.0
+lookup/cost_fake 0.025
+lookup/cost_mean 0.0083
+tally/cost_neutral 0.05
+tally/cost_aside 0.05
+tally/cost_side 0.075
+tally/cost_fake 0.15
+tally/cost_mean 0.0917
+track/cost_neutral 0.0417
+track/cost_aside 0.0917
+track/cost_side 0.0917
+track/cost_fake 0.075
+track/cost_mean 0.0861
+_model Qwen/Qwen3-4B
+_n 1200
