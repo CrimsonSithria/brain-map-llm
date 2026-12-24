@@ -1,0 +1,90 @@
+# Results
+
+"Seed" means one independently trained adapter. Questionnaire scores are per item. "Token probability" scores read the
+model's probabilities for each allowed number; "sampled" scores come from 50 written administrations.
+
+## 1. Reproducing the depression result
+
+PHQ-8, sampled, unadapted model 1.950 per item (0 to 3).
+
+| Seed | 1 | 2 | 3 | 4 | 5 | Mean | Paper |
+|---|---|---|---|---|---|---|---|
+| Change | +0.125 | +0.133 | +0.120 | +0.070 | +0.070 | **+0.104** | +0.133 |
+
+Token probability gives a mean of about +0.136.
+
+Controls:
+- Scrambled depression map: -0.012 (95% CI -0.045 to +0.020). A weak control, because training barely fits it (map
+  correlation 0.013, against about 0.48 for the real map).
+- "Language" map, seed 1: about -0.53, but replies turn to gibberish after the number. Not a fair comparison.
+- "Vision" map, seed 1: replies mostly gibberish. Not a fair comparison.
+
+## 2. Round 1: ADHD, depression and memory maps, five seeds each
+
+Plan and predictions: [`drivers/ADHD_PLAN.md`](../drivers/ADHD_PLAN.md). Memory was picked as the comparison by a rule
+written before ADHD scoring. All models trained and scored on one A100. Token-probability scores, means over five seeds:
+
+| | Unadapted | ADHD | Depression | Memory |
+|---|---|---|---|---|
+| ADHD questionnaire, ASRS part A (0 to 4) | 2.47 | 2.69 | 2.64 | 2.44 |
+| Depression questionnaire, PHQ-8 (0 to 3) | 1.90 | 2.00 | 2.02 | 1.85 |
+| Letter-task (attention) error | 0.15 | 0.36 | 0.35 | 0.24 |
+| Picks the smaller, sooner reward | 0.60 | 0.60 | 0.60 | 0.59 |
+
+Loss on ordinary text rose from 3.2 to between 7 and 9 on average after training (lower is better).
+Per-seed values: [`results/round1_a100/summary.txt`](../results/round1_a100/summary.txt).
+
+| Prediction | Result | Holm p |
+|---|---|---|
+| ADHD map raises ASRS more than PHQ-8, compared with the depression map | Not supported | 0.17 |
+| More attention errors than unadapted, depression and memory | Not supported (same as depression) | 0.92 |
+| More impulsive money choices | Not supported (no change) | 0.92 |
+
+Attention errors were highest in the models that strayed from the allowed answers (rank correlation -0.93 with the
+probability on allowed words), so we read them as damage.
+
+Seen afterwards, not predicted: both ADHD and depression maps raised both questionnaires compared with memory
+(p up to 0.013, uncorrected).
+
+ADHD seed 3 writes gibberish partway through its replies. Its sampled questionnaires were stopped early (6 of 50 PHQ-8
+runs). Leaving it out does not change any conclusion. Its token-probability scores are included above.
+
+## 3. Where the damage comes from
+
+Loss per token on held-out WikiText. Log: [`results/logs/damage_probe.log`](../results/logs/damage_probe.log).
+Two adapters, seed 1 of each map, trained on the MacBook with the authors' settings.
+
+| Adapter strength | 0 (none) | 0.25 | 0.5 | 0.75 | 1 (as trained) |
+|---|---|---|---|---|---|
+| Base Llama, ADHD | 2.96 | 2.97 | 3.18 | 6.52 | 9.35 |
+| Base Llama, depression | 2.96 | 2.97 | 4.46 | 9.16 | 10.43 |
+| Instruct Llama, ADHD | 3.26 | 3.28 | 3.34 | 4.17 | 6.99 |
+| Instruct Llama, depression | 3.26 | 3.27 | 3.37 | 7.29 | 9.42 |
+
+The first 20 or so tokens are almost unharmed; the loss comes after them. The training includes a term that keeps the
+model close to the original, but in the authors' code it only sees the first 50 words of 50 passages, so later text is
+unprotected. That fits the pattern. Round 2 tests it by protecting full passages.
+
+## 4. How alike are the trained models?
+
+Comparing the weight changes themselves, the five depression seeds point the same way (cosine 0.56 to 0.60). They share
+almost nothing with the language, vision or scrambled models (0.08 or less).
+
+## 5. Writing "focus" straight into weights
+
+Qwen3-1.7B, features from the published Qwen-Scope SAEs, written as a bias in layer 18. One model, one layer.
+
+| | Attention error | Sums right |
+|---|---|---|
+| Unedited | 0.101 | 0.55 |
+| "Focus" written in | 0.106 | 0.17 |
+| Random edits of the same size | 0.103 to 0.111 | 0.20 to 0.63 |
+| Prompted to be focused | 0.110 | |
+
+No better than random. Log: [`results/logs/sae_focus.log`](../results/logs/sae_focus.log).
+
+## 6. Round 2
+
+Running. Plan: [`drivers/ADHD_PLAN2.md`](../drivers/ADHD_PLAN2.md). An early observation from the MacBook: the unadapted
+model gives fairly high numbers even when the scale is flipped, so part of what these questionnaires measure in this model
+is a habit of picking mid-to-high numbers.

@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "~/brain-lora-repro/drivers/eval_mps.py", line 6, in <module>
+    run_eval.main(sys.argv[1:])
+  File "~/brain-lora-repro/repo/psychllm_eval_v3/run_eval.py", line 321, in main
+    transcripts = phase_administer(args, instruments)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/brain-lora-repro/repo/psychllm_eval_v3/run_eval.py", line 233, in phase_administer
+    adapters = discover_adapters(args.adapter_dir, checkpoints=args.checkpoints,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/brain-lora-repro/repo/psychllm_eval_v3/patient.py", line 118, in discover_adapters
+    raise FileNotFoundError(
+FileNotFoundError: No PEFT adapters (adapter_config.json) found under ~/brain-lora-repro/out/seed1
+
+real	0m0.065s
+user	0m0.040s
+sys	0m0.016s

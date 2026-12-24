@@ -1,0 +1,4 @@
+condition,map,step,tv_vs_base_probe,seconds
+base,base,,0.0,6.0
+adapter_v2_depression/final/depression,adapter_v2_depression/depression,,0.11121585220098495,8.0
+adapter_v2_scrambled_depression/final/scrambled_depression,adapter_v2_scrambled_depression/scrambled_depression,,0.017856992781162262,9.0

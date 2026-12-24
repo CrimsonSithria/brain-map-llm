@@ -1,0 +1,55 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:  50%|█████     | 6/12 [00:10<00:10,  1.67s/it]Fetching 12 files:  58%|█████▊    | 7/12 [08:46<06:16, 75.22s/it]Fetching 12 files: 100%|██████████| 12/12 [10:45<00:00, 53.79s/it]Fetching 12 files: 100%|██████████| 12/12 [10:45<00:00, 53.79s/it]
+~/.cache/huggingface/hub/models--meta-llama--Llama-3.2-3B/snapshots/13afe5124825b4f3751f836b40dafda64c1ed062
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:  17%|█▋        | 2/12 [00:00<00:04,  2.41it/s]Fetching 12 files:  33%|███▎      | 4/12 [00:01<00:02,  2.80it/s]Fetching 12 files:  50%|█████     | 6/12 [00:02<00:02,  2.79it/s]Fetching 12 files:  50%|█████     | 6/12 [00:14<00:14,  2.38s/it]Fetching 12 files:  58%|█████▊    | 7/12 [05:11<03:42, 44.49s/it]Fetching 12 files:  67%|██████▋   | 8/12 [05:12<02:36, 39.09s/it]Fetching 12 files:  75%|███████▌  | 9/12 [05:13<01:44, 34.84s/it]Fetching 12 files:  83%|████████▎ | 10/12 [05:25<01:05, 32.58s/it]Fetching 12 files:  92%|█████████▏| 11/12 [05:26<00:29, 29.70s/it]Fetching 12 files: 100%|██████████| 12/12 [20:00<00:00, 100.02s/it]Fetching 12 files: 100%|██████████| 12/12 [20:00<00:00, 100.02s/it]
+~/.cache/huggingface/hub/models--meta-llama--Llama-3.2-3B-Instruct/snapshots/0cb88a4f764b7a12671c53f0838cd831a0843b95
+DOWNLOADED
+Thu Dec 24 00:54:02 +0530 2026
+~/brain-lora-repro/venv/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 00:54:08 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+[variant] llama  module=brain_targeted_lora_v3  corpus=corpus.json
+[plan] shard 1/1: 1 assigned, 1 with maps, 1 to train, 0 already done
+[corpus] 325 segments, sha256:3cf992c5174e18e7
+2026-12-24 00:54:08,430 [INFO] Loading TRIBE v2 (frozen)
+~/brain-lora-repro/venv/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 00:54:09 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+2026-12-24 00:54:09,484 [WARNING] Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+INFO - Loading model from ~/.cache/huggingface/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+2026-12-24 00:54:09,486 [INFO] Loading model from ~/.cache/huggingface/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+~/brain-lora-repro/venv/lib/python3.12/site-packages/x_transformers/x_transformers.py:439: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+~/brain-lora-repro/venv/lib/python3.12/site-packages/x_transformers/x_transformers.py:461: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+
+[batch 1/1] 1 maps: ['depression']
+2026-12-24 00:54:10,238 [INFO] Loading meta-llama/Llama-3.2-3B
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 42.02it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 339.03it/s]
+2026-12-24 00:54:21,433 [INFO] Loading cached corpus from corpus.json
+2026-12-24 00:54:21,445 [INFO] Loaded 325 cached segments
+2026-12-24 00:54:21,446 [INFO] Loading target map: maps/nii/depression.nii.gz
+2026-12-24 00:54:21,500 [INFO] Map is DENSE (100.0% nonzero). Using full-vertex loss.
+2026-12-24 00:54:21,580 [INFO] ============================================================
+2026-12-24 00:54:21,581 [INFO] Training adapter 'depression' (mask has 20484 / 20484 active vertices)
+2026-12-24 00:54:21,581 [INFO] Output: out/seed1/adapter_v2_depression
+2026-12-24 00:54:21,581 [INFO] Schedule: 325 steps/epoch x 3 epochs = 975 global steps; checkpoint every 100 steps
+2026-12-24 00:54:21,581 [INFO] ============================================================
+Traceback (most recent call last):
+  File "~/brain-lora-repro/drivers/train_mps.py", line 9, in <module>
+    train_shard.main(["--variant", "llama", "--terms", "maps/terms.txt", "--nii-dir", "maps/nii",
+  File "~/brain-lora-repro/repo/train_shard.py", line 294, in main
+    v3.train_one_adapter(llama, ref_llama, tokenizer, tribe, n,
+  File "~/brain-lora-repro/repo/brain_targeted_lora_v3.py", line 570, in train_one_adapter
+    loss.backward()
+  File "~/brain-lora-repro/venv/lib/python3.12/site-packages/torch/_tensor.py", line 626, in backward
+    torch.autograd.backward(
+  File "~/brain-lora-repro/venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 347, in backward
+    _engine_run_backward(
+  File "~/brain-lora-repro/venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 823, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Expected scalar_type == ScalarType::Float || inputTensor.scalar_type() == ScalarType::Int || scalar_type == ScalarType::Bool to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)
+TRAIN_FAILED

@@ -1,0 +1,4 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 34.91it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 28.72it/s]
+cpu vs mps {'kl_per_token': 0.000608, 'top1_agree': 0.9895}
+mps nograd vs grad {'kl_per_token': 0.000557, 'top1_agree': 0.9948}

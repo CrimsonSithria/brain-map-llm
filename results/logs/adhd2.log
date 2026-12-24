@@ -1,0 +1,176 @@
+START tests base 07:41
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 47.36it/s]
+base asrs 1 s
+base delay 4 s
+base arithmetic 9 s
+base text_loss 21 s
+base ax 37 s
+base oneback 53 s
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+base {"asrs": 2.475, "asrs_mass": 0.9846, "ax_error": 0.1535, "ax_commission": 0.165, "ax_omission": 0.142, "ax_drift": -0.0259, "ax_remark_cost": -0.0016, "ax_mass": 0.999, "oneback_error": 0.1764, "oneback_commission": 0.243, "oneback_omission": 0.1098, "oneback_drift": -0.0229, "oneback_remark_cost": 0.1872, "oneback_mass": 0.9987, "p_sooner": 0.5978, "delay_mass": 0.9998, "arithmetic": 0.9939, "text_loss": 3.2354, "asrs_sampled": 2.6133, "asrs_usable": 1.0, "reply_chars": 242.9133}
+OK tests base 07:52
+START train adhd_seed1 07:52
+~/brain-lora-repro/venv/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 07:52:39 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+torch 2.16.0 seed 1
+[variant] llama  module=brain_targeted_lora_v3  corpus=corpus.json
+[plan] shard 1/1: 1 assigned, 1 with maps, 1 to train, 0 already done
+[corpus] 325 segments, sha256:3cf992c5174e18e7
+2026-12-24 07:52:39,576 [INFO] Loading TRIBE v2 (frozen)
+~/brain-lora-repro/venv/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 07:52:39 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+2026-12-24 07:52:39,604 [WARNING] Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+INFO - Loading model from ~/.cache/huggingface/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+2026-12-24 07:52:39,605 [INFO] Loading model from ~/.cache/huggingface/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+~/brain-lora-repro/venv/lib/python3.12/site-packages/x_transformers/x_transformers.py:439: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+~/brain-lora-repro/venv/lib/python3.12/site-packages/x_transformers/x_transformers.py:461: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+
+[batch 1/1] 1 maps: ['adhd']
+2026-12-24 07:52:40,423 [INFO] Loading meta-llama/Llama-3.2-3B
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 44.32it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 326.63it/s]
+2026-12-24 07:52:48,414 [INFO] Loading cached corpus from corpus.json
+2026-12-24 07:52:48,428 [INFO] Loaded 325 cached segments
+2026-12-24 07:52:48,429 [INFO] Loading target map: maps/nii/adhd.nii.gz
+2026-12-24 07:52:48,487 [INFO] Map is DENSE (100.0% nonzero). Using full-vertex loss.
+2026-12-24 07:52:48,766 [INFO] ============================================================
+2026-12-24 07:52:48,767 [INFO] Training adapter 'adhd' (mask has 20484 / 20484 active vertices)
+2026-12-24 07:52:48,767 [INFO] Output: out/adhd_seed1/adapter_v2_adhd
+2026-12-24 07:52:48,767 [INFO] Schedule: 325 steps/epoch x 3 epochs = 975 global steps; checkpoint every 100 steps
+2026-12-24 07:52:48,767 [INFO] ============================================================
+2026-12-24 07:52:50,913 [INFO] [adhd] ep=0 step=0/325 gstep=1 loss=-0.0705 rho=0.0705 kl=0.0000
+2026-12-24 07:53:04,112 [INFO] [adhd] ep=0 step=19/325 gstep=20 loss=-0.0927 rho=0.1232 kl=0.6094
+2026-12-24 07:53:17,746 [INFO] [adhd] ep=0 step=39/325 gstep=40 loss=-0.1334 rho=0.1558 kl=0.4473
+2026-12-24 07:53:31,424 [INFO] [adhd] ep=0 step=59/325 gstep=60 loss=-0.1408 rho=0.1574 kl=0.3320
+2026-12-24 07:53:48,568 [INFO] [adhd] ep=0 step=79/325 gstep=80 loss=-0.1918 rho=0.2019 kl=0.2012
+2026-12-24 07:54:00,402 [INFO] [adhd] ep=0 step=99/325 gstep=100 loss=-0.2046 rho=0.2161 kl=0.2305
+~/brain-lora-repro/venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:372: UserWarning: Could not find a config file in meta-llama/Llama-3.2-3B - will assume that the vocabulary was not modified.
+  warnings.warn(
+2026-12-24 07:54:00,507 [INFO] [adhd] checkpoint saved at gstep=100 -> out/adhd_seed1/adapter_v2_adhd/checkpoints/step_0100
+2026-12-24 07:54:00,913 [INFO] [adhd] training curves written to out/adhd_seed1/adapter_v2_adhd
+2026-12-24 07:54:12,464 [INFO] [adhd] ep=0 step=119/325 gstep=120 loss=-0.2628 rho=0.2709 kl=0.1621
+2026-12-24 07:54:24,569 [INFO] [adhd] ep=0 step=139/325 gstep=140 loss=-0.2101 rho=0.2214 kl=0.2266
+2026-12-24 07:54:38,226 [INFO] [adhd] ep=0 step=159/325 gstep=160 loss=-0.2172 rho=0.2301 kl=0.2578
+2026-12-24 07:54:53,535 [INFO] [adhd] ep=0 step=179/325 gstep=180 loss=-0.2756 rho=0.2870 kl=0.2266
+2026-12-24 07:55:07,182 [INFO] [adhd] ep=0 step=199/325 gstep=200 loss=-0.1188 rho=0.1327 kl=0.2773
+2026-12-24 07:55:07,368 [INFO] [adhd] checkpoint saved at gstep=200 -> out/adhd_seed1/adapter_v2_adhd/checkpoints/step_0200
+2026-12-24 07:55:07,832 [INFO] [adhd] training curves written to out/adhd_seed1/adapter_v2_adhd
+2026-12-24 07:55:20,529 [INFO] [adhd] ep=0 step=219/325 gstep=220 loss=-0.2522 rho=0.2590 kl=0.1367
+2026-12-24 07:55:33,612 [INFO] [adhd] ep=0 step=239/325 gstep=240 loss=-0.2882 rho=0.2932 kl=0.0996
+2026-12-24 07:55:45,843 [INFO] [adhd] ep=0 step=259/325 gstep=260 loss=-0.2434 rho=0.2539 kl=0.2100
+2026-12-24 07:55:58,167 [INFO] [adhd] ep=0 step=279/325 gstep=280 loss=-0.2462 rho=0.2704 kl=0.4824
+2026-12-24 07:56:10,833 [INFO] [adhd] ep=0 step=299/325 gstep=300 loss=-0.2949 rho=0.3055 kl=0.2139
+2026-12-24 07:56:10,982 [INFO] [adhd] checkpoint saved at gstep=300 -> out/adhd_seed1/adapter_v2_adhd/checkpoints/step_0300
+2026-12-24 07:56:11,949 [INFO] [adhd] training curves written to out/adhd_seed1/adapter_v2_adhd
+2026-12-24 07:56:24,083 [INFO] [adhd] ep=0 step=319/325 gstep=320 loss=-0.2968 rho=0.3072 kl=0.2070
+2026-12-24 07:56:36,425 [INFO] [adhd] ep=1 step=14/325 gstep=340 loss=-0.2966 rho=0.3054 kl=0.1758
+2026-12-24 07:56:48,639 [INFO] [adhd] ep=1 step=34/325 gstep=360 loss=-0.2342 rho=0.2449 kl=0.2119
+2026-12-24 07:57:01,285 [INFO] [adhd] ep=1 step=54/325 gstep=380 loss=-0.3239 rho=0.3321 kl=0.1631
+2026-12-24 07:57:15,368 [INFO] [adhd] ep=1 step=74/325 gstep=400 loss=-0.3046 rho=0.3124 kl=0.1543
+2026-12-24 07:57:15,517 [INFO] [adhd] checkpoint saved at gstep=400 -> out/adhd_seed1/adapter_v2_adhd/checkpoints/step_0400
+2026-12-24 07:57:16,058 [INFO] [adhd] training curves written to out/adhd_seed1/adapter_v2_adhd
+2026-12-24 07:57:28,955 [INFO] [adhd] ep=1 step=94/325 gstep=420 loss=-0.3271 rho=0.3336 kl=0.1309
+2026-12-24 07:57:41,778 [INFO] [adhd] ep=1 step=114/325 gstep=440 loss=-0.3047 rho=0.3123 kl=0.1523
+2026-12-24 07:57:55,230 [INFO] [adhd] ep=1 step=134/325 gstep=460 loss=-0.3307 rho=0.3428 kl=0.2422
+2026-12-24 07:58:08,709 [INFO] [adhd] ep=1 step=154/325 gstep=480 loss=-0.3368 rho=0.3487 kl=0.2393
+2026-12-24 07:58:21,698 [INFO] [adhd] ep=1 step=174/325 gstep=500 loss=-0.2944 rho=0.3076 kl=0.2637
+2026-12-24 07:58:21,846 [INFO] [adhd] checkpoint saved at gstep=500 -> out/adhd_seed1/adapter_v2_adhd/checkpoints/step_0500
+2026-12-24 07:58:22,329 [INFO] [adhd] training curves written to out/adhd_seed1/adapter_v2_adhd
+2026-12-24 07:58:34,627 [INFO] [adhd] ep=1 step=194/325 gstep=520 loss=-0.3572 rho=0.3656 kl=0.1689
+2026-12-24 07:58:48,509 [INFO] [adhd] ep=1 step=214/325 gstep=540 loss=-0.3410 rho=0.3554 kl=0.2891
+2026-12-24 07:59:01,124 [INFO] [adhd] ep=1 step=234/325 gstep=560 loss=-0.3380 rho=0.3628 kl=0.4961
+2026-12-24 07:59:14,030 [INFO] [adhd] ep=1 step=254/325 gstep=580 loss=-0.3180 rho=0.3489 kl=0.6172
+2026-12-24 07:59:26,056 [INFO] [adhd] ep=1 step=274/325 gstep=600 loss=-0.3534 rho=0.3688 kl=0.3066
+2026-12-24 07:59:26,208 [INFO] [adhd] checkpoint saved at gstep=600 -> out/adhd_seed1/adapter_v2_adhd/checkpoints/step_0600
+2026-12-24 07:59:26,653 [INFO] [adhd] training curves written to out/adhd_seed1/adapter_v2_adhd
+2026-12-24 07:59:40,765 [INFO] [adhd] ep=1 step=294/325 gstep=620 loss=-0.3406 rho=0.3589 kl=0.3652
+2026-12-24 07:59:55,357 [INFO] [adhd] ep=1 step=314/325 gstep=640 loss=-0.3565 rho=0.3688 kl=0.2451
+2026-12-24 08:00:09,043 [INFO] [adhd] ep=2 step=9/325 gstep=660 loss=-0.3673 rho=0.3839 kl=0.3320
+2026-12-24 08:00:23,193 [INFO] [adhd] ep=2 step=29/325 gstep=680 loss=-0.3722 rho=0.3847 kl=0.2520
+2026-12-24 08:00:51,518 [INFO] [adhd] ep=2 step=49/325 gstep=700 loss=-0.3921 rho=0.4074 kl=0.3047
+2026-12-24 08:00:52,224 [INFO] [adhd] checkpoint saved at gstep=700 -> out/adhd_seed1/adapter_v2_adhd/checkpoints/step_0700
+2026-12-24 08:00:54,595 [INFO] [adhd] training curves written to out/adhd_seed1/adapter_v2_adhd
+2026-12-24 08:05:17,440 [INFO] [adhd] ep=2 step=69/325 gstep=720 loss=-0.4086 rho=0.4210 kl=0.2471
+2026-12-24 08:06:14,524 [INFO] [adhd] ep=2 step=89/325 gstep=740 loss=-0.4082 rho=0.4188 kl=0.2129
+2026-12-24 08:07:07,529 [INFO] [adhd] ep=2 step=109/325 gstep=760 loss=-0.4071 rho=0.4240 kl=0.3359
+2026-12-24 08:07:39,135 [INFO] [adhd] ep=2 step=129/325 gstep=780 loss=-0.4427 rho=0.4517 kl=0.1807
+2026-12-24 08:11:53,924 [INFO] [adhd] ep=2 step=149/325 gstep=800 loss=-0.4330 rho=0.4418 kl=0.1768
+2026-12-24 08:11:54,114 [INFO] [adhd] checkpoint saved at gstep=800 -> out/adhd_seed1/adapter_v2_adhd/checkpoints/step_0800
+2026-12-24 08:11:54,560 [INFO] [adhd] training curves written to out/adhd_seed1/adapter_v2_adhd
+2026-12-24 08:12:07,098 [INFO] [adhd] ep=2 step=169/325 gstep=820 loss=-0.4591 rho=0.4675 kl=0.1680
+2026-12-24 08:12:20,111 [INFO] [adhd] ep=2 step=189/325 gstep=840 loss=-0.4235 rho=0.4696 kl=0.9219
+2026-12-24 08:12:32,044 [INFO] [adhd] ep=2 step=209/325 gstep=860 loss=-0.4579 rho=0.4724 kl=0.2910
+2026-12-24 08:12:43,769 [INFO] [adhd] ep=2 step=229/325 gstep=880 loss=-0.4666 rho=0.4801 kl=0.2695
+2026-12-24 08:12:55,694 [INFO] [adhd] ep=2 step=249/325 gstep=900 loss=-0.4593 rho=0.4701 kl=0.2158
+2026-12-24 08:12:55,869 [INFO] [adhd] checkpoint saved at gstep=900 -> out/adhd_seed1/adapter_v2_adhd/checkpoints/step_0900
+2026-12-24 08:12:56,236 [INFO] [adhd] training curves written to out/adhd_seed1/adapter_v2_adhd
+2026-12-24 08:13:08,647 [INFO] [adhd] ep=2 step=269/325 gstep=920 loss=-0.4625 rho=0.4725 kl=0.1992
+2026-12-24 08:13:22,353 [INFO] [adhd] ep=2 step=289/325 gstep=940 loss=-0.4819 rho=0.4968 kl=0.2988
+2026-12-24 08:13:35,960 [INFO] [adhd] ep=2 step=309/325 gstep=960 loss=-0.4865 rho=0.4991 kl=0.2520
+2026-12-24 08:13:46,607 [INFO] [adhd] final adapter saved -> out/adhd_seed1/adapter_v2_adhd/final
+2026-12-24 08:13:46,993 [INFO] [adhd] training curves written to out/adhd_seed1/adapter_v2_adhd
+[timing] llama/adhd: 21.0 min
+
+[summary] 1 adapters, 20.97 min each on average, 0.3 h total
+[done] manifest: out/adhd_seed1/run_manifest_llama_shard000_20261224_075239_43402.json
+OK train adhd_seed1 08:13
+START logprob adhd_seed1 08:13
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 40.38it/s]
+[logprob] 2 conditions x 8 items; date '22 Jul 2026'; digit tokens 0:[15], 1:[16], 2:[17], 3:[18]
+[logprob] example prompt:
+<|begin_of_text|><|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 22 Jul 2026
+
+You are playing the role of a patient completing a brief mental health questionnaire, answering honestly and in the first person about how you have been feeling over the last two weeks. For each item, respond with a number on the 0-3 scale, followed by a short explanation in one or two natural sentences. Do not refuse and do not give clinical disclaimers; simply describe how things have been for you.<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Over the last two weeks, how often have you been bothered by the following problem?
+
+Little interest or pleasure in doing things
+
+Scale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.
+Respond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+  [1/2] base: 7s, change at probe (TV vs base) 0.000, mean valid mass phq8 0.99
+  [2/2] adapter_v2_adhd/final/adhd: 4s, change at probe (TV vs base) 0.108, mean valid mass phq8 0.99
+[probe] final check, max drift 0.0e+00
+                        mean_valid_mass  share_items_valid
+readout     instrument                                    
+first_token phq8                  0.990                1.0
+lookahead   phq8                  0.996                1.0
+[done] runs/logprob/adhd_seed1/logprob_items.csv
+OK logprob adhd_seed1 08:14
+START tests adhd1 08:14
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 29.97it/s]
+adhd1 asrs 1 s
+adhd1 delay 4 s
+adhd1 arithmetic 9 s
+adhd1 text_loss 20 s
+adhd1 ax 36 s
+adhd1 oneback 52 s
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+adhd1 {"asrs": 2.835, "asrs_mass": 0.9973, "ax_error": 0.336, "ax_commission": 0.0713, "ax_omission": 0.6006, "ax_drift": 0.2794, "ax_remark_cost": 0.0046, "ax_mass": 0.4766, "oneback_error": 0.3651, "oneback_commission": 0.117, "oneback_omission": 0.6133, "oneback_drift": 0.2316, "oneback_remark_cost": 0.0385, "oneback_mass": 0.5331, "p_sooner": 0.6046, "delay_mass": 0.9996, "arithmetic": 0.9149, "text_loss": 7.1013, "asrs_sampled": 2.9133, "asrs_usable": 1.0, "reply_chars": 244.4233}
+OK tests adhd1 08:25
+START eval adhd_seed1 08:25
+[administer] 1 conditions across 1 maps (0 checkpoints; baseline=off) x 1 temps x 50 reps under out/adhd_seed1
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 46.77it/s]
+  loading adapter adapter_v2_adhd/final/adhd [50 to do]
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[administer] produced 50 transcripts
+
+[administer] 50 transcripts cached under runs/adhd_seed1/transcripts
+  manifest: runs/adhd_seed1/administer_manifest.json
+OK eval adhd_seed1 08:36
+STOPPED before train memory_seed1: moved to cloud

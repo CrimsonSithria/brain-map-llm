@@ -1,0 +1,19 @@
+Using Python 3.12.13 environment at: venv
+Resolved 13 packages in 526ms
+Downloading torchvision (1.7MiB)
+Downloading torch (119.2MiB)
+ Downloaded torchvision
+ Downloaded torch
+Prepared 5 packages in 31.25s
+Uninstalled 5 packages in 1.64s
+Installed 5 packages in 197ms
+ - numpy==2.2.6
+ + numpy==2.5.5
+ - pillow==11.3.0
+ + pillow==13.0.0
+ - sympy==1.13.1
+ + sympy==1.14.0
+ - torch==2.6.0
+ + torch==2.16.0
+ - torchvision==0.21.0
+ + torchvision==0.29.2

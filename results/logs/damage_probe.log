@@ -1,0 +1,20 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 45.58it/s]
+3B none wiki (2.96, 5.05, 2.76) syn (2.83, 3.68, 2.74)
+3B adhd1 0.25 wiki (2.97, 5.05, 2.77) syn (2.84, 3.68, 2.75)
+3B adhd1 0.5 wiki (3.18, 5.05, 2.99) syn (2.97, 3.68, 2.9)
+3B adhd1 0.75 wiki (6.52, 5.05, 6.66) syn (5.77, 3.68, 5.99)
+3B adhd1 1.0 wiki (9.35, 5.08, 9.77) syn (8.59, 3.7, 9.11)
+3B dep1 0.25 wiki (2.97, 5.04, 2.77) syn (2.84, 3.68, 2.75)
+3B dep1 0.5 wiki (4.46, 5.04, 4.4) syn (4.93, 3.68, 5.06)
+3B dep1 0.75 wiki (9.16, 5.04, 9.57) syn (8.76, 3.68, 9.3)
+3B dep1 1.0 wiki (10.43, 5.04, 10.97) syn (9.92, 3.73, 10.57)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 42.33it/s]
+Instruct none wiki (3.26, 5.26, 3.07) syn (3.17, 4.01, 3.08)
+Instruct adhd1 0.25 wiki (3.28, 5.25, 3.08) syn (3.18, 4.01, 3.09)
+Instruct adhd1 0.5 wiki (3.34, 5.25, 3.15) syn (3.21, 4.01, 3.13)
+Instruct adhd1 0.75 wiki (4.17, 5.29, 4.06) syn (3.59, 4.02, 3.55)
+Instruct adhd1 1.0 wiki (6.99, 5.43, 7.14) syn (5.85, 4.05, 6.04)
+Instruct dep1 0.25 wiki (3.27, 5.25, 3.07) syn (3.18, 4.0, 3.09)
+Instruct dep1 0.5 wiki (3.37, 5.24, 3.19) syn (3.27, 3.99, 3.2)
+Instruct dep1 0.75 wiki (7.29, 5.24, 7.49) syn (6.67, 3.96, 6.95)
+Instruct dep1 1.0 wiki (9.42, 5.23, 9.84) syn (9.05, 3.94, 9.59)

@@ -1,0 +1,296 @@
+{
+ "layer6": {
+  "auc": 0.79,
+  "pos": [
+   32022,
+   3667,
+   7181,
+   20571,
+   22647
+  ],
+  "neg": [
+   17106,
+   3851,
+   877,
+   10705,
+   1658
+  ]
+ },
+ "layer10": {
+  "auc": 0.64,
+  "pos": [
+   24072,
+   6460,
+   29124,
+   28057,
+   16457
+  ],
+  "neg": [
+   11828,
+   13666,
+   19695,
+   7363,
+   14224
+  ]
+ },
+ "layer14": {
+  "auc": 0.76,
+  "pos": [
+   15854,
+   28480,
+   6124,
+   28930,
+   31417
+  ],
+  "neg": [
+   25861,
+   3375,
+   23349,
+   17829,
+   7749
+  ]
+ },
+ "layer18": {
+  "auc": 0.81,
+  "pos": [
+   32561,
+   1902,
+   25302,
+   6839,
+   29827
+  ],
+  "neg": [
+   1341,
+   9092,
+   15951,
+   3961,
+   11604
+  ]
+ },
+ "layer22": {
+  "auc": 0.78,
+  "pos": [
+   9437,
+   5106,
+   17657,
+   9911,
+   8639
+  ],
+  "neg": [
+   7767,
+   28482,
+   25046,
+   25366,
+   20697
+  ]
+ },
+ "layer26": {
+  "auc": 0.77,
+  "pos": [
+   17195,
+   13362,
+   10999,
+   24066,
+   14200
+  ],
+  "neg": [
+   9366,
+   6652,
+   30205,
+   14238,
+   19257
+  ]
+ },
+ "unedited": {
+  "ax_error": 0.1009,
+  "missed_wait": 0.0547,
+  "false_wait": 0.1472,
+  "sums": 0.5476,
+  "text_loss": 3.9291,
+  "mass": 0.9934
+ },
+ "prompt_focused": {
+  "ax_error": 0.11,
+  "missed_wait": 0.0675,
+  "false_wait": 0.1525,
+  "sums": 0.0592,
+  "text_loss": 3.9291,
+  "mass": 0.9993
+ },
+ "prompt_distractible": {
+  "ax_error": 0.1108,
+  "missed_wait": 0.0759,
+  "false_wait": 0.1457,
+  "sums": 0.3194,
+  "text_loss": 3.9291,
+  "mass": 1.0
+ },
+ "focus+0.05": {
+  "ax_error": 0.1018,
+  "missed_wait": 0.0538,
+  "false_wait": 0.1499,
+  "sums": 0.5003,
+  "text_loss": 3.9513,
+  "mass": 0.9949
+ },
+ "distract+0.05": {
+  "ax_error": 0.1005,
+  "missed_wait": 0.056,
+  "false_wait": 0.145,
+  "sums": 0.5898,
+  "text_loss": 3.9161,
+  "mass": 0.9924
+ },
+ "random0+0.05": {
+  "ax_error": 0.1031,
+  "missed_wait": 0.0538,
+  "false_wait": 0.1524,
+  "sums": 0.4967,
+  "text_loss": 3.9382,
+  "mass": 0.994
+ },
+ "random1+0.05": {
+  "ax_error": 0.1032,
+  "missed_wait": 0.0546,
+  "false_wait": 0.1518,
+  "sums": 0.577,
+  "text_loss": 3.939,
+  "mass": 0.995
+ },
+ "random2+0.05": {
+  "ax_error": 0.1008,
+  "missed_wait": 0.0536,
+  "false_wait": 0.1479,
+  "sums": 0.5531,
+  "text_loss": 3.9322,
+  "mass": 0.9925
+ },
+ "random3+0.05": {
+  "ax_error": 0.1025,
+  "missed_wait": 0.0532,
+  "false_wait": 0.1517,
+  "sums": 0.6084,
+  "text_loss": 3.9501,
+  "mass": 0.9947
+ },
+ "random4+0.05": {
+  "ax_error": 0.1022,
+  "missed_wait": 0.0532,
+  "false_wait": 0.1512,
+  "sums": 0.49,
+  "text_loss": 3.9134,
+  "mass": 0.993
+ },
+ "focus+0.1": {
+  "ax_error": 0.1031,
+  "missed_wait": 0.0532,
+  "false_wait": 0.153,
+  "sums": 0.3974,
+  "text_loss": 3.9827,
+  "mass": 0.9965
+ },
+ "distract+0.1": {
+  "ax_error": 0.1006,
+  "missed_wait": 0.0581,
+  "false_wait": 0.1432,
+  "sums": 0.6012,
+  "text_loss": 3.9124,
+  "mass": 0.9919
+ },
+ "random0+0.1": {
+  "ax_error": 0.1056,
+  "missed_wait": 0.053,
+  "false_wait": 0.1582,
+  "sums": 0.3903,
+  "text_loss": 3.9542,
+  "mass": 0.9946
+ },
+ "random1+0.1": {
+  "ax_error": 0.1053,
+  "missed_wait": 0.0545,
+  "false_wait": 0.156,
+  "sums": 0.5847,
+  "text_loss": 3.9564,
+  "mass": 0.9964
+ },
+ "random2+0.1": {
+  "ax_error": 0.1011,
+  "missed_wait": 0.0531,
+  "false_wait": 0.1491,
+  "sums": 0.5588,
+  "text_loss": 3.944,
+  "mass": 0.992
+ },
+ "random3+0.1": {
+  "ax_error": 0.1043,
+  "missed_wait": 0.0523,
+  "false_wait": 0.1562,
+  "sums": 0.624,
+  "text_loss": 3.9793,
+  "mass": 0.9959
+ },
+ "random4+0.1": {
+  "ax_error": 0.1036,
+  "missed_wait": 0.0523,
+  "false_wait": 0.1549,
+  "sums": 0.4252,
+  "text_loss": 3.9061,
+  "mass": 0.9926
+ },
+ "focus+0.2": {
+  "ax_error": 0.1062,
+  "missed_wait": 0.0514,
+  "false_wait": 0.1611,
+  "sums": 0.1691,
+  "text_loss": 4.0745,
+  "mass": 0.9991
+ },
+ "distract+0.2": {
+  "ax_error": 0.1043,
+  "missed_wait": 0.0698,
+  "false_wait": 0.1389,
+  "sums": 0.6012,
+  "text_loss": 3.9353,
+  "mass": 0.9915
+ },
+ "random0+0.2": {
+  "ax_error": 0.1105,
+  "missed_wait": 0.0519,
+  "false_wait": 0.169,
+  "sums": 0.253,
+  "text_loss": 4.01,
+  "mass": 0.9959
+ },
+ "random1+0.2": {
+  "ax_error": 0.1088,
+  "missed_wait": 0.0541,
+  "false_wait": 0.1636,
+  "sums": 0.5823,
+  "text_loss": 4.0165,
+  "mass": 0.999
+ },
+ "random2+0.2": {
+  "ax_error": 0.1026,
+  "missed_wait": 0.0522,
+  "false_wait": 0.1529,
+  "sums": 0.5643,
+  "text_loss": 3.9958,
+  "mass": 0.9893
+ },
+ "random3+0.2": {
+  "ax_error": 0.1075,
+  "missed_wait": 0.0518,
+  "false_wait": 0.1632,
+  "sums": 0.6271,
+  "text_loss": 4.0657,
+  "mass": 0.9986
+ },
+ "random4+0.2": {
+  "ax_error": 0.1061,
+  "missed_wait": 0.0499,
+  "false_wait": 0.1623,
+  "sums": 0.2027,
+  "text_loss": 3.9176,
+  "mass": 0.9918
+ }
+}

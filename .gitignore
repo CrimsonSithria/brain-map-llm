@@ -1,0 +1,17 @@
+/repo/
+/tribev2/
+/venv/
+/venv_nq/
+/maps/
+/out/
+/runs/
+/logs/
+/cache/
+/hf/
+/done*/
+/lock/
+corpus.json
+__pycache__/
+.DS_Store
+*.safetensors
+.env

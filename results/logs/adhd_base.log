@@ -1,0 +1,5 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  8.68it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 15.53it/s]
+b~/.local/share/uv/python/cpython-3.12.13-macbase ax 43 s
+base oneback 55 s
+base {"asrs": 2.475, "asrs_mass": 0.9846, "ax_error": 0.1535, "ax_commission": 0.165, "ax_omission": 0.142, "ax_drift": -0.0259, "ax_remark_cost": -0.0016, "ax_mass": 0.999, "oneback_error": 0.1764, "oneback_commission": 0.243, "oneback_omission": 0.1098, "oneback_drift": -0.0229, "oneback_remark_cost": 0.1872, "oneback_mass": 0.9987, "p_sooner": 0.5978, "delay_mass": 0.9998, "arithmetic": 0.9939, "text_loss": 3.2354}

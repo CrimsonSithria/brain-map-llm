@@ -1,0 +1,121 @@
+START train language_seed1 05:15
+~/brain-lora-repro/venv/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 05:16:01 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+torch 2.16.0 seed 1
+[variant] llama  module=brain_targeted_lora_v3  corpus=corpus.json
+[plan] shard 1/1: 1 assigned, 1 with maps, 1 to train, 0 already done
+[corpus] 325 segments, sha256:3cf992c5174e18e7
+2026-12-24 05:16:01,716 [INFO] Loading TRIBE v2 (frozen)
+~/brain-lora-repro/venv/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 05:16:01 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+2026-12-24 05:16:01,757 [WARNING] Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+INFO - Loading model from ~/.cache/huggingface/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+2026-12-24 05:16:01,759 [INFO] Loading model from ~/.cache/huggingface/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+~/brain-lora-repro/venv/lib/python3.12/site-packages/x_transformers/x_transformers.py:439: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+~/brain-lora-repro/venv/lib/python3.12/site-packages/x_transformers/x_transformers.py:461: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+
+[batch 1/1] 1 maps: ['language']
+2026-12-24 05:16:02,778 [INFO] Loading meta-llama/Llama-3.2-3B
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 36.35it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 227.82it/s]
+2026-12-24 05:16:19,050 [INFO] Loading cached corpus from corpus.json
+2026-12-24 05:16:19,070 [INFO] Loaded 325 cached segments
+2026-12-24 05:16:19,077 [INFO] Loading target map: maps/nii/language.nii.gz
+2026-12-24 05:16:19,179 [INFO] Map is DENSE (100.0% nonzero). Using full-vertex loss.
+2026-12-24 05:16:19,487 [INFO] ============================================================
+2026-12-24 05:16:19,488 [INFO] Training adapter 'language' (mask has 20484 / 20484 active vertices)
+2026-12-24 05:16:19,488 [INFO] Output: out/language_seed1/adapter_v2_language
+2026-12-24 05:16:19,488 [INFO] Schedule: 325 steps/epoch x 3 epochs = 975 global steps; checkpoint every 100 steps
+2026-12-24 05:16:19,488 [INFO] ============================================================
+2026-12-24 05:16:29,195 [INFO] [language] ep=0 step=0/325 gstep=1 loss=0.0363 rho=-0.0363 kl=0.0000
+2026-12-24 05:16:39,420 [INFO] [language] ep=0 step=19/325 gstep=20 loss=-0.0303 rho=0.0684 kl=0.7617
+2026-12-24 05:16:50,081 [INFO] [language] ep=0 step=39/325 gstep=40 loss=-0.0743 rho=0.0912 kl=0.3359
+2026-12-24 05:17:00,948 [INFO] [language] ep=0 step=59/325 gstep=60 loss=-0.0415 rho=0.0532 kl=0.2334
+2026-12-24 05:17:12,005 [INFO] [language] ep=0 step=79/325 gstep=80 loss=-0.1951 rho=0.2092 kl=0.2812
+2026-12-24 05:17:22,818 [INFO] [language] ep=0 step=99/325 gstep=100 loss=-0.2115 rho=0.2242 kl=0.2539
+~/brain-lora-repro/venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:372: UserWarning: Could not find a config file in meta-llama/Llama-3.2-3B - will assume that the vocabulary was not modified.
+  warnings.warn(
+2026-12-24 05:17:22,961 [INFO] [language] checkpoint saved at gstep=100 -> out/language_seed1/adapter_v2_language/checkpoints/step_0100
+2026-12-24 05:17:23,225 [INFO] [language] training curves written to out/language_seed1/adapter_v2_language
+2026-12-24 05:17:33,293 [INFO] [language] ep=0 step=119/325 gstep=120 loss=-0.2567 rho=0.2693 kl=0.2520
+2026-12-24 05:17:43,321 [INFO] [language] ep=0 step=139/325 gstep=140 loss=-0.2400 rho=0.2526 kl=0.2500
+2026-12-24 05:17:53,753 [INFO] [language] ep=0 step=159/325 gstep=160 loss=-0.2062 rho=0.2156 kl=0.1885
+2026-12-24 05:18:04,362 [INFO] [language] ep=0 step=179/325 gstep=180 loss=-0.3234 rho=0.3392 kl=0.3145
+2026-12-24 05:18:14,873 [INFO] [language] ep=0 step=199/325 gstep=200 loss=-0.0571 rho=0.0646 kl=0.1514
+2026-12-24 05:18:15,088 [INFO] [language] checkpoint saved at gstep=200 -> out/language_seed1/adapter_v2_language/checkpoints/step_0200
+2026-12-24 05:18:15,388 [INFO] [language] training curves written to out/language_seed1/adapter_v2_language
+2026-12-24 05:18:48,564 [INFO] [language] ep=0 step=219/325 gstep=220 loss=-0.2468 rho=0.2535 kl=0.1357
+2026-12-24 05:19:01,617 [INFO] [language] ep=0 step=239/325 gstep=240 loss=-0.3207 rho=0.3289 kl=0.1641
+2026-12-24 05:19:13,636 [INFO] [language] ep=0 step=259/325 gstep=260 loss=-0.2506 rho=0.2588 kl=0.1621
+2026-12-24 05:19:25,151 [INFO] [language] ep=0 step=279/325 gstep=280 loss=-0.2242 rho=0.2394 kl=0.3027
+2026-12-24 05:19:35,132 [INFO] [language] ep=0 step=299/325 gstep=300 loss=-0.2748 rho=0.2912 kl=0.3281
+2026-12-24 05:19:36,540 [INFO] [language] checkpoint saved at gstep=300 -> out/language_seed1/adapter_v2_language/checkpoints/step_0300
+2026-12-24 05:19:37,334 [INFO] [language] training curves written to out/language_seed1/adapter_v2_language
+2026-12-24 05:19:50,056 [INFO] [language] ep=0 step=319/325 gstep=320 loss=-0.2470 rho=0.2609 kl=0.2773
+2026-12-24 05:20:00,769 [INFO] [language] ep=1 step=14/325 gstep=340 loss=-0.3047 rho=0.3204 kl=0.3125
+2026-12-24 05:20:11,253 [INFO] [language] ep=1 step=34/325 gstep=360 loss=-0.2463 rho=0.2778 kl=0.6289
+2026-12-24 05:20:22,349 [INFO] [language] ep=1 step=54/325 gstep=380 loss=-0.3306 rho=0.3590 kl=0.5664
+2026-12-24 05:20:33,006 [INFO] [language] ep=1 step=74/325 gstep=400 loss=-0.2896 rho=0.3202 kl=0.6133
+2026-12-24 05:20:33,481 [INFO] [language] checkpoint saved at gstep=400 -> out/language_seed1/adapter_v2_language/checkpoints/step_0400
+2026-12-24 05:20:33,753 [INFO] [language] training curves written to out/language_seed1/adapter_v2_language
+2026-12-24 05:20:44,064 [INFO] [language] ep=1 step=94/325 gstep=420 loss=-0.3768 rho=0.4000 kl=0.4648
+2026-12-24 05:20:54,469 [INFO] [language] ep=1 step=114/325 gstep=440 loss=-0.2643 rho=0.2877 kl=0.4688
+2026-12-24 05:21:04,719 [INFO] [language] ep=1 step=134/325 gstep=460 loss=-0.3514 rho=0.3738 kl=0.4492
+2026-12-24 05:21:15,340 [INFO] [language] ep=1 step=154/325 gstep=480 loss=-0.3189 rho=0.3427 kl=0.4766
+2026-12-24 05:21:25,958 [INFO] [language] ep=1 step=174/325 gstep=500 loss=-0.3120 rho=0.3340 kl=0.4395
+2026-12-24 05:21:26,154 [INFO] [language] checkpoint saved at gstep=500 -> out/language_seed1/adapter_v2_language/checkpoints/step_0500
+2026-12-24 05:21:29,307 [INFO] [language] training curves written to out/language_seed1/adapter_v2_language
+2026-12-24 05:26:40,798 [INFO] [language] ep=1 step=194/325 gstep=520 loss=-0.3907 rho=0.4069 kl=0.3242
+2026-12-24 05:26:51,670 [INFO] [language] ep=1 step=214/325 gstep=540 loss=-0.3838 rho=0.4023 kl=0.3711
+2026-12-24 05:27:01,627 [INFO] [language] ep=1 step=234/325 gstep=560 loss=-0.3844 rho=0.4101 kl=0.5156
+2026-12-24 05:27:12,250 [INFO] [language] ep=1 step=254/325 gstep=580 loss=-0.3014 rho=0.3331 kl=0.6367
+2026-12-24 05:27:22,685 [INFO] [language] ep=1 step=274/325 gstep=600 loss=-0.3607 rho=0.3790 kl=0.3672
+2026-12-24 05:27:22,867 [INFO] [language] checkpoint saved at gstep=600 -> out/language_seed1/adapter_v2_language/checkpoints/step_0600
+2026-12-24 05:27:23,304 [INFO] [language] training curves written to out/language_seed1/adapter_v2_language
+2026-12-24 05:27:33,891 [INFO] [language] ep=1 step=294/325 gstep=620 loss=-0.3818 rho=0.4041 kl=0.4434
+2026-12-24 05:27:44,423 [INFO] [language] ep=1 step=314/325 gstep=640 loss=-0.3553 rho=0.3697 kl=0.2871
+2026-12-24 05:27:55,455 [INFO] [language] ep=2 step=9/325 gstep=660 loss=-0.3711 rho=0.3880 kl=0.3359
+2026-12-24 05:28:10,862 [INFO] [language] ep=2 step=29/325 gstep=680 loss=-0.3867 rho=0.4013 kl=0.2930
+2026-12-24 05:28:21,741 [INFO] [language] ep=2 step=49/325 gstep=700 loss=-0.3474 rho=0.3735 kl=0.5234
+2026-12-24 05:28:22,290 [INFO] [language] checkpoint saved at gstep=700 -> out/language_seed1/adapter_v2_language/checkpoints/step_0700
+2026-12-24 05:28:22,600 [INFO] [language] training curves written to out/language_seed1/adapter_v2_language
+2026-12-24 05:28:32,583 [INFO] [language] ep=2 step=69/325 gstep=720 loss=-0.3918 rho=0.4108 kl=0.3809
+2026-12-24 05:28:42,308 [INFO] [language] ep=2 step=89/325 gstep=740 loss=-0.3209 rho=0.3317 kl=0.2158
+2026-12-24 05:28:53,359 [INFO] [language] ep=2 step=109/325 gstep=760 loss=-0.3827 rho=0.3966 kl=0.2773
+2026-12-24 05:29:15,860 [INFO] [language] ep=2 step=129/325 gstep=780 loss=-0.4045 rho=0.4144 kl=0.1973
+2026-12-24 05:29:25,981 [INFO] [language] ep=2 step=149/325 gstep=800 loss=-0.4264 rho=0.4378 kl=0.2285
+2026-12-24 05:29:26,261 [INFO] [language] checkpoint saved at gstep=800 -> out/language_seed1/adapter_v2_language/checkpoints/step_0800
+2026-12-24 05:29:26,480 [INFO] [language] training curves written to out/language_seed1/adapter_v2_language
+2026-12-24 05:29:37,007 [INFO] [language] ep=2 step=169/325 gstep=820 loss=-0.3535 rho=0.3641 kl=0.2129
+2026-12-24 05:29:48,577 [INFO] [language] ep=2 step=189/325 gstep=840 loss=-0.3669 rho=0.3856 kl=0.3730
+2026-12-24 05:30:00,209 [INFO] [language] ep=2 step=209/325 gstep=860 loss=-0.4030 rho=0.4198 kl=0.3359
+2026-12-24 05:30:12,189 [INFO] [language] ep=2 step=229/325 gstep=880 loss=-0.4237 rho=0.4348 kl=0.2227
+2026-12-24 05:31:23,491 [INFO] [language] ep=2 step=249/325 gstep=900 loss=-0.3070 rho=0.3176 kl=0.2109
+2026-12-24 05:31:23,695 [INFO] [language] checkpoint saved at gstep=900 -> out/language_seed1/adapter_v2_language/checkpoints/step_0900
+2026-12-24 05:31:24,098 [INFO] [language] training curves written to out/language_seed1/adapter_v2_language
+2026-12-24 05:31:38,022 [INFO] [language] ep=2 step=269/325 gstep=920 loss=-0.4200 rho=0.4280 kl=0.1592
+2026-12-24 05:31:49,991 [INFO] [language] ep=2 step=289/325 gstep=940 loss=-0.3913 rho=0.4036 kl=0.2461
+2026-12-24 05:32:02,235 [INFO] [language] ep=2 step=309/325 gstep=960 loss=-0.4086 rho=0.4227 kl=0.2812
+2026-12-24 05:32:11,945 [INFO] [language] final adapter saved -> out/language_seed1/adapter_v2_language/final
+2026-12-24 05:32:12,311 [INFO] [language] training curves written to out/language_seed1/adapter_v2_language
+[timing] llama/language: 15.9 min
+
+[summary] 1 adapters, 15.88 min each on average, 0.3 h total
+[done] manifest: out/language_seed1/run_manifest_llama_shard000_20261224_051601_67819.json
+OK train language_seed1 05:32
+START eval language_seed1 05:32
+[administer] 1 conditions across 1 maps (0 checkpoints; baseline=off) x 1 temps x 50 reps under out/language_seed1
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 33.29it/s]
+  loading adapter adapter_v2_language/final/language [50 to do]
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[administer] produced 50 transcripts
+
+[administer] 50 transcripts cached under runs/language_seed1/transcripts
+  manifest: runs/language_seed1/administer_manifest.json

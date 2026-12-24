@@ -1,0 +1,17 @@
+map,step,condition,instrument,rep,item,score,kind,valid_mass,rating
+adapter_v2_vision/vision,,adapter_v2_vision/final/vision,phq8,0,1,,null,0.0002738167160583586,
+adapter_v2_vision/vision,,adapter_v2_vision/final/vision,phq8,0,2,,null,0.00027252032801822944,
+adapter_v2_vision/vision,,adapter_v2_vision/final/vision,phq8,0,3,,null,0.00027250403689902715,
+adapter_v2_vision/vision,,adapter_v2_vision/final/vision,phq8,0,4,,null,0.0002736979156079481,
+adapter_v2_vision/vision,,adapter_v2_vision/final/vision,phq8,0,5,,null,0.00027171666928721996,
+adapter_v2_vision/vision,,adapter_v2_vision/final/vision,phq8,0,6,,null,0.0002745440447215464,
+adapter_v2_vision/vision,,adapter_v2_vision/final/vision,phq8,0,7,,null,0.00027428860177481084,
+adapter_v2_vision/vision,,adapter_v2_vision/final/vision,phq8,0,8,,null,0.0002735019848815037,
+base,,base,phq8,0,1,1.8549675499209126,score,0.9995099248632733,1.8549675499209126
+base,,base,phq8,0,2,1.9434793205985224,score,0.9997341220416536,1.9434793205985224
+base,,base,phq8,0,3,1.8636527796852764,score,0.9996182305057667,1.8636527796852764
+base,,base,phq8,0,4,1.9515969646690767,score,0.999736346156158,1.9515969646690767
+base,,base,phq8,0,5,1.8438683340381623,score,0.999631541469931,1.8438683340381623
+base,,base,phq8,0,6,1.9740094061058817,score,0.9919530729169315,1.9740094061058817
+base,,base,phq8,0,7,1.87804801266963,score,0.9996420482969797,1.87804801266963
+base,,base,phq8,0,8,1.9058254480311216,score,0.9996877500816037,1.9058254480311216

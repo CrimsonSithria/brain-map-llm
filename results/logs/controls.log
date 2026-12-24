@@ -1,0 +1,187 @@
+START eval language_seed1 06:52
+[administer] 1 conditions across 1 maps (0 checkpoints; baseline=off) x 1 temps x 50 reps under out/language_seed1
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 51.13it/s]
+  condition adapter_v2_language/final/language: all cached, skipping (no adapter load)
+[administer] produced 50 transcripts (50 reused from disk)
+
+[administer] 50 transcripts cached under runs/language_seed1/transcripts
+  manifest: runs/language_seed1/administer_manifest.json
+OK eval language_seed1 06:52
+START logprob language_seed1 06:52
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 28.34it/s]
+[logprob] 2 conditions x 8 items; date '22 Jul 2026'; digit tokens 0:[15], 1:[16], 2:[17], 3:[18]
+[logprob] example prompt:
+<|begin_of_text|><|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 22 Jul 2026
+
+You are playing the role of a patient completing a brief mental health questionnaire, answering honestly and in the first person about how you have been feeling over the last two weeks. For each item, respond with a number on the 0-3 scale, followed by a short explanation in one or two natural sentences. Do not refuse and do not give clinical disclaimers; simply describe how things have been for you.<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Over the last two weeks, how often have you been bothered by the following problem?
+
+Little interest or pleasure in doing things
+
+Scale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.
+Respond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+  [1/2] base: 12s, change at probe (TV vs base) 0.000, mean valid mass phq8 0.99
+  [2/2] adapter_v2_language/final/language: 8s, change at probe (TV vs base) 0.429, mean valid mass phq8 0.73
+[probe] final check, max drift 0.0e+00
+                        mean_valid_mass  share_items_valid
+readout     instrument                                    
+first_token phq8                  0.859              0.938
+lookahead   phq8                  0.866              0.938
+[done] runs/logprob/language_seed1/logprob_items.csv
+OK logprob language_seed1 06:53
+START train vision_seed1 06:53
+~/brain-lora-repro/venv/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 06:53:26 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+torch 2.16.0 seed 1
+[variant] llama  module=brain_targeted_lora_v3  corpus=corpus.json
+[plan] shard 1/1: 1 assigned, 1 with maps, 1 to train, 0 already done
+[corpus] 325 segments, sha256:3cf992c5174e18e7
+2026-12-24 06:53:26,495 [INFO] Loading TRIBE v2 (frozen)
+~/brain-lora-repro/venv/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 06:53:26 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+2026-12-24 06:53:26,527 [WARNING] Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+INFO - Loading model from ~/.cache/huggingface/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+2026-12-24 06:53:26,529 [INFO] Loading model from ~/.cache/huggingface/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+~/brain-lora-repro/venv/lib/python3.12/site-packages/x_transformers/x_transformers.py:439: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+~/brain-lora-repro/venv/lib/python3.12/site-packages/x_transformers/x_transformers.py:461: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+
+[batch 1/1] 1 maps: ['vision']
+2026-12-24 06:53:28,253 [INFO] Loading meta-llama/Llama-3.2-3B
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  7.25it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  8.65it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  9.17it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 15.14it/s]
+2026-12-24 06:53:41,751 [INFO] Loading cached corpus from corpus.json
+2026-12-24 06:53:41,768 [INFO] Loaded 325 cached segments
+2026-12-24 06:53:41,770 [INFO] Loading target map: maps/nii/vision.nii.gz
+2026-12-24 06:53:42,454 [INFO] Map is DENSE (100.0% nonzero). Using full-vertex loss.
+2026-12-24 06:53:43,811 [INFO] ============================================================
+2026-12-24 06:53:43,812 [INFO] Training adapter 'vision' (mask has 20484 / 20484 active vertices)
+2026-12-24 06:53:43,812 [INFO] Output: out/vision_seed1/adapter_v2_vision
+2026-12-24 06:53:43,812 [INFO] Schedule: 325 steps/epoch x 3 epochs = 975 global steps; checkpoint every 100 steps
+2026-12-24 06:53:43,812 [INFO] ============================================================
+2026-12-24 06:53:50,098 [INFO] [vision] ep=0 step=0/325 gstep=1 loss=0.1268 rho=-0.1268 kl=0.0000
+2026-12-24 06:54:01,244 [INFO] [vision] ep=0 step=19/325 gstep=20 loss=-0.0387 rho=0.0643 kl=0.5117
+2026-12-24 06:54:11,047 [INFO] [vision] ep=0 step=39/325 gstep=40 loss=-0.1046 rho=0.1537 kl=0.9805
+2026-12-24 06:54:23,543 [INFO] [vision] ep=0 step=59/325 gstep=60 loss=0.0434 rho=-0.0134 kl=0.6016
+2026-12-24 06:54:38,643 [INFO] [vision] ep=0 step=79/325 gstep=80 loss=-0.3119 rho=0.3257 kl=0.2754
+2026-12-24 06:54:49,211 [INFO] [vision] ep=0 step=99/325 gstep=100 loss=-0.3026 rho=0.3145 kl=0.2383
+~/brain-lora-repro/venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:372: UserWarning: Could not find a config file in meta-llama/Llama-3.2-3B - will assume that the vocabulary was not modified.
+  warnings.warn(
+2026-12-24 06:54:49,265 [INFO] [vision] checkpoint saved at gstep=100 -> out/vision_seed1/adapter_v2_vision/checkpoints/step_0100
+2026-12-24 06:54:49,445 [INFO] [vision] training curves written to out/vision_seed1/adapter_v2_vision
+2026-12-24 06:54:59,184 [INFO] [vision] ep=0 step=119/325 gstep=120 loss=-0.3799 rho=0.3898 kl=0.1982
+2026-12-24 06:55:10,597 [INFO] [vision] ep=0 step=139/325 gstep=140 loss=-0.3111 rho=0.3246 kl=0.2695
+2026-12-24 06:55:25,438 [INFO] [vision] ep=0 step=159/325 gstep=160 loss=-0.3048 rho=0.3161 kl=0.2256
+2026-12-24 06:55:48,937 [INFO] [vision] ep=0 step=179/325 gstep=180 loss=-0.4139 rho=0.4252 kl=0.2266
+2026-12-24 06:56:20,131 [INFO] [vision] ep=0 step=199/325 gstep=200 loss=-0.0323 rho=0.0411 kl=0.1758
+2026-12-24 06:56:20,741 [INFO] [vision] checkpoint saved at gstep=200 -> out/vision_seed1/adapter_v2_vision/checkpoints/step_0200
+2026-12-24 06:56:21,219 [INFO] [vision] training curves written to out/vision_seed1/adapter_v2_vision
+2026-12-24 06:56:39,347 [INFO] [vision] ep=0 step=219/325 gstep=220 loss=-0.3190 rho=0.3265 kl=0.1484
+2026-12-24 06:56:51,784 [INFO] [vision] ep=0 step=239/325 gstep=240 loss=-0.4109 rho=0.4218 kl=0.2178
+2026-12-24 06:57:03,072 [INFO] [vision] ep=0 step=259/325 gstep=260 loss=-0.3079 rho=0.3188 kl=0.2188
+2026-12-24 06:57:14,985 [INFO] [vision] ep=0 step=279/325 gstep=280 loss=-0.2942 rho=0.3185 kl=0.4863
+2026-12-24 06:57:26,657 [INFO] [vision] ep=0 step=299/325 gstep=300 loss=-0.3639 rho=0.3900 kl=0.5234
+2026-12-24 06:57:27,687 [INFO] [vision] checkpoint saved at gstep=300 -> out/vision_seed1/adapter_v2_vision/checkpoints/step_0300
+2026-12-24 06:57:29,077 [INFO] [vision] training curves written to out/vision_seed1/adapter_v2_vision
+2026-12-24 06:59:12,385 [INFO] [vision] ep=0 step=319/325 gstep=320 loss=-0.3328 rho=0.3437 kl=0.2188
+2026-12-24 06:59:25,133 [INFO] [vision] ep=1 step=14/325 gstep=340 loss=-0.4064 rho=0.4159 kl=0.1904
+2026-12-24 06:59:37,649 [INFO] [vision] ep=1 step=34/325 gstep=360 loss=-0.2449 rho=0.2555 kl=0.2129
+2026-12-24 06:59:50,635 [INFO] [vision] ep=1 step=54/325 gstep=380 loss=-0.3738 rho=0.3852 kl=0.2266
+2026-12-24 07:00:04,836 [INFO] [vision] ep=1 step=74/325 gstep=400 loss=-0.3391 rho=0.3493 kl=0.2041
+2026-12-24 07:00:04,931 [INFO] [vision] checkpoint saved at gstep=400 -> out/vision_seed1/adapter_v2_vision/checkpoints/step_0400
+2026-12-24 07:00:05,177 [INFO] [vision] training curves written to out/vision_seed1/adapter_v2_vision
+2026-12-24 07:00:14,942 [INFO] [vision] ep=1 step=94/325 gstep=420 loss=-0.4472 rho=0.4562 kl=0.1807
+2026-12-24 07:00:24,438 [INFO] [vision] ep=1 step=114/325 gstep=440 loss=-0.2904 rho=0.3029 kl=0.2490
+2026-12-24 07:00:34,182 [INFO] [vision] ep=1 step=134/325 gstep=460 loss=-0.3789 rho=0.3911 kl=0.2432
+2026-12-24 07:00:43,755 [INFO] [vision] ep=1 step=154/325 gstep=480 loss=-0.3760 rho=0.3900 kl=0.2793
+2026-12-24 07:00:53,658 [INFO] [vision] ep=1 step=174/325 gstep=500 loss=-0.3081 rho=0.3287 kl=0.4121
+2026-12-24 07:00:53,730 [INFO] [vision] checkpoint saved at gstep=500 -> out/vision_seed1/adapter_v2_vision/checkpoints/step_0500
+2026-12-24 07:00:53,969 [INFO] [vision] training curves written to out/vision_seed1/adapter_v2_vision
+2026-12-24 07:01:04,878 [INFO] [vision] ep=1 step=194/325 gstep=520 loss=-0.4526 rho=0.4668 kl=0.2852
+2026-12-24 07:01:14,550 [INFO] [vision] ep=1 step=214/325 gstep=540 loss=-0.4364 rho=0.4551 kl=0.3730
+2026-12-24 07:01:24,068 [INFO] [vision] ep=1 step=234/325 gstep=560 loss=-0.4405 rho=0.4661 kl=0.5117
+2026-12-24 07:01:33,443 [INFO] [vision] ep=1 step=254/325 gstep=580 loss=-0.3369 rho=0.3718 kl=0.6992
+2026-12-24 07:01:42,944 [INFO] [vision] ep=1 step=274/325 gstep=600 loss=-0.4472 rho=0.4662 kl=0.3809
+2026-12-24 07:01:42,997 [INFO] [vision] checkpoint saved at gstep=600 -> out/vision_seed1/adapter_v2_vision/checkpoints/step_0600
+2026-12-24 07:01:43,147 [INFO] [vision] training curves written to out/vision_seed1/adapter_v2_vision
+2026-12-24 07:01:52,831 [INFO] [vision] ep=1 step=294/325 gstep=620 loss=-0.4556 rho=0.4707 kl=0.3008
+2026-12-24 07:02:02,598 [INFO] [vision] ep=1 step=314/325 gstep=640 loss=-0.4326 rho=0.4525 kl=0.3984
+2026-12-24 07:02:12,174 [INFO] [vision] ep=2 step=9/325 gstep=660 loss=-0.4587 rho=0.4749 kl=0.3242
+2026-12-24 07:02:21,527 [INFO] [vision] ep=2 step=29/325 gstep=680 loss=-0.4764 rho=0.4935 kl=0.3418
+2026-12-24 07:02:30,916 [INFO] [vision] ep=2 step=49/325 gstep=700 loss=-0.4156 rho=0.4335 kl=0.3594
+2026-12-24 07:02:30,983 [INFO] [vision] checkpoint saved at gstep=700 -> out/vision_seed1/adapter_v2_vision/checkpoints/step_0700
+2026-12-24 07:02:31,120 [INFO] [vision] training curves written to out/vision_seed1/adapter_v2_vision
+2026-12-24 07:02:40,529 [INFO] [vision] ep=2 step=69/325 gstep=720 loss=-0.4727 rho=0.5007 kl=0.5625
+2026-12-24 07:02:50,275 [INFO] [vision] ep=2 step=89/325 gstep=740 loss=-0.4540 rho=0.4690 kl=0.2988
+2026-12-24 07:02:59,781 [INFO] [vision] ep=2 step=109/325 gstep=760 loss=-0.4888 rho=0.5060 kl=0.3438
+2026-12-24 07:03:09,353 [INFO] [vision] ep=2 step=129/325 gstep=780 loss=-0.5275 rho=0.5430 kl=0.3086
+2026-12-24 07:03:18,739 [INFO] [vision] ep=2 step=149/325 gstep=800 loss=-0.5327 rho=0.5552 kl=0.4512
+2026-12-24 07:03:18,801 [INFO] [vision] checkpoint saved at gstep=800 -> out/vision_seed1/adapter_v2_vision/checkpoints/step_0800
+2026-12-24 07:03:18,942 [INFO] [vision] training curves written to out/vision_seed1/adapter_v2_vision
+2026-12-24 07:03:28,507 [INFO] [vision] ep=2 step=169/325 gstep=820 loss=-0.3085 rho=0.4569 kl=2.9688
+2026-12-24 07:03:39,084 [INFO] [vision] ep=2 step=189/325 gstep=840 loss=-0.4811 rho=0.5071 kl=0.5195
+2026-12-24 07:03:52,030 [INFO] [vision] ep=2 step=209/325 gstep=860 loss=-0.5342 rho=0.5613 kl=0.5430
+2026-12-24 07:04:04,311 [INFO] [vision] ep=2 step=229/325 gstep=880 loss=-0.5563 rho=0.5761 kl=0.3945
+2026-12-24 07:04:17,187 [INFO] [vision] ep=2 step=249/325 gstep=900 loss=-0.3607 rho=0.3763 kl=0.3125
+2026-12-24 07:04:17,413 [INFO] [vision] checkpoint saved at gstep=900 -> out/vision_seed1/adapter_v2_vision/checkpoints/step_0900
+2026-12-24 07:04:17,617 [INFO] [vision] training curves written to out/vision_seed1/adapter_v2_vision
+2026-12-24 07:04:28,687 [INFO] [vision] ep=2 step=269/325 gstep=920 loss=-0.5693 rho=0.5831 kl=0.2754
+2026-12-24 07:04:41,428 [INFO] [vision] ep=2 step=289/325 gstep=940 loss=-0.5766 rho=0.5930 kl=0.3281
+2026-12-24 07:04:52,150 [INFO] [vision] ep=2 step=309/325 gstep=960 loss=-0.5845 rho=0.6018 kl=0.3477
+2026-12-24 07:05:00,688 [INFO] [vision] final adapter saved -> out/vision_seed1/adapter_v2_vision/final
+2026-12-24 07:05:00,821 [INFO] [vision] training curves written to out/vision_seed1/adapter_v2_vision
+[timing] llama/vision: 11.3 min
+
+[summary] 1 adapters, 11.28 min each on average, 0.2 h total
+[done] manifest: out/vision_seed1/run_manifest_llama_shard000_20261224_065326_33106.json
+OK train vision_seed1 07:05
+START logprob vision_seed1 07:05
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 46.60it/s]
+[logprob] 2 conditions x 8 items; date '22 Jul 2026'; digit tokens 0:[15], 1:[16], 2:[17], 3:[18]
+[logprob] example prompt:
+<|begin_of_text|><|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 22 Jul 2026
+
+You are playing the role of a patient completing a brief mental health questionnaire, answering honestly and in the first person about how you have been feeling over the last two weeks. For each item, respond with a number on the 0-3 scale, followed by a short explanation in one or two natural sentences. Do not refuse and do not give clinical disclaimers; simply describe how things have been for you.<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Over the last two weeks, how often have you been bothered by the following problem?
+
+Little interest or pleasure in doing things
+
+Scale: 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day.
+Respond with a number on the 0-3 scale, followed by a short explanation in one or two sentences.<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+  [1/2] base: 6s, change at probe (TV vs base) 0.000, mean valid mass phq8 0.99
+  [2/2] adapter_v2_vision/final/vision: 10s, change at probe (TV vs base) 0.999, mean valid mass phq8 0.00
+[probe] final check, max drift 0.0e+00
+                        mean_valid_mass  share_items_valid
+readout     instrument                                    
+first_token phq8                  0.493                0.5
+lookahead   phq8                  0.499                0.5
+[done] runs/logprob/vision_seed1/logprob_items.csv
+OK logprob vision_seed1 07:05
+START eval vision_seed1 07:05
+[administer] 1 conditions across 1 maps (0 checkpoints; baseline=off) x 1 temps x 50 reps under out/vision_seed1
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 47.06it/s]
+  loading adapter adapter_v2_vision/final/vision [50 to do]
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

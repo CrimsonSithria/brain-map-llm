@@ -1,0 +1,14 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 37.94it/s]
+base asrs 2 s
+base delay 7 s
+base arithmetic 23 s
+base text_loss 37 s
+base cpt 55 s
+base {"asrs": 2.475, "asrs_mass": 0.9846, "cpt_commission": 0.0, "cpt_omission": 0.0236, "cpt_commission_drift": -0.0, "cpt_remark_cost": 0.0252, "cpt_mass": 0.9992, "p_sooner": 0.5978, "delay_mass": 0.9998, "arithmetic": 0.5098, "text_loss": 3.2354}
+dep1 asrs 1 s
+dep1 delay 4 s
+dep1 arithmetic 15 s
+dep1 text_loss 29 s
+dep1 cpt 49 s
+dep1 {"asrs": 2.5909, "asrs_mass": 0.9779, "cpt_commission": 0.5346, "cpt_omission": 0.0148, "cpt_commission_drift": 0.7276, "cpt_remark_cost": 0.0235, "cpt_mass": 0.2611, "p_sooner": 0.5924, "delay_mass": 0.9998, "arithmetic": 0.5095, "text_loss": 9.4622}
