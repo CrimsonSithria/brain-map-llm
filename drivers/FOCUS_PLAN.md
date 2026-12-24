@@ -1,4 +1,8 @@
-# DRAFT, waiting for the user's go-ahead. Writing "hyper-focus" into a model's weights. Written 25 Dec 2026, before any run
+# Writing "hyper-focus" into a model's weights. Written 25 Dec 2026, before any run
+
+Status: the user gave the go-ahead for stage 1 (map the flow) on Qwen3-4B on 25 Dec. Stage 1 code is in `focus/`.
+Stage 1 as built: lures are of three kinds (an aside with a tempting wrong value, a side question, a fake instruction); the
+causal test is activation patching per layer at three position groups plus blocking attention to the lure in 4-layer windows.
 
 Goal (the user's): give a model a working style on demand by editing its weights directly, starting with one that locks onto a
 task and does not drift. No brain maps and no TRIBE in this plan.

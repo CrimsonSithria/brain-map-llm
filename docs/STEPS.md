@@ -89,4 +89,8 @@ file and log timestamps and are rounded. Failures and dropped ideas are included
 | 49 | 25 Dec, 02:00 | The user pointed out that writing focus in blind may not work and that the flow of activations during a task has to be understood first. Added a mapping stage to the plan: record every layer, then test cause by patching. | Plan updated, nothing run. `drivers/FOCUS_PLAN.md` section 2 |
 | 50 | 25 Dec, 02:15 | The user asked whether public activation data could save us the mapping. Checked what exists. | No dataset for our task, but public feature dictionaries and tracing tools cover the slow part. Plan switched to Qwen3-4B to use them. `drivers/FOCUS_PLAN.md` |
 
-Modal has not been used for this work so far.
+| 51 | 25 Dec, 02:20 | The user said to start stage one on Qwen3-4B and to download the public sets. Sized the downloads: the Qwen3-4B tracing set alone is 104 GB, all sets together several hundred GB. | Decided to download only what a run needs, onto Modal storage where the runs happen. The cloud work environment was given access to Hugging Face and Neuronpedia for small tests. |
+| 52 | 25 Dec, 02:40 | Wrote the focus test and the two stage 1 scripts. | `focus/items.py` (600 items in the find split, 300 tune, 600 test), `focus/gate.py`, `focus/flow.py`, `focus/README.md` |
+| 53 | 25 Dec, 03:00 | Checked the scripts end to end on Qwen3-0.6B on CPU (12 base items for the gate, 2 patched pairs for the flow). This is a pipeline check, not a result: the tiny model fails most clean items. | Both run and resume. The fake instruction pulled the tiny model off task in 9 of 12 items. In the 2 patched pairs, blocking attention to the lure in every layer restored the answer fully. `results/focus/tiny_check/` |
+
+Modal: first run requested from the runner thread on 25 Dec (rows to follow).
