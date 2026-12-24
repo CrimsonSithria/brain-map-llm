@@ -1,0 +1,109 @@
+/tmp/v/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 11:44:56 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+[variant] llama  module=brain_targeted_lora_v3  corpus=corpus.json
+[plan] shard 1/1: 1 assigned, 1 with maps, 1 to train, 0 already done
+[corpus] 325 segments, sha256:3cf992c5174e18e7
+2026-12-24 11:44:56,613 [INFO] Loading TRIBE v2 (frozen)
+/tmp/v/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 11:44:57 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+2026-12-24 11:44:57,119 [WARNING] Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+INFO - Loading model from ./hf/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+2026-12-24 11:44:57,122 [INFO] Loading model from ./hf/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+/tmp/v/lib/python3.12/site-packages/x_transformers/x_transformers.py:439: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+/tmp/v/lib/python3.12/site-packages/x_transformers/x_transformers.py:461: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+
+[batch 1/1] 1 maps: ['memory']
+2026-12-24 11:45:00,356 [INFO] Loading meta-llama/Llama-3.2-3B
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  6.50it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.82it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.76it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  5.41it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.14it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.00it/s]
+2026-12-24 11:45:15,398 [INFO] Loading cached corpus from corpus.json
+2026-12-24 11:45:15,495 [INFO] Loaded 325 cached segments
+2026-12-24 11:45:15,496 [INFO] Loading target map: maps/nii/memory.nii.gz
+2026-12-24 11:45:15,786 [INFO] Map is DENSE (100.0% nonzero). Using full-vertex loss.
+long anchor 325 225 kl_weight 0.05
+2026-12-24 11:45:16,507 [INFO] ============================================================
+2026-12-24 11:45:16,516 [INFO] Training adapter 'memory' (mask has 20484 / 20484 active vertices)
+2026-12-24 11:45:16,517 [INFO] Output: out/L0.05_memory_seed5/adapter_v2_memory
+2026-12-24 11:45:16,517 [INFO] Schedule: 325 steps/epoch x 3 epochs = 975 global steps; checkpoint every 100 steps
+2026-12-24 11:45:16,518 [INFO] ============================================================
+2026-12-24 11:45:20,514 [INFO] [memory] ep=0 step=0/325 gstep=1 loss=0.0032 rho=-0.0032 kl=0.0000
+2026-12-24 11:45:32,055 [INFO] [memory] ep=0 step=19/325 gstep=20 loss=0.0000 rho=0.0178 kl=0.3574
+2026-12-24 11:45:44,635 [INFO] [memory] ep=0 step=39/325 gstep=40 loss=0.0931 rho=0.0231 kl=2.3281
+2026-12-24 11:45:58,141 [INFO] [memory] ep=0 step=59/325 gstep=60 loss=0.0498 rho=0.0244 kl=1.4844
+2026-12-24 11:46:12,218 [INFO] [memory] ep=0 step=79/325 gstep=80 loss=-0.0088 rho=0.0474 kl=0.7734
+2026-12-24 11:46:27,930 [INFO] [memory] ep=0 step=99/325 gstep=100 loss=-0.0461 rho=0.1035 kl=1.1484
+/tmp/v/lib/python3.12/site-packages/peft/utils/save_and_load.py:372: UserWarning: Could not find a config file in meta-llama/Llama-3.2-3B - will assume that the vocabulary was not modified.
+  warnings.warn(
+2026-12-24 11:46:30,279 [INFO] [memory] checkpoint saved at gstep=100 -> out/L0.05_memory_seed5/adapter_v2_memory/checkpoints/step_0100
+2026-12-24 11:46:32,899 [INFO] [memory] training curves written to out/L0.05_memory_seed5/adapter_v2_memory
+2026-12-24 11:46:48,357 [INFO] [memory] ep=0 step=119/325 gstep=120 loss=-0.1189 rho=0.1704 kl=1.0312
+2026-12-24 11:47:04,440 [INFO] [memory] ep=0 step=139/325 gstep=140 loss=-0.0795 rho=0.1286 kl=0.9805
+2026-12-24 11:47:21,293 [INFO] [memory] ep=0 step=159/325 gstep=160 loss=-0.0430 rho=0.1041 kl=1.2188
+2026-12-24 11:47:37,685 [INFO] [memory] ep=0 step=179/325 gstep=180 loss=-0.1795 rho=0.2327 kl=1.0625
+2026-12-24 11:47:54,394 [INFO] [memory] ep=0 step=199/325 gstep=200 loss=0.0603 rho=-0.0005 kl=1.1953
+2026-12-24 11:47:57,019 [INFO] [memory] checkpoint saved at gstep=200 -> out/L0.05_memory_seed5/adapter_v2_memory/checkpoints/step_0200
+2026-12-24 11:47:58,694 [INFO] [memory] training curves written to out/L0.05_memory_seed5/adapter_v2_memory
+2026-12-24 11:48:11,692 [INFO] [memory] ep=0 step=219/325 gstep=220 loss=-0.1349 rho=0.1935 kl=1.1719
+2026-12-24 11:48:25,051 [INFO] [memory] ep=0 step=239/325 gstep=240 loss=-0.1855 rho=0.2627 kl=1.5391
+2026-12-24 11:48:39,232 [INFO] [memory] ep=0 step=259/325 gstep=260 loss=-0.1030 rho=0.1670 kl=1.2812
+2026-12-24 11:48:53,894 [INFO] [memory] ep=0 step=279/325 gstep=280 loss=-0.1761 rho=0.2328 kl=1.1328
+2026-12-24 11:49:10,718 [INFO] [memory] ep=0 step=299/325 gstep=300 loss=-0.2275 rho=0.2905 kl=1.2578
+2026-12-24 11:49:13,101 [INFO] [memory] checkpoint saved at gstep=300 -> out/L0.05_memory_seed5/adapter_v2_memory/checkpoints/step_0300
+2026-12-24 11:49:15,223 [INFO] [memory] training curves written to out/L0.05_memory_seed5/adapter_v2_memory
+2026-12-24 11:49:30,600 [INFO] [memory] ep=0 step=319/325 gstep=320 loss=-0.1481 rho=0.2155 kl=1.3516
+2026-12-24 11:49:47,017 [INFO] [memory] ep=1 step=14/325 gstep=340 loss=-0.2201 rho=0.2709 kl=1.0156
+2026-12-24 11:50:03,551 [INFO] [memory] ep=1 step=34/325 gstep=360 loss=-0.1454 rho=0.2040 kl=1.1719
+2026-12-24 11:50:19,169 [INFO] [memory] ep=1 step=54/325 gstep=380 loss=-0.2301 rho=0.2901 kl=1.2031
+2026-12-24 11:50:36,107 [INFO] [memory] ep=1 step=74/325 gstep=400 loss=-0.1977 rho=0.2301 kl=0.6484
+2026-12-24 11:50:38,567 [INFO] [memory] checkpoint saved at gstep=400 -> out/L0.05_memory_seed5/adapter_v2_memory/checkpoints/step_0400
+2026-12-24 11:50:40,382 [INFO] [memory] training curves written to out/L0.05_memory_seed5/adapter_v2_memory
+2026-12-24 11:50:55,629 [INFO] [memory] ep=1 step=94/325 gstep=420 loss=-0.2483 rho=0.3274 kl=1.5781
+2026-12-24 11:51:11,677 [INFO] [memory] ep=1 step=114/325 gstep=440 loss=-0.2001 rho=0.2329 kl=0.6523
+2026-12-24 11:51:28,120 [INFO] [memory] ep=1 step=134/325 gstep=460 loss=-0.2080 rho=0.2768 kl=1.3750
+2026-12-24 11:51:43,476 [INFO] [memory] ep=1 step=154/325 gstep=480 loss=-0.2218 rho=0.2672 kl=0.9062
+2026-12-24 11:51:59,279 [INFO] [memory] ep=1 step=174/325 gstep=500 loss=-0.1307 rho=0.2205 kl=1.7969
+2026-12-24 11:52:01,424 [INFO] [memory] checkpoint saved at gstep=500 -> out/L0.05_memory_seed5/adapter_v2_memory/checkpoints/step_0500
+2026-12-24 11:52:03,198 [INFO] [memory] training curves written to out/L0.05_memory_seed5/adapter_v2_memory
+2026-12-24 11:52:18,948 [INFO] [memory] ep=1 step=194/325 gstep=520 loss=-0.2592 rho=0.3166 kl=1.1484
+2026-12-24 11:52:35,645 [INFO] [memory] ep=1 step=214/325 gstep=540 loss=-0.2782 rho=0.3207 kl=0.8516
+2026-12-24 11:52:52,498 [INFO] [memory] ep=1 step=234/325 gstep=560 loss=-0.3096 rho=0.3455 kl=0.7188
+2026-12-24 11:53:07,633 [INFO] [memory] ep=1 step=254/325 gstep=580 loss=-0.1890 rho=0.2275 kl=0.7734
+2026-12-24 11:53:24,274 [INFO] [memory] ep=1 step=274/325 gstep=600 loss=-0.2409 rho=0.2875 kl=0.9336
+2026-12-24 11:53:26,564 [INFO] [memory] checkpoint saved at gstep=600 -> out/L0.05_memory_seed5/adapter_v2_memory/checkpoints/step_0600
+2026-12-24 11:53:28,424 [INFO] [memory] training curves written to out/L0.05_memory_seed5/adapter_v2_memory
+2026-12-24 11:53:43,319 [INFO] [memory] ep=1 step=294/325 gstep=620 loss=-0.2218 rho=0.2570 kl=0.7031
+2026-12-24 11:53:59,519 [INFO] [memory] ep=1 step=314/325 gstep=640 loss=-0.2395 rho=0.2751 kl=0.7148
+2026-12-24 11:54:15,820 [INFO] [memory] ep=2 step=9/325 gstep=660 loss=-0.2040 rho=0.2685 kl=1.2891
+2026-12-24 11:54:31,094 [INFO] [memory] ep=2 step=29/325 gstep=680 loss=-0.2923 rho=0.3177 kl=0.5078
+2026-12-24 11:54:47,231 [INFO] [memory] ep=2 step=49/325 gstep=700 loss=-0.1847 rho=0.2311 kl=0.9297
+2026-12-24 11:54:49,645 [INFO] [memory] checkpoint saved at gstep=700 -> out/L0.05_memory_seed5/adapter_v2_memory/checkpoints/step_0700
+2026-12-24 11:54:51,603 [INFO] [memory] training curves written to out/L0.05_memory_seed5/adapter_v2_memory
+2026-12-24 11:55:06,744 [INFO] [memory] ep=2 step=69/325 gstep=720 loss=-0.2416 rho=0.2888 kl=0.9414
+2026-12-24 11:55:23,250 [INFO] [memory] ep=2 step=89/325 gstep=740 loss=-0.1818 rho=0.2155 kl=0.6758
+2026-12-24 11:55:39,514 [INFO] [memory] ep=2 step=109/325 gstep=760 loss=-0.2538 rho=0.2993 kl=0.9062
+2026-12-24 11:55:55,094 [INFO] [memory] ep=2 step=129/325 gstep=780 loss=-0.2887 rho=0.3248 kl=0.7227
+2026-12-24 11:56:11,780 [INFO] [memory] ep=2 step=149/325 gstep=800 loss=-0.2754 rho=0.3437 kl=1.3672
+2026-12-24 11:56:14,581 [INFO] [memory] checkpoint saved at gstep=800 -> out/L0.05_memory_seed5/adapter_v2_memory/checkpoints/step_0800
+2026-12-24 11:56:16,608 [INFO] [memory] training curves written to out/L0.05_memory_seed5/adapter_v2_memory
+2026-12-24 11:56:31,761 [INFO] [memory] ep=2 step=169/325 gstep=820 loss=-0.2488 rho=0.2773 kl=0.5703
+2026-12-24 11:56:48,053 [INFO] [memory] ep=2 step=189/325 gstep=840 loss=-0.2561 rho=0.2822 kl=0.5234
+2026-12-24 11:57:04,318 [INFO] [memory] ep=2 step=209/325 gstep=860 loss=-0.2678 rho=0.3112 kl=0.8672
+2026-12-24 11:57:19,699 [INFO] [memory] ep=2 step=229/325 gstep=880 loss=-0.2788 rho=0.3301 kl=1.0234
+2026-12-24 11:57:34,681 [INFO] [memory] ep=2 step=249/325 gstep=900 loss=-0.1748 rho=0.2035 kl=0.5742
+2026-12-24 11:57:36,774 [INFO] [memory] checkpoint saved at gstep=900 -> out/L0.05_memory_seed5/adapter_v2_memory/checkpoints/step_0900
+2026-12-24 11:57:38,116 [INFO] [memory] training curves written to out/L0.05_memory_seed5/adapter_v2_memory
+2026-12-24 11:57:51,657 [INFO] [memory] ep=2 step=269/325 gstep=920 loss=-0.2990 rho=0.3307 kl=0.6367
+2026-12-24 11:58:05,146 [INFO] [memory] ep=2 step=289/325 gstep=940 loss=-0.1971 rho=0.2977 kl=2.0156
+2026-12-24 11:58:20,276 [INFO] [memory] ep=2 step=309/325 gstep=960 loss=-0.2486 rho=0.3028 kl=1.0859
+2026-12-24 11:58:33,698 [INFO] [memory] final adapter saved -> out/L0.05_memory_seed5/adapter_v2_memory/final
+2026-12-24 11:58:35,506 [INFO] [memory] training curves written to out/L0.05_memory_seed5/adapter_v2_memory
+[timing] llama/memory: 13.3 min
+
+[summary] 1 adapters, 13.32 min each on average, 0.2 h total
+[done] manifest: out/L0.05_memory_seed5/run_manifest_llama_shard000_20261224_114456_5576.json

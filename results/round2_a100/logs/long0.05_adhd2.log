@@ -99,3 +99,11 @@ long anchor 325 225 kl_weight 0.05
 2026-12-24 10:16:37,827 [INFO] [adhd] checkpoint saved at gstep=900 -> out/L0.05_adhd_seed2/adapter_v2_adhd/checkpoints/step_0900
 2026-12-24 10:16:39,612 [INFO] [adhd] training curves written to out/L0.05_adhd_seed2/adapter_v2_adhd
 2026-12-24 10:16:55,359 [INFO] [adhd] ep=2 step=269/325 gstep=920 loss=-0.2863 rho=0.3386 kl=1.0469
+2026-12-24 10:17:10,619 [INFO] [adhd] ep=2 step=289/325 gstep=940 loss=-0.2911 rho=0.3551 kl=1.2812
+2026-12-24 10:17:26,044 [INFO] [adhd] ep=2 step=309/325 gstep=960 loss=-0.3116 rho=0.3631 kl=1.0312
+2026-12-24 10:17:40,460 [INFO] [adhd] final adapter saved -> out/L0.05_adhd_seed2/adapter_v2_adhd/final
+2026-12-24 10:17:42,242 [INFO] [adhd] training curves written to out/L0.05_adhd_seed2/adapter_v2_adhd
+[timing] llama/adhd: 12.9 min
+
+[summary] 1 adapters, 12.9 min each on average, 0.2 h total
+[done] manifest: out/L0.05_adhd_seed2/run_manifest_llama_shard000_20261224_100432_2274.json

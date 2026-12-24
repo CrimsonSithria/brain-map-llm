@@ -1,53 +1,109 @@
 /tmp/v/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
   warnings.warn(
-2026-12-24 09:57:23 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+2026-12-24 11:10:26 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
 [variant] llama  module=brain_targeted_lora_v3  corpus=corpus.json
 [plan] shard 1/1: 1 assigned, 1 with maps, 1 to train, 0 already done
 [corpus] 325 segments, sha256:3cf992c5174e18e7
-2026-12-24 09:57:24,611 [INFO] Loading TRIBE v2 (frozen)
+2026-12-24 11:10:26,921 [INFO] Loading TRIBE v2 (frozen)
 /tmp/v/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
   warnings.warn(
-2026-12-24 09:57:25 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
-2026-12-24 09:57:25,170 [WARNING] Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+2026-12-24 11:10:27 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+2026-12-24 11:10:27,532 [WARNING] Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
 INFO - Loading model from ./hf/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
-2026-12-24 09:57:25,174 [INFO] Loading model from ./hf/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+2026-12-24 11:10:27,537 [INFO] Loading model from ./hf/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
 /tmp/v/lib/python3.12/site-packages/x_transformers/x_transformers.py:439: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
   @autocast(enabled = False)
 /tmp/v/lib/python3.12/site-packages/x_transformers/x_transformers.py:461: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
   @autocast(enabled = False)
 
 [batch 1/1] 1 maps: ['depression']
-2026-12-24 09:57:28,802 [INFO] Loading meta-llama/Llama-3.2-3B
+2026-12-24 11:10:30,607 [INFO] Loading meta-llama/Llama-3.2-3B
 `torch_dtype` is deprecated! Use `dtype` instead!
 The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  5.50it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.09it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  5.98it/s]
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  6.28it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.62it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.55it/s]
-Traceback (most recent call last):
-  File "./cloud/train_long.py", line 20, in <module>
-    train_shard.main(["--variant", "llama", "--terms", "maps/terms.txt", "--nii-dir", "maps/nii",
-  File "./repo/train_shard.py", line 276, in main
-    llama, ref_llama, tokenizer = v3.setup_llama(cfg)
-                                  ^^^^^^^^^^^^^^^^^^^
-  File "./repo/brain_targeted_lora_v3.py", line 330, in setup_llama
-    ).to(cfg.device).eval()
-      ^^^^^^^^^^^^^^
-  File "/tmp/v/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4343, in to
-    return super().to(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/userenv/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1384, in to
-    return self._apply(convert)
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/opt/userenv/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 934, in _apply
-    module._apply(fn)
-  File "/opt/userenv/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 934, in _apply
-    module._apply(fn)
-  File "/opt/userenv/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 934, in _apply
-    module._apply(fn)
-  [Previous line repeated 2 more times]
-  File "/opt/userenv/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 965, in _apply
-    param_applied = fn(param)
-                    ^^^^^^^^^
-  File "/opt/userenv/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1370, in convert
-    return t.to(
-           ^^^^^
-torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 48.00 MiB. GPU 0 has a total capacity of 79.27 GiB of which 34.44 MiB is free. Process 297 has 25.11 GiB memory in use. Process 391 has 25.11 GiB memory in use. Process 617 has 25.11 GiB memory in use. Including non-PyTorch memory, this process has 3.88 GiB memory in use. Of the allocated memory 3.36 GiB is allocated by PyTorch, and 106.70 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  3.63it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.75it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  3.73it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  4.74it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  5.93it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  5.68it/s]
+2026-12-24 11:10:49,972 [INFO] Loading cached corpus from corpus.json
+2026-12-24 11:10:50,078 [INFO] Loaded 325 cached segments
+2026-12-24 11:10:50,081 [INFO] Loading target map: maps/nii/depression.nii.gz
+2026-12-24 11:10:50,404 [INFO] Map is DENSE (100.0% nonzero). Using full-vertex loss.
+long anchor 325 225 kl_weight 0.05
+2026-12-24 11:10:51,029 [INFO] ============================================================
+2026-12-24 11:10:51,035 [INFO] Training adapter 'depression' (mask has 20484 / 20484 active vertices)
+2026-12-24 11:10:51,035 [INFO] Output: out/L0.05_depression_seed4/adapter_v2_depression
+2026-12-24 11:10:51,036 [INFO] Schedule: 325 steps/epoch x 3 epochs = 975 global steps; checkpoint every 100 steps
+2026-12-24 11:10:51,036 [INFO] ============================================================
+2026-12-24 11:10:54,461 [INFO] [depression] ep=0 step=0/325 gstep=1 loss=-0.0933 rho=0.0933 kl=0.0000
+2026-12-24 11:11:07,341 [INFO] [depression] ep=0 step=19/325 gstep=20 loss=-0.1016 rho=0.1228 kl=0.4238
+2026-12-24 11:11:20,224 [INFO] [depression] ep=0 step=39/325 gstep=40 loss=-0.0881 rho=0.1565 kl=1.3672
+2026-12-24 11:11:33,675 [INFO] [depression] ep=0 step=59/325 gstep=60 loss=-0.1453 rho=0.1973 kl=1.0391
+2026-12-24 11:11:47,027 [INFO] [depression] ep=0 step=79/325 gstep=80 loss=-0.1391 rho=0.1840 kl=0.8984
+2026-12-24 11:12:01,236 [INFO] [depression] ep=0 step=99/325 gstep=100 loss=-0.1543 rho=0.1923 kl=0.7617
+/tmp/v/lib/python3.12/site-packages/peft/utils/save_and_load.py:372: UserWarning: Could not find a config file in meta-llama/Llama-3.2-3B - will assume that the vocabulary was not modified.
+  warnings.warn(
+2026-12-24 11:12:03,385 [INFO] [depression] checkpoint saved at gstep=100 -> out/L0.05_depression_seed4/adapter_v2_depression/checkpoints/step_0100
+2026-12-24 11:12:05,478 [INFO] [depression] training curves written to out/L0.05_depression_seed4/adapter_v2_depression
+2026-12-24 11:12:17,924 [INFO] [depression] ep=0 step=119/325 gstep=120 loss=-0.1395 rho=0.1888 kl=0.9844
+2026-12-24 11:12:30,739 [INFO] [depression] ep=0 step=139/325 gstep=140 loss=-0.1706 rho=0.2035 kl=0.6602
+2026-12-24 11:12:44,330 [INFO] [depression] ep=0 step=159/325 gstep=160 loss=-0.1950 rho=0.2287 kl=0.6719
+2026-12-24 11:12:59,579 [INFO] [depression] ep=0 step=179/325 gstep=180 loss=-0.1586 rho=0.2004 kl=0.8359
+2026-12-24 11:13:14,730 [INFO] [depression] ep=0 step=199/325 gstep=200 loss=-0.1166 rho=0.1686 kl=1.0391
+2026-12-24 11:13:16,899 [INFO] [depression] checkpoint saved at gstep=200 -> out/L0.05_depression_seed4/adapter_v2_depression/checkpoints/step_0200
+2026-12-24 11:13:19,187 [INFO] [depression] training curves written to out/L0.05_depression_seed4/adapter_v2_depression
+2026-12-24 11:13:35,875 [INFO] [depression] ep=0 step=219/325 gstep=220 loss=-0.1944 rho=0.2323 kl=0.7578
+2026-12-24 11:13:52,258 [INFO] [depression] ep=0 step=239/325 gstep=240 loss=-0.1727 rho=0.2135 kl=0.8164
+2026-12-24 11:14:08,626 [INFO] [depression] ep=0 step=259/325 gstep=260 loss=-0.1267 rho=0.2663 kl=2.7969
+2026-12-24 11:14:24,391 [INFO] [depression] ep=0 step=279/325 gstep=280 loss=-0.2304 rho=0.2948 kl=1.2891
+2026-12-24 11:14:40,160 [INFO] [depression] ep=0 step=299/325 gstep=300 loss=-0.2632 rho=0.3179 kl=1.0938
+2026-12-24 11:14:42,308 [INFO] [depression] checkpoint saved at gstep=300 -> out/L0.05_depression_seed4/adapter_v2_depression/checkpoints/step_0300
+2026-12-24 11:14:43,944 [INFO] [depression] training curves written to out/L0.05_depression_seed4/adapter_v2_depression
+2026-12-24 11:14:57,637 [INFO] [depression] ep=0 step=319/325 gstep=320 loss=-0.2534 rho=0.3203 kl=1.3359
+2026-12-24 11:15:11,051 [INFO] [depression] ep=1 step=14/325 gstep=340 loss=-0.2682 rho=0.3512 kl=1.6641
+2026-12-24 11:15:25,583 [INFO] [depression] ep=1 step=34/325 gstep=360 loss=-0.2724 rho=0.3495 kl=1.5469
+2026-12-24 11:15:40,445 [INFO] [depression] ep=1 step=54/325 gstep=380 loss=-0.3178 rho=0.3852 kl=1.3438
+2026-12-24 11:15:55,894 [INFO] [depression] ep=1 step=74/325 gstep=400 loss=-0.2663 rho=0.3874 kl=2.4219
+2026-12-24 11:15:58,095 [INFO] [depression] checkpoint saved at gstep=400 -> out/L0.05_depression_seed4/adapter_v2_depression/checkpoints/step_0400
+2026-12-24 11:15:59,921 [INFO] [depression] training curves written to out/L0.05_depression_seed4/adapter_v2_depression
+2026-12-24 11:16:16,885 [INFO] [depression] ep=1 step=94/325 gstep=420 loss=-0.3408 rho=0.4001 kl=1.1875
+2026-12-24 11:16:33,337 [INFO] [depression] ep=1 step=114/325 gstep=440 loss=-0.3179 rho=0.3858 kl=1.3594
+2026-12-24 11:16:49,957 [INFO] [depression] ep=1 step=134/325 gstep=460 loss=-0.3645 rho=0.4055 kl=0.8203
+2026-12-24 11:17:04,935 [INFO] [depression] ep=1 step=154/325 gstep=480 loss=-0.3369 rho=0.3872 kl=1.0078
+2026-12-24 11:17:20,441 [INFO] [depression] ep=1 step=174/325 gstep=500 loss=-0.3586 rho=0.4094 kl=1.0156
+2026-12-24 11:17:22,669 [INFO] [depression] checkpoint saved at gstep=500 -> out/L0.05_depression_seed4/adapter_v2_depression/checkpoints/step_0500
+2026-12-24 11:17:24,305 [INFO] [depression] training curves written to out/L0.05_depression_seed4/adapter_v2_depression
+2026-12-24 11:17:41,092 [INFO] [depression] ep=1 step=194/325 gstep=520 loss=-0.3687 rho=0.4092 kl=0.8125
+2026-12-24 11:17:57,309 [INFO] [depression] ep=1 step=214/325 gstep=540 loss=-0.3128 rho=0.4207 kl=2.1562
+2026-12-24 11:18:13,918 [INFO] [depression] ep=1 step=234/325 gstep=560 loss=-0.3711 rho=0.4223 kl=1.0234
+2026-12-24 11:18:29,094 [INFO] [depression] ep=1 step=254/325 gstep=580 loss=-0.3701 rho=0.4082 kl=0.7617
+2026-12-24 11:18:44,853 [INFO] [depression] ep=1 step=274/325 gstep=600 loss=-0.3749 rho=0.4223 kl=0.9453
+2026-12-24 11:18:47,280 [INFO] [depression] checkpoint saved at gstep=600 -> out/L0.05_depression_seed4/adapter_v2_depression/checkpoints/step_0600
+2026-12-24 11:18:49,264 [INFO] [depression] training curves written to out/L0.05_depression_seed4/adapter_v2_depression
+2026-12-24 11:19:05,424 [INFO] [depression] ep=1 step=294/325 gstep=620 loss=-0.3619 rho=0.4159 kl=1.0781
+2026-12-24 11:19:21,843 [INFO] [depression] ep=1 step=314/325 gstep=640 loss=-0.3602 rho=0.4144 kl=1.0859
+2026-12-24 11:19:38,142 [INFO] [depression] ep=2 step=9/325 gstep=660 loss=-0.3698 rho=0.4233 kl=1.0703
+2026-12-24 11:19:54,186 [INFO] [depression] ep=2 step=29/325 gstep=680 loss=-0.3843 rho=0.4248 kl=0.8125
+2026-12-24 11:20:09,730 [INFO] [depression] ep=2 step=49/325 gstep=700 loss=-0.3622 rho=0.4130 kl=1.0156
+2026-12-24 11:20:11,763 [INFO] [depression] checkpoint saved at gstep=700 -> out/L0.05_depression_seed4/adapter_v2_depression/checkpoints/step_0700
+2026-12-24 11:20:13,641 [INFO] [depression] training curves written to out/L0.05_depression_seed4/adapter_v2_depression
+2026-12-24 11:20:29,796 [INFO] [depression] ep=2 step=69/325 gstep=720 loss=-0.3909 rho=0.4354 kl=0.8906
+2026-12-24 11:20:46,080 [INFO] [depression] ep=2 step=89/325 gstep=740 loss=-0.3761 rho=0.4147 kl=0.7695
+2026-12-24 11:21:02,577 [INFO] [depression] ep=2 step=109/325 gstep=760 loss=-0.3788 rho=0.4311 kl=1.0469
+2026-12-24 11:21:18,310 [INFO] [depression] ep=2 step=129/325 gstep=780 loss=-0.3979 rho=0.4265 kl=0.5703
+2026-12-24 11:21:34,512 [INFO] [depression] ep=2 step=149/325 gstep=800 loss=-0.3705 rho=0.4388 kl=1.3672
+2026-12-24 11:21:36,651 [INFO] [depression] checkpoint saved at gstep=800 -> out/L0.05_depression_seed4/adapter_v2_depression/checkpoints/step_0800
+2026-12-24 11:21:38,407 [INFO] [depression] training curves written to out/L0.05_depression_seed4/adapter_v2_depression
+2026-12-24 11:21:55,165 [INFO] [depression] ep=2 step=169/325 gstep=820 loss=-0.3790 rho=0.4149 kl=0.7188
+2026-12-24 11:22:11,579 [INFO] [depression] ep=2 step=189/325 gstep=840 loss=-0.3927 rho=0.4394 kl=0.9336
+2026-12-24 11:22:27,976 [INFO] [depression] ep=2 step=209/325 gstep=860 loss=-0.3838 rho=0.4345 kl=1.0156
+2026-12-24 11:22:43,496 [INFO] [depression] ep=2 step=229/325 gstep=880 loss=-0.4004 rho=0.4436 kl=0.8633
+2026-12-24 11:22:59,829 [INFO] [depression] ep=2 step=249/325 gstep=900 loss=-0.3780 rho=0.4217 kl=0.8750
+2026-12-24 11:23:02,295 [INFO] [depression] checkpoint saved at gstep=900 -> out/L0.05_depression_seed4/adapter_v2_depression/checkpoints/step_0900
+2026-12-24 11:23:03,809 [INFO] [depression] training curves written to out/L0.05_depression_seed4/adapter_v2_depression
+2026-12-24 11:23:20,144 [INFO] [depression] ep=2 step=269/325 gstep=920 loss=-0.4119 rho=0.4385 kl=0.5312
+2026-12-24 11:23:36,467 [INFO] [depression] ep=2 step=289/325 gstep=940 loss=-0.3999 rho=0.4402 kl=0.8047
+2026-12-24 11:23:52,728 [INFO] [depression] ep=2 step=309/325 gstep=960 loss=-0.3749 rho=0.4242 kl=0.9844
+2026-12-24 11:24:06,109 [INFO] [depression] final adapter saved -> out/L0.05_depression_seed4/adapter_v2_depression/final
+2026-12-24 11:24:07,709 [INFO] [depression] training curves written to out/L0.05_depression_seed4/adapter_v2_depression
+[timing] llama/depression: 13.3 min
+
+[summary] 1 adapters, 13.28 min each on average, 0.2 h total
+[done] manifest: out/L0.05_depression_seed4/run_manifest_llama_shard000_20261224_111026_4412.json

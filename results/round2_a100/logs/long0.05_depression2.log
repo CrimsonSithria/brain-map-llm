@@ -81,3 +81,29 @@ long anchor 325 225 kl_weight 0.05
 2026-12-24 10:16:21,646 [INFO] [depression] ep=1 step=314/325 gstep=640 loss=-0.3793 rho=0.4208 kl=0.8320
 2026-12-24 10:16:37,471 [INFO] [depression] ep=2 step=9/325 gstep=660 loss=-0.3520 rho=0.4272 kl=1.5000
 2026-12-24 10:16:53,756 [INFO] [depression] ep=2 step=29/325 gstep=680 loss=-0.3732 rho=0.4210 kl=0.9570
+2026-12-24 10:17:09,115 [INFO] [depression] ep=2 step=49/325 gstep=700 loss=-0.3774 rho=0.4169 kl=0.7891
+2026-12-24 10:17:11,450 [INFO] [depression] checkpoint saved at gstep=700 -> out/L0.05_depression_seed2/adapter_v2_depression/checkpoints/step_0700
+2026-12-24 10:17:13,436 [INFO] [depression] training curves written to out/L0.05_depression_seed2/adapter_v2_depression
+2026-12-24 10:17:29,920 [INFO] [depression] ep=2 step=69/325 gstep=720 loss=-0.0210 rho=0.4371 kl=8.3125
+2026-12-24 10:17:44,599 [INFO] [depression] ep=2 step=89/325 gstep=740 loss=-0.3737 rho=0.4142 kl=0.8086
+2026-12-24 10:17:57,727 [INFO] [depression] ep=2 step=109/325 gstep=760 loss=-0.3847 rho=0.4316 kl=0.9375
+2026-12-24 10:18:10,325 [INFO] [depression] ep=2 step=129/325 gstep=780 loss=-0.3815 rho=0.4301 kl=0.9727
+2026-12-24 10:18:24,552 [INFO] [depression] ep=2 step=149/325 gstep=800 loss=-0.3974 rho=0.4408 kl=0.8711
+2026-12-24 10:18:26,897 [INFO] [depression] checkpoint saved at gstep=800 -> out/L0.05_depression_seed2/adapter_v2_depression/checkpoints/step_0800
+2026-12-24 10:18:28,939 [INFO] [depression] training curves written to out/L0.05_depression_seed2/adapter_v2_depression
+2026-12-24 10:18:44,369 [INFO] [depression] ep=2 step=169/325 gstep=820 loss=-0.3844 rho=0.4179 kl=0.6680
+2026-12-24 10:19:00,899 [INFO] [depression] ep=2 step=189/325 gstep=840 loss=-0.3911 rho=0.4404 kl=0.9844
+2026-12-24 10:19:15,472 [INFO] [depression] ep=2 step=209/325 gstep=860 loss=-0.3923 rho=0.4314 kl=0.7812
+2026-12-24 10:19:28,340 [INFO] [depression] ep=2 step=229/325 gstep=880 loss=-0.4139 rho=0.4464 kl=0.6484
+2026-12-24 10:19:41,304 [INFO] [depression] ep=2 step=249/325 gstep=900 loss=-0.3618 rho=0.4247 kl=1.2578
+2026-12-24 10:19:44,078 [INFO] [depression] checkpoint saved at gstep=900 -> out/L0.05_depression_seed2/adapter_v2_depression/checkpoints/step_0900
+2026-12-24 10:19:46,414 [INFO] [depression] training curves written to out/L0.05_depression_seed2/adapter_v2_depression
+2026-12-24 10:20:01,684 [INFO] [depression] ep=2 step=269/325 gstep=920 loss=-0.3868 rho=0.4415 kl=1.0938
+2026-12-24 10:20:13,772 [INFO] [depression] ep=2 step=289/325 gstep=940 loss=-0.3893 rho=0.4405 kl=1.0234
+2026-12-24 10:20:26,025 [INFO] [depression] ep=2 step=309/325 gstep=960 loss=-0.3973 rho=0.4282 kl=0.6172
+2026-12-24 10:20:38,166 [INFO] [depression] final adapter saved -> out/L0.05_depression_seed2/adapter_v2_depression/final
+2026-12-24 10:20:39,770 [INFO] [depression] training curves written to out/L0.05_depression_seed2/adapter_v2_depression
+[timing] llama/depression: 13.4 min
+
+[summary] 1 adapters, 13.35 min each on average, 0.2 h total
+[done] manifest: out/L0.05_depression_seed2/run_manifest_llama_shard000_20261224_100700_2475.json

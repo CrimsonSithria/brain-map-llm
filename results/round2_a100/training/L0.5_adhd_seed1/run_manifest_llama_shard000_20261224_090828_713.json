@@ -1,0 +1,48 @@
+{
+  "variant": "llama",
+  "module": "brain_targeted_lora_v3",
+  "module_sha256_16": "446377f1a000cd6a",
+  "corpus": "corpus.json",
+  "corpus_sha256_16": "3cf992c5174e18e7",
+  "corpus_segments": 325,
+  "terms_file": "maps/terms_adhd.txt",
+  "terms_sha256_16": "69429af4bedbc1d1",
+  "n_terms_total": 1,
+  "git_commit": "unknown",
+  "shard_index": 0,
+  "shard_count": 1,
+  "llama": "meta-llama/Llama-3.2-3B",
+  "tribe_repo": "facebook/tribev2",
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "targets": [
+      "q_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "schedule": {
+    "steps_per_epoch": 325,
+    "n_epochs": 3,
+    "save_every_n_steps": 100
+  },
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "kl_weight": 0.5,
+  "bf16": true,
+  "sparsity_threshold": 0.5,
+  "maps": [
+    {
+      "map": "adhd",
+      "path": "maps/nii/adhd.nii.gz",
+      "is_sparse": false,
+      "n_active_vertices": 20484,
+      "seconds": 874.1
+    }
+  ],
+  "started": "2026-12-24T09:08:28",
+  "finished": "2026-12-24T09:23:28",
+  "mean_minutes_per_adapter": 14.57
+}

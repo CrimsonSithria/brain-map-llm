@@ -1,0 +1,133 @@
+/tmp/v/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 09:40:49 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+SETUP_OK 2.11.0+cu128 True
+OLD_A
+RECIPE 0.05
+START long0.05_depression1 09:41
+OLD_B
+START long0.05_music1 09:42
+START long0.05_memory1 09:46
+START long0.05_anxiety1 09:47
+FAILED long0.05_anxiety1
+START long0.05_adhd2 09:48
+FAILED long0.05_adhd2
+START long0.05_depression2 09:49
+FAILED long0.05_depression2
+START long0.05_anxiety2 09:49
+FAILED long0.05_anxiety2
+START long0.05_memory2 09:50
+FAILED long0.05_memory2
+START long0.05_music2 09:51
+FAILED long0.05_music2
+START long0.05_adhd3 09:52
+FAILED long0.05_adhd3
+START long0.05_depression3 09:52
+FAILED long0.05_depression3
+START long0.05_anxiety3 09:53
+FAILED long0.05_anxiety3
+START long0.05_memory3 09:54
+FAILED long0.05_memory3
+START long0.05_music3 09:55
+FAILED long0.05_music3
+START long0.05_adhd4 09:56
+FAILED long0.05_adhd4
+START long0.05_depression4 09:56
+FAILED long0.05_depression4
+START long0.05_anxiety4 09:57
+FAILED long0.05_anxiety4
+START long0.05_memory4 09:58
+OK long0.05_music1 10:00
+OK long0.05_depression1 10:00
+START deep_L0.05-music1 10:00
+OK long0.05_memory1 10:01
+START deep_L0.05-memory1 10:01
+START deep_L0.05-depression1 10:02
+OK deep_L0.05-music1 10:04
+OK deep_L0.05-memory1 10:04
+START long0.05_adhd2 10:04
+OK deep_L0.05-depression1 10:04
+START long0.05_anxiety1 10:05
+START long0.05_depression2 10:06
+OK long0.05_adhd2 10:17
+START deep_L0.05-adhd2 10:17
+OK long0.05_anxiety1 10:19
+START deep_L0.05-anxiety1 10:19
+OK deep_L0.05-adhd2 10:20
+START long0.05_anxiety2 10:20
+OK long0.05_depression2 10:20
+OK deep_L0.05-anxiety1 10:21
+START long0.05_memory2 10:21
+START deep_L0.05-depression2 10:22
+OK deep_L0.05-depression2 10:25
+START long0.05_music2 10:25
+OK long0.05_anxiety2 10:33
+START deep_L0.05-anxiety2 10:34
+OK long0.05_memory2 10:35
+START deep_L0.05-memory2 10:35
+OK deep_L0.05-anxiety2 10:36
+START long0.05_adhd3 10:36
+OK deep_L0.05-memory2 10:37
+START long0.05_depression3 10:37
+OK long0.05_music2 10:39
+START deep_L0.05-music2 10:39
+OK deep_L0.05-music2 10:41
+START long0.05_anxiety3 10:41
+OK long0.05_adhd3 10:50
+START deep_L0.05-adhd3 10:50
+OK long0.05_depression3 10:52
+START deep_L0.05-depression3 10:52
+OK deep_L0.05-adhd3 10:53
+START long0.05_memory3 10:53
+OK deep_L0.05-depression3 10:54
+START long0.05_music3 10:54
+OK long0.05_anxiety3 10:55
+START deep_L0.05-anxiety3 10:55
+OK deep_L0.05-anxiety3 10:57
+START long0.05_adhd4 10:58
+OK long0.05_memory3 11:07
+START deep_L0.05-memory3 11:07
+OK long0.05_music3 11:08
+START deep_L0.05-music3 11:08
+OK deep_L0.05-memory3 11:09
+START long0.05_depression4 11:10
+OK deep_L0.05-music3 11:11
+START long0.05_anxiety4 11:11
+OK long0.05_adhd4 11:12
+START deep_L0.05-adhd4 11:12
+OK deep_L0.05-adhd4 11:14
+START long0.05_memory4 11:14
+OK long0.05_depression4 11:24
+START deep_L0.05-depression4 11:24
+OK long0.05_anxiety4 11:25
+START deep_L0.05-anxiety4 11:25
+OK deep_L0.05-depression4 11:26
+START long0.05_music4 11:26
+OK deep_L0.05-anxiety4 11:27
+START long0.05_adhd5 11:27
+OK long0.05_memory4 11:28
+START deep_L0.05-memory4 11:29
+OK deep_L0.05-memory4 11:31
+START long0.05_depression5 11:31
+OK long0.05_music4 11:40
+START deep_L0.05-music4 11:40
+OK long0.05_adhd5 11:42
+START deep_L0.05-adhd5 11:42
+OK deep_L0.05-music4 11:43
+START long0.05_anxiety5 11:43
+OK deep_L0.05-adhd5 11:44
+START long0.05_memory5 11:44
+OK long0.05_depression5 11:45
+START deep_L0.05-depression5 11:45
+OK deep_L0.05-depression5 11:48
+START long0.05_music5 11:48
+OK long0.05_anxiety5 11:57
+START deep_L0.05-anxiety5 11:57
+OK long0.05_memory5 11:58
+START deep_L0.05-memory5 11:58
+OK deep_L0.05-anxiety5 11:59
+OK deep_L0.05-memory5 12:00
+OK long0.05_music5 12:01
+START deep_L0.05-music5 12:01
+OK deep_L0.05-music5 12:03
+R2_DONE Thu Dec 24 12:03:13 UTC 2026

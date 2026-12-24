@@ -1,53 +1,109 @@
 /tmp/v/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
   warnings.warn(
-2026-12-24 09:55:50 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+2026-12-24 10:54:54 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
 [variant] llama  module=brain_targeted_lora_v3  corpus=corpus.json
 [plan] shard 1/1: 1 assigned, 1 with maps, 1 to train, 0 already done
 [corpus] 325 segments, sha256:3cf992c5174e18e7
-2026-12-24 09:55:51,427 [INFO] Loading TRIBE v2 (frozen)
+2026-12-24 10:54:55,661 [INFO] Loading TRIBE v2 (frozen)
 /tmp/v/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
   warnings.warn(
-2026-12-24 09:55:51 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
-2026-12-24 09:55:51,777 [WARNING] Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+2026-12-24 10:54:56 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+2026-12-24 10:54:56,196 [WARNING] Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
 INFO - Loading model from ./hf/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
-2026-12-24 09:55:51,779 [INFO] Loading model from ./hf/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+2026-12-24 10:54:56,200 [INFO] Loading model from ./hf/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
 /tmp/v/lib/python3.12/site-packages/x_transformers/x_transformers.py:439: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
   @autocast(enabled = False)
 /tmp/v/lib/python3.12/site-packages/x_transformers/x_transformers.py:461: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
   @autocast(enabled = False)
 
 [batch 1/1] 1 maps: ['music']
-2026-12-24 09:55:55,440 [INFO] Loading meta-llama/Llama-3.2-3B
+2026-12-24 10:54:59,078 [INFO] Loading meta-llama/Llama-3.2-3B
 `torch_dtype` is deprecated! Use `dtype` instead!
 The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  6.55it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.99it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.91it/s]
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  6.97it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.16it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.27it/s]
-Traceback (most recent call last):
-  File "./cloud/train_long.py", line 20, in <module>
-    train_shard.main(["--variant", "llama", "--terms", "maps/terms.txt", "--nii-dir", "maps/nii",
-  File "./repo/train_shard.py", line 276, in main
-    llama, ref_llama, tokenizer = v3.setup_llama(cfg)
-                                  ^^^^^^^^^^^^^^^^^^^
-  File "./repo/brain_targeted_lora_v3.py", line 330, in setup_llama
-    ).to(cfg.device).eval()
-      ^^^^^^^^^^^^^^
-  File "/tmp/v/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4343, in to
-    return super().to(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/userenv/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1384, in to
-    return self._apply(convert)
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/opt/userenv/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 934, in _apply
-    module._apply(fn)
-  File "/opt/userenv/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 934, in _apply
-    module._apply(fn)
-  File "/opt/userenv/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 934, in _apply
-    module._apply(fn)
-  [Previous line repeated 2 more times]
-  File "/opt/userenv/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 965, in _apply
-    param_applied = fn(param)
-                    ^^^^^^^^^
-  File "/opt/userenv/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1370, in convert
-    return t.to(
-           ^^^^^
-torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 48.00 MiB. GPU 0 has a total capacity of 79.27 GiB of which 34.44 MiB is free. Process 297 has 25.11 GiB memory in use. Process 391 has 25.11 GiB memory in use. Process 617 has 25.11 GiB memory in use. Including non-PyTorch memory, this process has 3.88 GiB memory in use. Of the allocated memory 3.36 GiB is allocated by PyTorch, and 106.70 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  6.52it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.81it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.75it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  6.07it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.51it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.43it/s]
+2026-12-24 10:55:14,304 [INFO] Loading cached corpus from corpus.json
+2026-12-24 10:55:14,411 [INFO] Loaded 325 cached segments
+2026-12-24 10:55:14,412 [INFO] Loading target map: maps/nii/music.nii.gz
+2026-12-24 10:55:14,712 [INFO] Map is DENSE (100.0% nonzero). Using full-vertex loss.
+long anchor 325 225 kl_weight 0.05
+2026-12-24 10:55:15,340 [INFO] ============================================================
+2026-12-24 10:55:15,348 [INFO] Training adapter 'music' (mask has 20484 / 20484 active vertices)
+2026-12-24 10:55:15,348 [INFO] Output: out/L0.05_music_seed3/adapter_v2_music
+2026-12-24 10:55:15,351 [INFO] Schedule: 325 steps/epoch x 3 epochs = 975 global steps; checkpoint every 100 steps
+2026-12-24 10:55:15,352 [INFO] ============================================================
+2026-12-24 10:55:18,844 [INFO] [music] ep=0 step=0/325 gstep=1 loss=0.0571 rho=-0.0571 kl=0.0000
+2026-12-24 10:55:31,497 [INFO] [music] ep=0 step=19/325 gstep=20 loss=0.0113 rho=0.0107 kl=0.4395
+2026-12-24 10:55:43,885 [INFO] [music] ep=0 step=39/325 gstep=40 loss=-0.0304 rho=0.0478 kl=0.3477
+2026-12-24 10:55:57,595 [INFO] [music] ep=0 step=59/325 gstep=60 loss=-0.0226 rho=0.0457 kl=0.4609
+2026-12-24 10:56:12,532 [INFO] [music] ep=0 step=79/325 gstep=80 loss=-0.0317 rho=0.0930 kl=1.2266
+2026-12-24 10:56:29,041 [INFO] [music] ep=0 step=99/325 gstep=100 loss=-0.0644 rho=0.1179 kl=1.0703
+/tmp/v/lib/python3.12/site-packages/peft/utils/save_and_load.py:372: UserWarning: Could not find a config file in meta-llama/Llama-3.2-3B - will assume that the vocabulary was not modified.
+  warnings.warn(
+2026-12-24 10:56:31,441 [INFO] [music] checkpoint saved at gstep=100 -> out/L0.05_music_seed3/adapter_v2_music/checkpoints/step_0100
+2026-12-24 10:56:33,696 [INFO] [music] training curves written to out/L0.05_music_seed3/adapter_v2_music
+2026-12-24 10:56:49,951 [INFO] [music] ep=0 step=119/325 gstep=120 loss=-0.0677 rho=0.1151 kl=0.9492
+2026-12-24 10:57:05,977 [INFO] [music] ep=0 step=139/325 gstep=140 loss=-0.1047 rho=0.1530 kl=0.9648
+2026-12-24 10:57:22,733 [INFO] [music] ep=0 step=159/325 gstep=160 loss=-0.0924 rho=0.1446 kl=1.0469
+2026-12-24 10:57:39,014 [INFO] [music] ep=0 step=179/325 gstep=180 loss=-0.1032 rho=0.1671 kl=1.2812
+2026-12-24 10:57:55,738 [INFO] [music] ep=0 step=199/325 gstep=200 loss=-0.0843 rho=0.1270 kl=0.8555
+2026-12-24 10:57:57,986 [INFO] [music] checkpoint saved at gstep=200 -> out/L0.05_music_seed3/adapter_v2_music/checkpoints/step_0200
+2026-12-24 10:57:59,417 [INFO] [music] training curves written to out/L0.05_music_seed3/adapter_v2_music
+2026-12-24 10:58:13,131 [INFO] [music] ep=0 step=219/325 gstep=220 loss=-0.1171 rho=0.1608 kl=0.8750
+2026-12-24 10:58:27,336 [INFO] [music] ep=0 step=239/325 gstep=240 loss=-0.1514 rho=0.1972 kl=0.9180
+2026-12-24 10:58:42,215 [INFO] [music] ep=0 step=259/325 gstep=260 loss=-0.1327 rho=0.1947 kl=1.2422
+2026-12-24 10:58:57,345 [INFO] [music] ep=0 step=279/325 gstep=280 loss=-0.1226 rho=0.1865 kl=1.2812
+2026-12-24 10:59:13,729 [INFO] [music] ep=0 step=299/325 gstep=300 loss=-0.1544 rho=0.1977 kl=0.8633
+2026-12-24 10:59:16,024 [INFO] [music] checkpoint saved at gstep=300 -> out/L0.05_music_seed3/adapter_v2_music/checkpoints/step_0300
+2026-12-24 10:59:17,561 [INFO] [music] training curves written to out/L0.05_music_seed3/adapter_v2_music
+2026-12-24 10:59:34,000 [INFO] [music] ep=0 step=319/325 gstep=320 loss=-0.1544 rho=0.2084 kl=1.0781
+2026-12-24 10:59:50,797 [INFO] [music] ep=1 step=14/325 gstep=340 loss=-0.1889 rho=0.2372 kl=0.9648
+2026-12-24 11:00:07,319 [INFO] [music] ep=1 step=34/325 gstep=360 loss=-0.1886 rho=0.2484 kl=1.1953
+2026-12-24 11:00:22,870 [INFO] [music] ep=1 step=54/325 gstep=380 loss=-0.1989 rho=0.2589 kl=1.2031
+2026-12-24 11:00:39,228 [INFO] [music] ep=1 step=74/325 gstep=400 loss=-0.1882 rho=0.2516 kl=1.2656
+2026-12-24 11:00:41,538 [INFO] [music] checkpoint saved at gstep=400 -> out/L0.05_music_seed3/adapter_v2_music/checkpoints/step_0400
+2026-12-24 11:00:43,128 [INFO] [music] training curves written to out/L0.05_music_seed3/adapter_v2_music
+2026-12-24 11:00:59,445 [INFO] [music] ep=1 step=94/325 gstep=420 loss=-0.2322 rho=0.2825 kl=1.0078
+2026-12-24 11:01:15,908 [INFO] [music] ep=1 step=114/325 gstep=440 loss=-0.1376 rho=0.2323 kl=1.8906
+2026-12-24 11:01:32,509 [INFO] [music] ep=1 step=134/325 gstep=460 loss=-0.2263 rho=0.2749 kl=0.9727
+2026-12-24 11:01:48,296 [INFO] [music] ep=1 step=154/325 gstep=480 loss=-0.2053 rho=0.2548 kl=0.9922
+2026-12-24 11:02:04,487 [INFO] [music] ep=1 step=174/325 gstep=500 loss=-0.1653 rho=0.2546 kl=1.7891
+2026-12-24 11:02:06,795 [INFO] [music] checkpoint saved at gstep=500 -> out/L0.05_music_seed3/adapter_v2_music/checkpoints/step_0500
+2026-12-24 11:02:08,210 [INFO] [music] training curves written to out/L0.05_music_seed3/adapter_v2_music
+2026-12-24 11:02:24,319 [INFO] [music] ep=1 step=194/325 gstep=520 loss=-0.2180 rho=0.2457 kl=0.5547
+2026-12-24 11:02:41,078 [INFO] [music] ep=1 step=214/325 gstep=540 loss=-0.2471 rho=0.2901 kl=0.8594
+2026-12-24 11:02:57,929 [INFO] [music] ep=1 step=234/325 gstep=560 loss=-0.2390 rho=0.2932 kl=1.0859
+2026-12-24 11:03:13,258 [INFO] [music] ep=1 step=254/325 gstep=580 loss=-0.2096 rho=0.2555 kl=0.9180
+2026-12-24 11:03:29,646 [INFO] [music] ep=1 step=274/325 gstep=600 loss=-0.1677 rho=0.2732 kl=2.1094
+2026-12-24 11:03:32,152 [INFO] [music] checkpoint saved at gstep=600 -> out/L0.05_music_seed3/adapter_v2_music/checkpoints/step_0600
+2026-12-24 11:03:33,821 [INFO] [music] training curves written to out/L0.05_music_seed3/adapter_v2_music
+2026-12-24 11:03:50,077 [INFO] [music] ep=1 step=294/325 gstep=620 loss=-0.2486 rho=0.2945 kl=0.9180
+2026-12-24 11:04:06,350 [INFO] [music] ep=1 step=314/325 gstep=640 loss=-0.2134 rho=0.2752 kl=1.2344
+2026-12-24 11:04:22,521 [INFO] [music] ep=2 step=9/325 gstep=660 loss=-0.1840 rho=0.2763 kl=1.8438
+2026-12-24 11:04:38,000 [INFO] [music] ep=2 step=29/325 gstep=680 loss=-0.2048 rho=0.2751 kl=1.4062
+2026-12-24 11:04:54,673 [INFO] [music] ep=2 step=49/325 gstep=700 loss=-0.2279 rho=0.2708 kl=0.8594
+2026-12-24 11:04:57,113 [INFO] [music] checkpoint saved at gstep=700 -> out/L0.05_music_seed3/adapter_v2_music/checkpoints/step_0700
+2026-12-24 11:04:58,867 [INFO] [music] training curves written to out/L0.05_music_seed3/adapter_v2_music
+2026-12-24 11:05:15,280 [INFO] [music] ep=2 step=69/325 gstep=720 loss=-0.2779 rho=0.3053 kl=0.5469
+2026-12-24 11:05:31,637 [INFO] [music] ep=2 step=89/325 gstep=740 loss=-0.2169 rho=0.2635 kl=0.9336
+2026-12-24 11:05:48,011 [INFO] [music] ep=2 step=109/325 gstep=760 loss=-0.2438 rho=0.2895 kl=0.9141
+2026-12-24 11:06:03,512 [INFO] [music] ep=2 step=129/325 gstep=780 loss=-0.2535 rho=0.2964 kl=0.8594
+2026-12-24 11:06:19,986 [INFO] [music] ep=2 step=149/325 gstep=800 loss=-0.2780 rho=0.3232 kl=0.9023
+2026-12-24 11:06:22,291 [INFO] [music] checkpoint saved at gstep=800 -> out/L0.05_music_seed3/adapter_v2_music/checkpoints/step_0800
+2026-12-24 11:06:24,089 [INFO] [music] training curves written to out/L0.05_music_seed3/adapter_v2_music
+2026-12-24 11:06:40,299 [INFO] [music] ep=2 step=169/325 gstep=820 loss=-0.2259 rho=0.2684 kl=0.8477
+2026-12-24 11:06:56,997 [INFO] [music] ep=2 step=189/325 gstep=840 loss=-0.2252 rho=0.2857 kl=1.2109
+2026-12-24 11:07:13,524 [INFO] [music] ep=2 step=209/325 gstep=860 loss=-0.2696 rho=0.3131 kl=0.8711
+2026-12-24 11:07:28,582 [INFO] [music] ep=2 step=229/325 gstep=880 loss=-0.2700 rho=0.3009 kl=0.6172
+2026-12-24 11:07:41,827 [INFO] [music] ep=2 step=249/325 gstep=900 loss=-0.2182 rho=0.2528 kl=0.6914
+2026-12-24 11:07:44,127 [INFO] [music] checkpoint saved at gstep=900 -> out/L0.05_music_seed3/adapter_v2_music/checkpoints/step_0900
+2026-12-24 11:07:45,936 [INFO] [music] training curves written to out/L0.05_music_seed3/adapter_v2_music
+2026-12-24 11:07:58,695 [INFO] [music] ep=2 step=269/325 gstep=920 loss=-0.2728 rho=0.3089 kl=0.7227
+2026-12-24 11:08:13,918 [INFO] [music] ep=2 step=289/325 gstep=940 loss=-0.2579 rho=0.3112 kl=1.0625
+2026-12-24 11:08:29,546 [INFO] [music] ep=2 step=309/325 gstep=960 loss=-0.2677 rho=0.3000 kl=0.6445
+2026-12-24 11:08:43,864 [INFO] [music] final adapter saved -> out/L0.05_music_seed3/adapter_v2_music/final
+2026-12-24 11:08:45,907 [INFO] [music] training curves written to out/L0.05_music_seed3/adapter_v2_music
+[timing] llama/music: 13.5 min
+
+[summary] 1 adapters, 13.51 min each on average, 0.2 h total
+[done] manifest: out/L0.05_music_seed3/run_manifest_llama_shard000_20261224_105455_3962.json

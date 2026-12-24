@@ -1,0 +1,109 @@
+/tmp/v/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 11:28:16 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+[variant] llama  module=brain_targeted_lora_v3  corpus=corpus.json
+[plan] shard 1/1: 1 assigned, 1 with maps, 1 to train, 0 already done
+[corpus] 325 segments, sha256:3cf992c5174e18e7
+2026-12-24 11:28:16,916 [INFO] Loading TRIBE v2 (frozen)
+/tmp/v/lib/python3.12/site-packages/neuralset/extractors/base.py:707: UserWarning: LabelEncoder: event_types has not been set, are you sure you want to apply this extractor to all events?
+  warnings.warn(
+2026-12-24 11:28:17 - WARNING - neuralset.extractors.base:798 - Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+2026-12-24 11:28:17,578 [WARNING] Missing events will be encoded using the default all-zero value (for example, 0 or a zero vector/tensor), which may be indistinguishable from a valid class if that class is also mapped to zeros. Set treat_missing_as_separate_class=True to avoid this.
+INFO - Loading model from ./hf/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+2026-12-24 11:28:17,581 [INFO] Loading model from ./hf/hub/models--facebook--tribev2/snapshots/f894e783020944dcd96e5568550afe2aa9743f9f/best.ckpt
+/tmp/v/lib/python3.12/site-packages/x_transformers/x_transformers.py:439: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+/tmp/v/lib/python3.12/site-packages/x_transformers/x_transformers.py:461: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+
+[batch 1/1] 1 maps: ['adhd']
+2026-12-24 11:28:20,826 [INFO] Loading meta-llama/Llama-3.2-3B
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  6.41it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.01it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.91it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  6.70it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.97it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.91it/s]
+2026-12-24 11:28:35,821 [INFO] Loading cached corpus from corpus.json
+2026-12-24 11:28:35,908 [INFO] Loaded 325 cached segments
+2026-12-24 11:28:35,911 [INFO] Loading target map: maps/nii/adhd.nii.gz
+2026-12-24 11:28:36,157 [INFO] Map is DENSE (100.0% nonzero). Using full-vertex loss.
+long anchor 325 225 kl_weight 0.05
+2026-12-24 11:28:36,780 [INFO] ============================================================
+2026-12-24 11:28:36,782 [INFO] Training adapter 'adhd' (mask has 20484 / 20484 active vertices)
+2026-12-24 11:28:36,782 [INFO] Output: out/L0.05_adhd_seed5/adapter_v2_adhd
+2026-12-24 11:28:36,783 [INFO] Schedule: 325 steps/epoch x 3 epochs = 975 global steps; checkpoint every 100 steps
+2026-12-24 11:28:36,783 [INFO] ============================================================
+2026-12-24 11:28:40,120 [INFO] [adhd] ep=0 step=0/325 gstep=1 loss=-0.0701 rho=0.0701 kl=0.0000
+2026-12-24 11:28:51,186 [INFO] [adhd] ep=0 step=19/325 gstep=20 loss=-0.0863 rho=0.1059 kl=0.3926
+2026-12-24 11:29:03,528 [INFO] [adhd] ep=0 step=39/325 gstep=40 loss=-0.0192 rho=0.1222 kl=2.0625
+2026-12-24 11:29:17,470 [INFO] [adhd] ep=0 step=59/325 gstep=60 loss=-0.0879 rho=0.1365 kl=0.9727
+2026-12-24 11:29:31,724 [INFO] [adhd] ep=0 step=79/325 gstep=80 loss=-0.0947 rho=0.1314 kl=0.7305
+2026-12-24 11:29:47,396 [INFO] [adhd] ep=0 step=99/325 gstep=100 loss=-0.0887 rho=0.1383 kl=0.9922
+/tmp/v/lib/python3.12/site-packages/peft/utils/save_and_load.py:372: UserWarning: Could not find a config file in meta-llama/Llama-3.2-3B - will assume that the vocabulary was not modified.
+  warnings.warn(
+2026-12-24 11:29:50,202 [INFO] [adhd] checkpoint saved at gstep=100 -> out/L0.05_adhd_seed5/adapter_v2_adhd/checkpoints/step_0100
+2026-12-24 11:29:52,740 [INFO] [adhd] training curves written to out/L0.05_adhd_seed5/adapter_v2_adhd
+2026-12-24 11:30:08,315 [INFO] [adhd] ep=0 step=119/325 gstep=120 loss=-0.1454 rho=0.1761 kl=0.6133
+2026-12-24 11:30:24,452 [INFO] [adhd] ep=0 step=139/325 gstep=140 loss=-0.1198 rho=0.1572 kl=0.7461
+2026-12-24 11:30:41,251 [INFO] [adhd] ep=0 step=159/325 gstep=160 loss=-0.1102 rho=0.1566 kl=0.9297
+2026-12-24 11:30:57,477 [INFO] [adhd] ep=0 step=179/325 gstep=180 loss=-0.1528 rho=0.1897 kl=0.7383
+2026-12-24 11:31:13,890 [INFO] [adhd] ep=0 step=199/325 gstep=200 loss=-0.0718 rho=0.1013 kl=0.5898
+2026-12-24 11:31:16,163 [INFO] [adhd] checkpoint saved at gstep=200 -> out/L0.05_adhd_seed5/adapter_v2_adhd/checkpoints/step_0200
+2026-12-24 11:31:17,871 [INFO] [adhd] training curves written to out/L0.05_adhd_seed5/adapter_v2_adhd
+2026-12-24 11:31:30,832 [INFO] [adhd] ep=0 step=219/325 gstep=220 loss=-0.1417 rho=0.1764 kl=0.6953
+2026-12-24 11:31:44,042 [INFO] [adhd] ep=0 step=239/325 gstep=240 loss=-0.1337 rho=0.1943 kl=1.2109
+2026-12-24 11:31:57,555 [INFO] [adhd] ep=0 step=259/325 gstep=260 loss=-0.1387 rho=0.1690 kl=0.6055
+2026-12-24 11:32:12,471 [INFO] [adhd] ep=0 step=279/325 gstep=280 loss=-0.1484 rho=0.1807 kl=0.6445
+2026-12-24 11:32:29,267 [INFO] [adhd] ep=0 step=299/325 gstep=300 loss=-0.1656 rho=0.1906 kl=0.5000
+2026-12-24 11:32:31,528 [INFO] [adhd] checkpoint saved at gstep=300 -> out/L0.05_adhd_seed5/adapter_v2_adhd/checkpoints/step_0300
+2026-12-24 11:32:33,462 [INFO] [adhd] training curves written to out/L0.05_adhd_seed5/adapter_v2_adhd
+2026-12-24 11:32:48,946 [INFO] [adhd] ep=0 step=319/325 gstep=320 loss=-0.1339 rho=0.1686 kl=0.6953
+2026-12-24 11:33:05,680 [INFO] [adhd] ep=1 step=14/325 gstep=340 loss=-0.1732 rho=0.2086 kl=0.7070
+2026-12-24 11:33:22,707 [INFO] [adhd] ep=1 step=34/325 gstep=360 loss=-0.1202 rho=0.1482 kl=0.5625
+2026-12-24 11:33:38,193 [INFO] [adhd] ep=1 step=54/325 gstep=380 loss=-0.1659 rho=0.2094 kl=0.8711
+2026-12-24 11:33:54,665 [INFO] [adhd] ep=1 step=74/325 gstep=400 loss=-0.1606 rho=0.1889 kl=0.5664
+2026-12-24 11:33:57,096 [INFO] [adhd] checkpoint saved at gstep=400 -> out/L0.05_adhd_seed5/adapter_v2_adhd/checkpoints/step_0400
+2026-12-24 11:33:58,948 [INFO] [adhd] training curves written to out/L0.05_adhd_seed5/adapter_v2_adhd
+2026-12-24 11:34:14,575 [INFO] [adhd] ep=1 step=94/325 gstep=420 loss=-0.2004 rho=0.2458 kl=0.9102
+2026-12-24 11:34:31,044 [INFO] [adhd] ep=1 step=114/325 gstep=440 loss=-0.1683 rho=0.1962 kl=0.5586
+2026-12-24 11:34:47,713 [INFO] [adhd] ep=1 step=134/325 gstep=460 loss=-0.1492 rho=0.2117 kl=1.2500
+2026-12-24 11:35:03,624 [INFO] [adhd] ep=1 step=154/325 gstep=480 loss=-0.1605 rho=0.1896 kl=0.5820
+2026-12-24 11:35:20,417 [INFO] [adhd] ep=1 step=174/325 gstep=500 loss=-0.1000 rho=0.1845 kl=1.6875
+2026-12-24 11:35:23,483 [INFO] [adhd] checkpoint saved at gstep=500 -> out/L0.05_adhd_seed5/adapter_v2_adhd/checkpoints/step_0500
+2026-12-24 11:35:25,078 [INFO] [adhd] training curves written to out/L0.05_adhd_seed5/adapter_v2_adhd
+2026-12-24 11:35:40,666 [INFO] [adhd] ep=1 step=194/325 gstep=520 loss=-0.1665 rho=0.2300 kl=1.2656
+2026-12-24 11:35:57,160 [INFO] [adhd] ep=1 step=214/325 gstep=540 loss=-0.2051 rho=0.2407 kl=0.7148
+2026-12-24 11:36:13,774 [INFO] [adhd] ep=1 step=234/325 gstep=560 loss=-0.2071 rho=0.2574 kl=1.0078
+2026-12-24 11:36:28,928 [INFO] [adhd] ep=1 step=254/325 gstep=580 loss=-0.1986 rho=0.2452 kl=0.9336
+2026-12-24 11:36:45,503 [INFO] [adhd] ep=1 step=274/325 gstep=600 loss=-0.1927 rho=0.2474 kl=1.0938
+2026-12-24 11:36:48,561 [INFO] [adhd] checkpoint saved at gstep=600 -> out/L0.05_adhd_seed5/adapter_v2_adhd/checkpoints/step_0600
+2026-12-24 11:36:50,775 [INFO] [adhd] training curves written to out/L0.05_adhd_seed5/adapter_v2_adhd
+2026-12-24 11:37:06,078 [INFO] [adhd] ep=1 step=294/325 gstep=620 loss=-0.2252 rho=0.2689 kl=0.8750
+2026-12-24 11:37:22,479 [INFO] [adhd] ep=1 step=314/325 gstep=640 loss=-0.2227 rho=0.2681 kl=0.9102
+2026-12-24 11:37:39,248 [INFO] [adhd] ep=2 step=9/325 gstep=660 loss=-0.2495 rho=0.3008 kl=1.0234
+2026-12-24 11:37:54,938 [INFO] [adhd] ep=2 step=29/325 gstep=680 loss=-0.2995 rho=0.3285 kl=0.5781
+2026-12-24 11:38:11,676 [INFO] [adhd] ep=2 step=49/325 gstep=700 loss=-0.2325 rho=0.2809 kl=0.9688
+2026-12-24 11:38:14,521 [INFO] [adhd] checkpoint saved at gstep=700 -> out/L0.05_adhd_seed5/adapter_v2_adhd/checkpoints/step_0700
+2026-12-24 11:38:16,378 [INFO] [adhd] training curves written to out/L0.05_adhd_seed5/adapter_v2_adhd
+2026-12-24 11:38:32,146 [INFO] [adhd] ep=2 step=69/325 gstep=720 loss=-0.2475 rho=0.3041 kl=1.1328
+2026-12-24 11:38:48,717 [INFO] [adhd] ep=2 step=89/325 gstep=740 loss=-0.2507 rho=0.2929 kl=0.8438
+2026-12-24 11:39:05,169 [INFO] [adhd] ep=2 step=109/325 gstep=760 loss=-0.2542 rho=0.3065 kl=1.0469
+2026-12-24 11:39:20,311 [INFO] [adhd] ep=2 step=129/325 gstep=780 loss=-0.2798 rho=0.3269 kl=0.9414
+2026-12-24 11:39:37,469 [INFO] [adhd] ep=2 step=149/325 gstep=800 loss=-0.3136 rho=0.3573 kl=0.8750
+2026-12-24 11:39:39,984 [INFO] [adhd] checkpoint saved at gstep=800 -> out/L0.05_adhd_seed5/adapter_v2_adhd/checkpoints/step_0800
+2026-12-24 11:39:41,846 [INFO] [adhd] training curves written to out/L0.05_adhd_seed5/adapter_v2_adhd
+2026-12-24 11:39:56,993 [INFO] [adhd] ep=2 step=169/325 gstep=820 loss=-0.2723 rho=0.3084 kl=0.7227
+2026-12-24 11:40:13,875 [INFO] [adhd] ep=2 step=189/325 gstep=840 loss=-0.2962 rho=0.3277 kl=0.6289
+2026-12-24 11:40:30,684 [INFO] [adhd] ep=2 step=209/325 gstep=860 loss=-0.2732 rho=0.3240 kl=1.0156
+2026-12-24 11:40:46,837 [INFO] [adhd] ep=2 step=229/325 gstep=880 loss=-0.3089 rho=0.3524 kl=0.8672
+2026-12-24 11:41:00,302 [INFO] [adhd] ep=2 step=249/325 gstep=900 loss=-0.2599 rho=0.2956 kl=0.7148
+2026-12-24 11:41:02,918 [INFO] [adhd] checkpoint saved at gstep=900 -> out/L0.05_adhd_seed5/adapter_v2_adhd/checkpoints/step_0900
+2026-12-24 11:41:04,480 [INFO] [adhd] training curves written to out/L0.05_adhd_seed5/adapter_v2_adhd
+2026-12-24 11:41:18,038 [INFO] [adhd] ep=2 step=269/325 gstep=920 loss=-0.2984 rho=0.3456 kl=0.9414
+2026-12-24 11:41:32,356 [INFO] [adhd] ep=2 step=289/325 gstep=940 loss=-0.2905 rho=0.3457 kl=1.1016
+2026-12-24 11:41:47,972 [INFO] [adhd] ep=2 step=309/325 gstep=960 loss=-0.2454 rho=0.3479 kl=2.0469
+2026-12-24 11:42:01,808 [INFO] [adhd] final adapter saved -> out/L0.05_adhd_seed5/adapter_v2_adhd/final
+2026-12-24 11:42:03,327 [INFO] [adhd] training curves written to out/L0.05_adhd_seed5/adapter_v2_adhd
+[timing] llama/adhd: 13.4 min
+
+[summary] 1 adapters, 13.45 min each on average, 0.2 h total
+[done] manifest: out/L0.05_adhd_seed5/run_manifest_llama_shard000_20261224_112816_5036.json

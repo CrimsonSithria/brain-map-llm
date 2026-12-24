@@ -91,3 +91,19 @@ long anchor 325 225 kl_weight 0.05
 2026-12-24 10:16:53,347 [INFO] [anxiety] ep=2 step=149/325 gstep=800 loss=-0.2893 rho=0.3250 kl=0.7148
 2026-12-24 10:16:55,599 [INFO] [anxiety] checkpoint saved at gstep=800 -> out/L0.05_anxiety_seed1/adapter_v2_anxiety/checkpoints/step_0800
 2026-12-24 10:16:57,177 [INFO] [anxiety] training curves written to out/L0.05_anxiety_seed1/adapter_v2_anxiety
+2026-12-24 10:17:12,733 [INFO] [anxiety] ep=2 step=169/325 gstep=820 loss=-0.2938 rho=0.3198 kl=0.5195
+2026-12-24 10:17:28,889 [INFO] [anxiety] ep=2 step=189/325 gstep=840 loss=-0.2973 rho=0.3230 kl=0.5156
+2026-12-24 10:17:43,709 [INFO] [anxiety] ep=2 step=209/325 gstep=860 loss=-0.1890 rho=0.3159 kl=2.5312
+2026-12-24 10:17:56,790 [INFO] [anxiety] ep=2 step=229/325 gstep=880 loss=-0.2558 rho=0.3290 kl=1.4688
+2026-12-24 10:18:09,546 [INFO] [anxiety] ep=2 step=249/325 gstep=900 loss=-0.2886 rho=0.3165 kl=0.5586
+2026-12-24 10:18:11,634 [INFO] [anxiety] checkpoint saved at gstep=900 -> out/L0.05_anxiety_seed1/adapter_v2_anxiety/checkpoints/step_0900
+2026-12-24 10:18:13,849 [INFO] [anxiety] training curves written to out/L0.05_anxiety_seed1/adapter_v2_anxiety
+2026-12-24 10:18:28,007 [INFO] [anxiety] ep=2 step=269/325 gstep=920 loss=-0.2982 rho=0.3227 kl=0.4902
+2026-12-24 10:18:43,223 [INFO] [anxiety] ep=2 step=289/325 gstep=940 loss=-0.2996 rho=0.3319 kl=0.6445
+2026-12-24 10:18:59,751 [INFO] [anxiety] ep=2 step=309/325 gstep=960 loss=-0.2844 rho=0.3246 kl=0.8047
+2026-12-24 10:19:14,434 [INFO] [anxiety] final adapter saved -> out/L0.05_anxiety_seed1/adapter_v2_anxiety/final
+2026-12-24 10:19:16,324 [INFO] [anxiety] training curves written to out/L0.05_anxiety_seed1/adapter_v2_anxiety
+[timing] llama/anxiety: 13.3 min
+
+[summary] 1 adapters, 13.29 min each on average, 0.2 h total
+[done] manifest: out/L0.05_anxiety_seed1/run_manifest_llama_shard000_20261224_100542_2383.json
