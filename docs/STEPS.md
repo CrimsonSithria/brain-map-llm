@@ -108,4 +108,6 @@ file and log timestamps and are rounded. Failures and dropped ideas are included
 
 | 62 | 25 Dec, 05:20 | The user said to continue. Wrote the step-by-step version of the trace: the model reasons out loud first (thinking on); then its finished reasoning is replayed with one layer off at a time to see how much of it the model would still write, and a smaller set is generated afresh with one layer off throughout. Checked on Qwen3-0.6B on CPU (5 questions, pipeline check only). | `focus/think2.py`. Run requested from the runner thread. |
 
-Modal total so far: about $0.77.
+| 63 | 25 Dec, 05:34 to 06:15 | Run 5 on Modal (runner thread): the trace with reasoning on. 200 questions generated, 100 replayed with each layer off, 20 generated afresh with each layer off. A10G, 2,431 s, $0.80. No errors. | With reasoning first: recall 40, physics 40, logic 40, sums 40, code 38 of 40 (snap answers: 40, 37, 36, 21, 20). Fresh generation with one layer off, right out of 20 (layers counted from 1): layer 1 and layer 7 give 0, layer 2 gives 9, every other layer 15 to 20 (lowest: 14 and 24 at 15, 11 and 17 at 16); a gap of 1 or 2 is within noise. Replay: with any layer other than 1, 2 and 7 off, the model would still write 86 to 97% of its own reasoning tokens. So the strong dependence on layers 5 to 24 seen for snap answers is not there when the work is spread over written steps. `results/modal/focus/think2/`, page `docs/think_map.html` updated |
+
+Modal total so far: $1.37 on the bill, about $1.55 by the clock.

@@ -103,7 +103,7 @@ footer a{color:var(--accent)}
 <header>
 <div class="step">Thinking trace · Qwen3-4B · 25 Dec 2026</div>
 <h1>Which layers do the thinking</h1>
-<p class="lede">The model has 36 layers. Every layer runs on every word, so none is ever idle. The useful question is which layers an answer cannot do without. We switched them off one at a time on 200 questions and watched what broke.</p>
+<p class="lede">The model has 36 layers. Every layer runs on every word, so none is ever idle. The useful question is which layers an answer cannot do without. We switched them off one at a time on 200 questions and watched what broke, first for snap answers, then with the model reasoning step by step.</p>
 </header>
 
 <section>
@@ -137,6 +137,27 @@ footer a{color:var(--accent)}
 </section>
 
 <section>
+<div class="step">New · with step-by-step reasoning</div>
+<h2>When the model reasons out loud, no single layer is essential</h2>
+<p>We let the model think before answering, then switched off one layer for the whole of its reasoning. Apart from layers 1, 2 and 7, it still got 15 to 20 of 20 questions right whichever layer was off.</p>
+<figure class="scroll">
+<table>
+<thead><tr><th>Right answers out of 40</th><th>Snap answer</th><th>Reasoning first</th></tr></thead>
+<tbody>
+<tr><td>Recall</td><td>40</td><td>40</td></tr>
+<tr><td>Physics</td><td>37</td><td>40</td></tr>
+<tr><td>Logic</td><td>36</td><td>40</td></tr>
+<tr><td>Two-step sums</td><td>21</td><td class="hi">40</td></tr>
+<tr><td>Code tracing</td><td>20</td><td class="hi">38</td></tr>
+</tbody>
+</table>
+</figure>
+<div class="scroll"><div id="free"></div></div>
+<figcaption>Top row: share of 20 questions still answered correctly when that layer is off during the whole reasoning. A gap of one or two questions is within noise. Rows below: share of the model's own reasoning that it would write differently with that layer off, usually 3 to 10%.</figcaption>
+<p style="margin-top:12px">Why the difference: a snap answer has to do all the work in one pass, so it leans hard on layers 5 to 24. Reasoning breaks the work into many small steps written down as text, and each small step is easy enough that the other layers cover for a missing one.</p>
+</section>
+
+<section>
 <div class="step">Reading it</div>
 <h2>How this fits the earlier 19 to 24 finding, and its limits</h2>
 <div class="cols">
@@ -146,7 +167,7 @@ footer a{color:var(--accent)}
 <li>The earlier distraction map said the answer is settled by layer 24. This run, on different questions, says the same.</li>
 </ul></div>
 <div class="d"><h3>Limits</h3><ul>
-<li>These are snap answers with thinking switched off, not long step-by-step reasoning.</li>
+<li>The four zones come from snap answers. With reasoning on, the zones blur, as the section above shows.</li>
 <li>The model got only half of the sums and code questions right, and the bars use only those.</li>
 <li>One layer off at a time. Late layers may cover for each other, so "no loss" does not mean "unused".</li>
 <li>The kinds of thinking look alike. We do not yet see a separate place for physics versus logic.</li>
@@ -154,7 +175,8 @@ footer a{color:var(--accent)}
 <div class="x"><h3>What it means for knobs</h3><ul>
 <li>A knob for how the model thinks belongs in layers 5 to 25. Editing layers 26 to 36 changes wording more than thinking.</li>
 <li>The brain-map training (on a different model, Llama) wrote into its very last layers. If Llama is laid out the same way, that may be why it changed so little.</li>
-<li>Next: the same trace while the model reasons step by step, then a first edit in the working zone.</li>
+<li>With reasoning on, a change to one layer is mostly absorbed. A lasting change in how the model thinks probably has to be the same nudge applied across many layers, staying clear of layers 1 and 7.</li>
+<li>Next: a first edit of that kind, tested against random edits.</li>
 </ul></div>
 </div>
 </section>
@@ -181,6 +203,13 @@ const notes={skip:"Whole layer off: recall only cares about layers 1 and 7. The 
 function show(m){chart(document.getElementById("rows"),m);read.textContent=notes[m];for(const b of pick.children)b.setAttribute("aria-pressed",b.dataset.m===m)}
 for(const m in modes){const b=el("button",null,modes[m]);b.type="button";b.dataset.m=m;b.addEventListener("click",()=>show(m));pick.appendChild(b)}
 show("skip");chart(document.getElementById("lens"),"lens");
+const F=[0.0, 0.45, 1.0, 1.0, 1.0, 0.95, 0.0, 0.9, 0.9, 0.95, 0.8, 0.95, 1.0, 0.75, 0.9, 1.0, 0.8, 0.85, 0.9, 0.9, 1.0, 0.85, 1.0, 0.75, 0.85, 1.0, 1.0, 0.95, 1.0, 0.95, 0.9, 1.0, 0.95, 0.95, 1.0, 0.95],C={"recall": [0.976, 0.164, 0.064, 0.072, 0.087, 0.118, 0.43, 0.09, 0.11, 0.117, 0.131, 0.131, 0.133, 0.119, 0.11, 0.114, 0.111, 0.108, 0.123, 0.134, 0.124, 0.121, 0.141, 0.142, 0.142, 0.11, 0.123, 0.11, 0.131, 0.118, 0.12, 0.11, 0.09, 0.087, 0.116, 0.121], "sums": [0.961, 0.095, 0.033, 0.033, 0.037, 0.048, 0.508, 0.049, 0.052, 0.055, 0.057, 0.074, 0.079, 0.077, 0.071, 0.063, 0.065, 0.062, 0.074, 0.084, 0.079, 0.082, 0.096, 0.086, 0.089, 0.069, 0.063, 0.069, 0.076, 0.067, 0.08, 0.068, 0.059, 0.051, 0.076, 0.111], "physics": [0.968, 0.121, 0.04, 0.032, 0.045, 0.068, 0.442, 0.051, 0.047, 0.047, 0.065, 0.064, 0.07, 0.068, 0.062, 0.064, 0.061, 0.062, 0.073, 0.098, 0.079, 0.076, 0.097, 0.083, 0.088, 0.07, 0.074, 0.079, 0.086, 0.068, 0.08, 0.071, 0.062, 0.058, 0.069, 0.094], "code": [0.962, 0.133, 0.027, 0.031, 0.039, 0.046, 0.47, 0.044, 0.044, 0.048, 0.055, 0.055, 0.079, 0.065, 0.057, 0.064, 0.058, 0.058, 0.073, 0.076, 0.077, 0.069, 0.079, 0.078, 0.084, 0.066, 0.056, 0.069, 0.075, 0.065, 0.081, 0.059, 0.056, 0.05, 0.052, 0.096], "logic": [0.981, 0.114, 0.035, 0.03, 0.039, 0.046, 0.347, 0.045, 0.044, 0.044, 0.052, 0.057, 0.07, 0.067, 0.057, 0.063, 0.065, 0.065, 0.068, 0.092, 0.083, 0.069, 0.087, 0.097, 0.077, 0.065, 0.057, 0.069, 0.072, 0.061, 0.08, 0.048, 0.049, 0.062, 0.083, 0.07]};
+(function(){const host=document.getElementById("free");
+ function row(label,sub,vals,name){const r=el("div","row");const l=el("div","lab",label);l.appendChild(el("small",null,sub));r.appendChild(l);const w=el("div"),b=el("div","bars");
+  vals.forEach((v,i)=>{const x=el("i",i===0||i===6?"s":i>=23&&i<=24?"g":null);x.style.height=Math.max(0,Math.min(1,v))*100+"%";x.title=name+", layer "+(i+1)+": "+Math.round(v*100)+"%";b.appendChild(x)});
+  w.appendChild(b);w.appendChild(ticks());r.appendChild(w);host.appendChild(r)}
+ row("Still right","of 20 questions",F,"Still right");
+ for(const k in names)row(names[k],"reasoning changed",C[k],names[k]+" reasoning changed");})();
 </script>
 </body>
 </html>
