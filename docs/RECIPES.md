@@ -68,3 +68,23 @@ Do not run `train_long.py` on a 48 GB Mac.
 `drivers/sae_focus.py` finds "focused" and "distracted" features in Qwen3-1.7B using
 `Qwen/SAE-Res-Qwen3-1.7B-Base-W32K-L0_50`, writes one direction into layer 18, and compares it with random directions of the
 same size and with a prompt. The commands are in the note at the top of the file.
+
+## 8. Focus and thinking-layer traces on Qwen3-4B (Modal)
+Requires Modal credentials (`pip install "modal[api-proxy-support]"`) and uses the Modal Volume `focus-qwen`. The wrappers
+run on a single A10G with hard wall-clock limits and no retries. Pass the git commit SHA you want recorded:
+```bash
+modal run --detach modal/focus_gate.py --commit <sha>
+modal run --detach modal/focus_flow.py --commit <sha> --tag flow_v3
+modal run modal/flow_check.py --tag flow_v3                  # CPU summary on the Volume
+modal run --detach modal/focus_think.py --commit <sha>
+modal run --detach modal/focus_think2.py --commit <sha>
+modal run modal/fetch_results.py --src runs/gate --dest results/modal/focus
+```
+Free CPU pipeline checks can be run locally with `Qwen/Qwen3-0.6B` before spending Modal credits:
+```bash
+python focus/gate.py --model Qwen/Qwen3-0.6B --split find --out results/focus/tiny_gate
+python focus/flow.py --model Qwen/Qwen3-0.6B --split find --out results/focus/tiny_flow
+```
+Note: the Modal wrappers currently install unpinned `torch`, `transformers`, and `accelerate`. Pin versions if you need
+exact environment reproduction.
+
