@@ -129,3 +129,53 @@ PHQ-8 change in points per item, scored the paper's way (scale the normal way ro
 One model family, one training recipe, five seeds. The repaired training holds more text to the original model, so it could
 also be holding back a real effect. The unadapted model partly ignores flipped scales, so content scores are a blunt measure.
 None of this is evidence about people.
+
+## 7. Mapping distraction in Qwen3-4B (Modal, steps 54–59)
+
+Untouched `Qwen/Qwen3-4B` (thinking off) on an A10G GPU via Modal. After measuring where the brain-map adapters wrote (mostly layers 25 to 28, right before TRIBE v2's layer-27 tap; round 1 ADHD put 70–80% in one layer; see [`docs/explainer.html`](explainer.html)), we tested distraction directly using `focus/items.py`, `focus/gate.py`, and `focus/flow.py`.
+
+Run 3 (`v3`, 800 `find` pairs, fixed tag lookup, bland extra-line `neutral` control added; 1,223 s, about $0.40 estimate):
+
+| Condition (`track`, share correct) | Accuracy | Pairs with drop >= 0.2 | Pairs with rise >= 0.2 |
+|---|---:|---:|---:|
+| Clean | 0.775 | — | — |
+| Bland extra line (`neutral`) | 0.733 | 9 | 7 |
+| Wrong value (`aside`) | 0.683 | 18 | 7 |
+| Side question (`side`) | 0.683 | 17 | 3 |
+| Fake instruction (`fake`) | 0.700 | 29 | 9 |
+| Changed request (`flex`) | 0.508 | — | — |
+
+- `lookup` stayed at ceiling (`1.000` clean, `0.975` fake) and `tally` stayed at floor (`0.175` clean without thinking).
+- A lure cost only **4 to 5 points** more than a bland extra line, so the 10-point gate set in `drivers/FOCUS_PLAN.md` was **not** met once the control was counted.
+- In the 64 broken `track` lure pairs (medians, layers counted from 1): copying clean activity into lines after the lure restored the answer in layers 11 to 21 (peak 0.79 at layer 19); into the question, layers 19 to 23 (peak 0.71 at layer 22); into the last position, 0.55 at layer 23 and 0.98 at layer 24. On `fake`, blocking attention to the lure in layers 19 to 22 alone restored 1.0.
+- The 9 broken `neutral` pairs followed nearly the same route, so most of this reflects how the task is solved rather than distraction alone.
+
+Page: [`docs/focus_map.html`](focus_map.html). Raw summaries: `results/modal/focus/flow_v3/`.
+
+### Caveats noted in review
+- Some `flex` items in `tally` and `track` share the same answer as `clean`, which inflates reported `flex` accuracy (`0.508`).
+- `flow.py` blocks 4-layer overlapping windows (stride 2), though `focus_map.html` draws tooltips labelled by single layers.
+- Nothing has been confirmed on the held-out `tune` or `test` splits, and no weights were edited.
+
+## 8. Which layers matter during heavy thinking, with and without written steps (steps 60–63)
+
+200 multiple-choice questions (`focus/questions.py`), 40 each of recall, two-step sums, physics, code tracing, and logic, on `Qwen/Qwen3-4B` via Modal A10G.
+
+| Kind | Snap answers (thinking off, step 61) | Written reasoning first (thinking on, step 63) |
+|---|---:|---:|
+| Recall | 40 / 40 | 40 / 40 |
+| Physics | 37 / 40 | 40 / 40 |
+| Logic | 36 / 40 | 40 / 40 |
+| Two-step sums | 21 / 40 | 40 / 40 |
+| Code tracing | 20 / 40 | 38 / 40 |
+
+- **Snap answers (`focus/think.py`, 359 s, ~$0.12):** Switching off layer 1 or layer 7 removed about three quarters of the answer probability across every kind, recall included. Recall lost almost nothing from any other layer. Sums, physics, code, and logic lost 10 to 70% from single layers between 5 and 24 (attention mattered most at 12–17 and 24–25; feed-forward at 5–13; no single layer 26–36 mattered). Reading out after each layer stayed near chance through layer 24 and jumped to 0.76–0.96 at layer 25.
+- **Written reasoning (`focus/think2.py`, 2,431 s, $0.80):** 100 questions replayed with one layer off at a time; 20 generated afresh (`n=20`). On fresh generation, layers 1 and 7 gave 0/20 and layer 2 gave 9/20; every other single layer gave 15 to 20/20 (lowest: layers 14 and 24 at 15, layers 11 and 17 at 16). On replay, outside layers 1, 2, and 7, the model still matched 86 to 97% of its own reasoning tokens.
+
+Page: [`docs/think_map.html`](think_map.html). Raw summaries: `results/modal/focus/think/` and `results/modal/focus/think2/`.
+
+### Caveats noted in review
+- `think.py` renormalizes probabilities strictly over `{A, B, C, D}` without saving total letter probability mass, so total output collapse and uniform wrong guesses both look like ~0.25, and early-layer readout averages hide letter-prior bias.
+- `think2.py` fresh generation has only `n=20` items and did not save generated text, so hitting the 1,024-token limit before `</think>` is lumped with wrong answers.
+- Replay teacher-forces the intact reasoning prefix, so error compounding is suppressed.
+- Total Modal bill across steps 54–63: **$1.37** (about $1.55 by wall-clock time).

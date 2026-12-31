@@ -1,6 +1,6 @@
 # Every step, in order
 
-What was done, why, what came out, and where the evidence is. Dates are 23 and 24 December 2026, India time. Step numbers follow the order they were added. Times come from
+What was done, why, what came out, and where the evidence is. Dates are 23 to 25 December 2026. Step numbers follow the order they were added. Times come from
 file and log timestamps and are rounded. Failures and dropped ideas are included. Commands for rerunning are in
 [RECIPES.md](RECIPES.md); numbers and caveats are in [RESULTS.md](RESULTS.md).
 
